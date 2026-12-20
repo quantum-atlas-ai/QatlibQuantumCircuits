@@ -46,11 +46,11 @@ lake build +QatlibQuantumCircuits.Papers.AncillaCT12.ControlledError
 
 ## Papers and findings
 
-We select original research with at least one theoretical claim that can be stated precisely and tested by proof or counterexample. We skip purely empirical reports without such claims. Reviews, surveys, tutorials, lecture notes and textbooks help us locate primary sources.
+We select mathematical results that the authors explicitly present as their own in the fixed edition, including clear unnumbered results. Each claim and each applicable dimension must be traceable to that text. We exclude background citations, passing references to applications, numerical trends and conclusions inferred by readers. Reviews, tutorials and textbooks help us locate primary sources.
 
 **Checking the paper itself is a core task.** We test assumptions, proof steps and boundary cases. When a claim fails, we record the source location, affected claims, counterexample or derivation and any verified correction in the paper’s `errata`. A proof gap alone does not refute a claim.
 
-We grade each claim and the paper before integration. We aim for A (full coverage). B and C identify partial results and their limits. D marks an unproved target and cannot count as a delivered proof. A counterexample or a corrected theorem is a separate result.
+We grade each claim and the paper before integration. We aim for A (full coverage). B and C identify partial results and their limits. D marks an unproved target and cannot count as a delivered proof. We check historical D grades against the source first. We report scope corrections, new proofs, counterexamples and corrected theorems separately.
 
 Each [paper record](metadata/papers) stores findings in `errata`. The record distinguishes confirmed defects, documented observations and cases where review found no defect. [Open an issue](https://github.com/quantum-atlas-ai/QatlibQuantumCircuits/issues/new) with the source edition, page or equation, and supporting evidence.
 
