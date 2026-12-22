@@ -18,13 +18,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Install the pinned QAtlas client
-        run: |
-          python3 -m venv "$RUNNER_TEMP/paper-tools"
-          "$RUNNER_TEMP/paper-tools/bin/python" -m pip install --no-cache-dir 'qatlas-cli==0.34.0'
       - name: Verify intake and retrieve the latest frozen batch in an empty directory
         run: |
-          . "$RUNNER_TEMP/paper-tools/bin/activate"
-          python -B scripts/fetch_papers.py --check
-          python -B scripts/fetch_papers.py --list --latest
-          python -B scripts/fetch_papers.py --download "$RUNNER_TEMP/papers" --latest
+          python3 -B scripts/fetch_papers.py --check
+          python3 -B scripts/fetch_papers.py --list --latest
+          python3 -B scripts/fetch_papers.py --download "$RUNNER_TEMP/papers" --latest

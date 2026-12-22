@@ -56,14 +56,11 @@ Each [paper record](metadata/papers) stores findings in `errata`. The record dis
 
 ### Source editions
 
-With Python 3.11 or later, list the default selection from the [source list](workflow/batch-roster.json) before downloading. The downloader verifies each file against its recorded SHA-256 digest.
+With Python 3.11 or later, list the default selection from the [source list](workflow/batch-roster.json) before downloading. The downloader checks the local cache first. If available, it tries `qatlas parser`, then falls back to the recorded arXiv URL. Every PDF must match the recorded SHA-256 digest. Use `--batch 2` to select another batch.
 
 ```sh
-python3 -m venv ../QatlibQuantumCircuits-paper-tools
-. ../QatlibQuantumCircuits-paper-tools/bin/activate
-python -m pip install 'qatlas-cli==0.34.0'
-python -B scripts/fetch_papers.py --list
-python -B scripts/fetch_papers.py --download ../QatlibQuantumCircuits-papers
+python3 -B scripts/fetch_papers.py --list
+python3 -B scripts/fetch_papers.py --download ../QatlibQuantumCircuits-papers
 ```
 
 ## Versions and paper browser

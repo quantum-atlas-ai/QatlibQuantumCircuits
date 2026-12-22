@@ -56,14 +56,11 @@ lake build +QatlibQuantumCircuits.Papers.AncillaCT12.ControlledError
 
 ### 获取原文
 
-使用 Python 3.11 或更高版本，先列出[原文清单](workflow/batch-roster.json)中默认选取的条目，再下载对应版次。下载程序会核对每个文件的 SHA-256 摘要。
+使用 Python 3.11 或更高版本，先列出[原文清单](workflow/batch-roster.json)中默认选取的条目，再下载对应版次。下载程序先校验本地缓存，再尝试可选的 `qatlas parser`，缺失或取件不符时回到名册中的固定版 arXiv 地址。每份 PDF 都必须通过 SHA-256 校验。可加 `--batch 2` 选择其他批次。
 
 ```sh
-python3 -m venv ../QatlibQuantumCircuits-paper-tools
-. ../QatlibQuantumCircuits-paper-tools/bin/activate
-python -m pip install 'qatlas-cli==0.34.0'
-python -B scripts/fetch_papers.py --list
-python -B scripts/fetch_papers.py --download ../QatlibQuantumCircuits-papers
+python3 -B scripts/fetch_papers.py --list
+python3 -B scripts/fetch_papers.py --download ../QatlibQuantumCircuits-papers
 ```
 
 ## 版本与论文页

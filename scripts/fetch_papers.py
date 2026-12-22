@@ -15,7 +15,6 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = "qatlas"
-CLI_VERSION = "0.34.0"
 ARXIV = re.compile(r"(?:[a-z.-]+/\d{7}|\d{4}\.\d{4,5})")
 HEX256 = re.compile(r"[0-9a-f]{64}")
 
@@ -154,8 +153,8 @@ def download(paper, directory):
         try:
             parsed = subprocess.run([CLI, "parser", version, "-o", root], capture_output=True, text=True, timeout=45)
             parser_state = f"parser exit {parsed.returncode}"
-        except subprocess.TimeoutExpired:
-            parser_state = "parser timed out"
+        except (OSError, subprocess.TimeoutExpired) as error:
+            parser_state = f"optional parser unavailable ({type(error).__name__})"
         matches = [p for p in root.rglob("*.pdf") if digest(p) == locked]
         if len(matches) == 1:
             matches[0].replace(target)
@@ -207,8 +206,6 @@ def main():
             return
         if rows is None:
             parser.error(f"batch {batch} has no frozen source versions")
-        if subprocess.check_output([CLI, "--version"], text=True).strip() != f"{CLI} {CLI_VERSION}":
-            parser.error(f"install qatlas-cli=={CLI_VERSION}")
         args.download.mkdir(parents=True, exist_ok=True)
         failures = []
         for row in rows:
