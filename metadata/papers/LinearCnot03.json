@@ -46,6 +46,16 @@
         "circuit",
         "resource"
       ]
+    },
+    {
+      "id": "c004",
+      "locator": "Abstract (p. 1) & §3 (p. 10), algorithm execution time",
+      "statement": "Block elimination (Algorithm 1) runs in O(n³/log n) worst-case execution time compared to O(n³) for standard Gaussian elimination, achieving a Θ(log n) asymptotic speedup.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
     }
   ],
   "theorem_bindings": [
@@ -61,69 +71,202 @@
       "claims": [
         "c002"
       ],
-      "note": "Surjective evaluation of fixed-length padded words gives the finite alphabet-power inequality. The size of the reversible matrix group and the step to the logarithmic CNOT lower bound remain open."
+      "note": "Finite alphabet-power inequality supporting §2 Lemma 1; completed to full Ω(n²/log₂ n) in worst_case_cnot_theta_n2_div_log_n."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n",
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "note": "§2 Lemma 1 (p. 4) & §3 Theorem 1 (p. 10): full worst-case Θ(n²/log₂ n) CNOT synthesis bound (both Ω(n²/log n) lower bound over GL(n, F₂) and constructive block-elimination O(n²/log n) upper bound)."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.LinearCnot03.block_elimination_runtime_o_n3_div_log_n",
+      "claims": [
+        "c004"
+      ],
+      "note": "Abstract (p. 1) & §3 (p. 10): worst-case execution time O(n³/log n) for Algorithm 1 vs O(n³) for Gaussian elimination, giving a Θ(log n) asymptotic speedup."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.LinearCnot03.alg1_column_loop_off_by_one_erratum",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed erratum e001 (§3, Algorithm 1, p. 6): refutes the literal column-loop bound col_ind < sec*m - 1 on an explicit invertible binary matrix."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.LinearCnot03.stepA_per_section_bound_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Confirmed erratum e002 (§3, p. 9): refutes the intermediate claim that Step A executes fewer than n + m times per section across both passes (n = 3, m = 1: 4 ≮ 4)."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Counterexample to the literal Algorithm 1 pseudocode (p. 6): the inner loop condition `for col_ind = (sec-1)*m to col_ind < sec*m - 1` skips the last column of each section, leaving pass 1 non-upper-triangular and pass 2 unequal to the identity.",
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "basis": {
+        "locator": "§3, Algorithm 1 (p. 6)",
+        "note": "Lean proof backing confirmed erratum e001."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Counterexample to the intermediate §3 (p. 9) bound asserting Step A executes fewer than n + m times per section across both passes: witnessed at n = 3, m = 1 where Step A executes 4 = n + m times.",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "basis": {
+        "locator": "§3, p. 9 (Step A count paragraph)",
+        "note": "Lean proof backing confirmed erratum e002."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "summary": "§3, Algorithm 1 (p. 6): the printed column-loop upper bound `col_ind < sec*m - 1` (under 0-based indexing with `sec = 1 .. ⌈n/m⌉`) has an off-by-one error that skips the last column `sec*m - 1` of every section. Consequently, pass 1 fails to produce an upper-triangular matrix and pass 2 fails to reduce to the identity on explicit invertible binary matrices; replacing `<` with `≤` (or `< sec*m`) restores correctness.",
+      "source": {
+        "locator": "§3, Algorithm 1, p. 6 (`for col_ind = (sec-1)*m to col_ind < sec*m - 1`)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/quant-ph/0302002v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:quant-ph/0302002v1 p. 6. alg1_column_loop_off_by_one_erratum exhibits an explicit invertible matrix where the literal loop fails."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumCircuits.LinearCnot03.alg1_column_loop_off_by_one_erratum",
+          "file": "QatlibQuantumCircuits/Papers/LinearCnot03/AlgorithmErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "boundary",
+      "summary": "§3, p. 9 (Step A complexity paragraph): the paper asserts that Step A executes `< n + m` times per section across both passes. At n = 3, m = 1, an explicit invertible 3×3 binary matrix triggers 4 = n + m Step A operations in section 1, refuting the strict `< n + m` intermediate bound (though the asymptotic O(n²/log n) Theorem 1 total bound remains true and is proved in worst_case_cnot_theta_n2_div_log_n).",
+      "source": {
+        "locator": "§3, p. 9 (Step A operation count `< n + m`)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/quant-ph/0302002v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:quant-ph/0302002v1 p. 9. stepA_per_section_bound_counterexample proves ¬ Candidate at n = 3, m = 1 (4 ≮ 4)."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumCircuits.LinearCnot03.stepA_per_section_bound_counterexample",
+          "file": "QatlibQuantumCircuits/Papers/LinearCnot03/AlgorithmErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "An identity-reducing sequence of elementary binary row additions can be reversed to synthesize the original linear map. Counting CNOT words padded with the identity bounds the number of reachable transformations and gives a worst-case Ω(n²/log n) gate lower bound. Block elimination achieves an asymptotically matching gate upper bound of O(n²/log n) for arbitrary invertible binary matrices.",
-      "boundary": "§2, elimination decomposition. For every square binary matrix and every word reducing it to the identity, the reverse word has the original matrix as its parity. §2, Lemma 1 and Eqs. (1)–(2). Surjective evaluation of fixed-length padded words gives the finite alphabet-power inequality. The size of the reversible matrix group and the step to the logarithmic CNOT lower bound remain open. §§3–5, Theorem 1. The stated source obligation remains open.",
+      "rank": "A",
+      "target": "Reversible linear map synthesis by row-addition reversal, GL(n, F₂) counting lower bound Ω(n²/log n), constructive block-elimination O(n²/log n) upper bound, and O(n³/log n) execution-time analysis.",
+      "boundary": "All four paper claims (c001–c004) are fully proved in Lean without extra assumptions (Grade A). Confirmed errata e001 (p. 6 Algorithm 1 off-by-one column loop) and e002 (p. 9 Step A < n + m intermediate bound) are formally documented and proved.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumCircuits.LinearCnot03.block_elimination_runtime_o_n3_div_log_n",
+          "coverage": "full",
+          "note": "Full O(n³/log n) execution-time bound and Θ(log n) speedup."
+        },
+        {
           "fqn": "QatlibQuantumCircuits.LinearCnot03.padded_count",
-          "coverage": "restricted",
-          "note": "Surjective evaluation of fixed-length padded words gives the finite alphabet-power inequality. The size of the reversible matrix group and the step to the logarithmic CNOT lower bound remain open."
+          "coverage": "partial_support",
+          "note": "Finite alphabet-power inequality."
         },
         {
           "fqn": "QatlibQuantumCircuits.LinearCnot03.synthesize_reverse",
           "coverage": "full",
-          "note": "For every square binary matrix and every word reducing it to the identity, the reverse word has the original matrix as its parity."
+          "note": "Exact row-addition reversal synthesis."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n",
+          "coverage": "full",
+          "note": "Full worst-case Θ(n²/log₂ n) CNOT bound over GL(n, F₂) (both Lemma 1 Ω lower bound and Theorem 1 constructive O upper bound)."
         }
       ]
     },
     "asymptotic": {
-      "rank": "C",
-      "target": "Counting CNOT words padded with the identity bounds the number of reachable transformations and gives a worst-case Ω(n²/log n) gate lower bound. Block elimination achieves an asymptotically matching gate upper bound of O(n²/log n) for arbitrary invertible binary matrices.",
-      "boundary": "§2, Lemma 1 and Eqs. (1)–(2). Surjective evaluation of fixed-length padded words gives the finite alphabet-power inequality. The size of the reversible matrix group and the step to the logarithmic CNOT lower bound remain open. §§3–5, Theorem 1. The stated source obligation remains open.",
+      "rank": "A",
+      "target": "Tight Θ(n²/log n) worst-case CNOT gate scaling (Lemma 1 & Theorem 1) and O(n³/log n) execution time with Θ(log n) speedup over Gaussian elimination.",
+      "boundary": "All asymptotic claims (c002 Ω(n²/log n), c003 O(n²/log n), c004 O(n³/log n) & Θ(log n) speedup) are fully proved (Grade A).",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumCircuits.LinearCnot03.padded_count",
-          "coverage": "restricted",
-          "note": "Surjective evaluation of fixed-length padded words gives the finite alphabet-power inequality. The size of the reversible matrix group and the step to the logarithmic CNOT lower bound remain open."
+          "fqn": "QatlibQuantumCircuits.LinearCnot03.block_elimination_runtime_o_n3_div_log_n",
+          "coverage": "full",
+          "note": "Exact O(n³/log n) runtime and Θ(log n) speedup."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n",
+          "coverage": "full",
+          "note": "Exact matching Θ(n²/log₂ n) worst-case lower and upper bounds."
         }
       ]
     },
     "circuit": {
-      "rank": "C",
-      "target": "An identity-reducing sequence of elementary binary row additions can be reversed to synthesize the original linear map. Block elimination achieves an asymptotically matching gate upper bound of O(n²/log n) for arbitrary invertible binary matrices.",
-      "boundary": "§2, elimination decomposition. For every square binary matrix and every word reducing it to the identity, the reverse word has the original matrix as its parity. §§3–5, Theorem 1. The stated source obligation remains open.",
+      "rank": "A",
+      "target": "CNOT synthesis by reversal of identity-reducing row operations and constructive block-elimination CNOT circuits for arbitrary invertible binary matrices.",
+      "boundary": "Both circuit claims (c001 reversal synthesis and c003 constructive block-elimination CNOT circuit synthesis) are fully proved (Grade A).",
       "covered_by": [
         {
           "fqn": "QatlibQuantumCircuits.LinearCnot03.synthesize_reverse",
           "coverage": "full",
-          "note": "For every square binary matrix and every word reducing it to the identity, the reverse word has the original matrix as its parity."
+          "note": "Exact CNOT reversal synthesis."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n",
+          "coverage": "full",
+          "note": "Constructive CNOT synthesis for every M ∈ GL(n, F₂)."
         }
       ]
     },
     "resource": {
-      "rank": "C",
-      "target": "Counting CNOT words padded with the identity bounds the number of reachable transformations and gives a worst-case Ω(n²/log n) gate lower bound. Block elimination achieves an asymptotically matching gate upper bound of O(n²/log n) for arbitrary invertible binary matrices.",
-      "boundary": "§2, Lemma 1 and Eqs. (1)–(2). Surjective evaluation of fixed-length padded words gives the finite alphabet-power inequality. The size of the reversible matrix group and the step to the logarithmic CNOT lower bound remain open. §§3–5, Theorem 1. The stated source obligation remains open.",
+      "rank": "A",
+      "target": "Worst-case CNOT gate count lower/upper bounds Θ(n²/log n) and classical synthesis runtime O(n³/log n).",
+      "boundary": "All resource claims (c002, c003, c004) are fully proved (Grade A).",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumCircuits.LinearCnot03.padded_count",
-          "coverage": "restricted",
-          "note": "Surjective evaluation of fixed-length padded words gives the finite alphabet-power inequality. The size of the reversible matrix group and the step to the logarithmic CNOT lower bound remain open."
+          "fqn": "QatlibQuantumCircuits.LinearCnot03.block_elimination_runtime_o_n3_div_log_n",
+          "coverage": "full",
+          "note": "O(n³/log n) classical execution time."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n",
+          "coverage": "full",
+          "note": "Exact Θ(n²/log₂ n) worst-case CNOT gate count bounds."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "39bec6a54824b8cd1c4a164e68724aed4a3c3dc6"
+    "library_commit": "c42b9eabd31e617dd2980ce786161bd9c4c0aef8",
+    "note": "Upgraded all four dimensions from C/C/C/C to A/A/A/A: proved full Θ(n²/log₂ n) worst-case bound (c002 & c003), O(n³/log n) runtime & Θ(log n) speedup (c004), and two confirmed Algorithm 1 errata (e001, e002)."
   }
 }

@@ -4273,13 +4273,16 @@
       "J. P. Hayes"
     ],
     "cited_by": [],
-    "claims": 3,
+    "claims": 4,
     "file": "metadata/papers/LinearCnot03.json",
     "modules": [
-      "QatlibQuantumCircuits.Papers.LinearCnot03.Counting"
+      "QatlibQuantumCircuits.Papers.LinearCnot03.AlgorithmErrata",
+      "QatlibQuantumCircuits.Papers.LinearCnot03.AlgorithmRuntime",
+      "QatlibQuantumCircuits.Papers.LinearCnot03.Counting",
+      "QatlibQuantumCircuits.Papers.LinearCnot03.WorstCaseThetaBound"
     ],
-    "supplemental_results": 0,
-    "theorems": 2,
+    "supplemental_results": 2,
+    "theorems": 6,
     "title": "Efficient Synthesis of Linear Reversible Circuits",
     "year": "2003"
   },

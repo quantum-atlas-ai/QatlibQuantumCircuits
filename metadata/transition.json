@@ -1,6 +1,6 @@
 {
-  "base_metadata_commit": "5168328a94ffd9f50a9a54197de85bb32618766b",
-  "candidate_library_commit": "d744a82c0215ea323f2b8dba6be32840e76f90f8",
+  "base_metadata_commit": "6e95b444d27315c1864d19ff195d741953450d8b",
+  "candidate_library_commit": "c42b9eabd31e617dd2980ce786161bd9c4c0aef8",
   "retained_papers": {
     "AbInitio22": "c8ecb3cce97f8f8cb8e15dd8c8aa9780d4782f2302bbfdf90d467c8115f78003",
     "AcceleratedRb14": "86d857cb4c269e56133508066df5e423b6be7c7f81b2bfac4805ed7983ce72c6",
@@ -19,6 +19,7 @@
     "AnalyticZx24": "72b94bf3cb07a1d47f70aa833fa7578ecd2e78a05f5abb8e4b9649608416c4b7",
     "AncFreeArith25": "940154d4724295aa275a75f96e839514665db73db6059cbe1f7a4f9a4c523b1d",
     "AncillaBudget22": "abc55c4d0d605135a793686c0d2d3c3ae3d6fc0d08cb84a5f4e33d270ede5887",
+    "AncillaCT12": "c5192aa5c66f0b97586f001d364b06eb3319a5af596f69cf2dc8dc2dba3b3db2",
     "AncillaFree25": "2e6cdba80a28f4f507ba90a2db0115cd028c1c9547c130bbb1d4be4b3084474e",
     "AngleCompile22": "f1cde1d6c159ae53838d081c5c631cde20ac39c1af055a021d233a7aa9fea60c",
     "ApproxAdder16": "0813e7adbcae5221c0f45269c4b717d8705596e8b8c4ad56b7ef4f7da20f2312",
@@ -200,7 +201,6 @@
     "LeakageRb15": "293e5c101bc79d6e0fa6324d53e59291a7cd83b48c0cd00b4a44ee27a3ec923b",
     "LearnSynth23": "0fc32c534db2c30b8ec16193f389bc44a35d36d0abbabf5e1767045bd12040ff",
     "LevelCompact08": "1203c9c0b2adea24194411becdfd1be7b55baa08034826d4e7ed3c6a51d62832",
-    "LinearCnot03": "6e5ed20c970ebc86df5fdf45d6597deed718229ee4d95fa1d768514838c80cbc",
     "LinearSynth11": "c8ee94d0f8aae3102a45ca66bc6debabcea255b6a352e8e0def70e66cf29761e",
     "LocalAdder13": "78eba739790b806b3f8d96752b2e3e1180bebffed37ce2f739b2360e71e0cba3",
     "LogicalRb17": "f514c5a967cc0701a98623e7cf7f17c7d25875a164f4c9c82a6e0e92fc3fff5b",

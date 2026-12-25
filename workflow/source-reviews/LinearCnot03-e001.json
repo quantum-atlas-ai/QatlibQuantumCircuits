@@ -1,0 +1,8 @@
+{
+  "paper_id": "LinearCnot03",
+  "source_sha256": "1660849096940d516894e0038881cc1a793bb11c8be5957342e9d7946c969cb7",
+  "library_commit": "c42b9eabd31e617dd2980ce786161bd9c4c0aef8",
+  "scope": "e001",
+  "passed": true,
+  "assessment": "confirmed"
+}

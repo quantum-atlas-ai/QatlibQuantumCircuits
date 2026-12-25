@@ -123,7 +123,7 @@
         {
           "library": "QatlibQuantumCircuits",
           "paper_path": "metadata/papers/LinearCnot03.json",
-          "lean_commit": "39bec6a54824b8cd1c4a164e68724aed4a3c3dc6",
+          "lean_commit": "c42b9eabd31e617dd2980ce786161bd9c4c0aef8",
           "rating_source": "paper_record"
         }
       ]

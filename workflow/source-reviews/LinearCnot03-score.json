@@ -1,0 +1,215 @@
+{
+  "paper_id": "LinearCnot03",
+  "source_sha256": "1660849096940d516894e0038881cc1a793bb11c8be5957342e9d7946c969cb7",
+  "library_commit": "c42b9eabd31e617dd2980ce786161bd9c4c0aef8",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§2, elimination decomposition: reversing an identity-reducing elementary row-addition sequence synthesizes the original linear map": [
+        "c001"
+      ],
+      "§2, Lemma 1 & Eqs. (1)–(2): worst-case Ω(n²/log n) CNOT gate lower bound via GL(n, F₂) cardinality": [
+        "c002"
+      ],
+      "§§3–5, Theorem 1: constructive block-elimination O(n²/log n) CNOT gate upper bound matching Lemma 1 (Θ(n²/log₂ n))": [
+        "c003"
+      ],
+      "Abstract (p. 1) & §3 (p. 10): O(n³/log n) worst-case execution time vs O(n³) Gaussian elimination (Θ(log n) speedup)": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§2 asserts any elementary row-addition sequence reducing M to I reverses to synthesize M.",
+        "circuit": "§2 asserts reversing the CNOT elimination circuit realizes the linear reversible map."
+      },
+      "c002": {
+        "math": "§2 Lemma 1 & Eqs. (1)–(2) (p. 4) assert |GL(n, F₂)| = ∏(2ⁿ − 2ⁱ) forces worst-case CNOT count Ω(n²/log₂ n).",
+        "asymptotic": "§2 Lemma 1 (p. 4) asserts Ω(n²/log₂ n) worst-case scaling.",
+        "resource": "§2 Lemma 1 (p. 4) asserts an Ω(n²/log₂ n) CNOT gate lower bound."
+      },
+      "c003": {
+        "math": "§§3–5 Theorem 1 (p. 10) asserts block elimination synthesizes any invertible binary matrix in O(n²/log₂ n) row additions.",
+        "asymptotic": "Theorem 1 (p. 10) asserts matching O(n²/log₂ n) upper bound giving Θ(n²/log₂ n).",
+        "circuit": "§3 constructs an explicit CNOT circuit synthesizing every M ∈ GL(n, F₂).",
+        "resource": "Theorem 1 (p. 10) asserts an O(n²/log₂ n) CNOT gate upper bound."
+      },
+      "c004": {
+        "math": "Abstract & §3 (pp. 1, 10) assert Algorithm 1 takes O(n³/log n) bit/row operations vs O(n³) for Gaussian elimination.",
+        "asymptotic": "Abstract & §3 (pp. 1, 10) assert O(n³/log n) runtime and Θ(log n) speedup.",
+        "resource": "Abstract & §3 (pp. 1, 10) assert classical synthesis time O(n³/log n)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Checked PDF §2. Proved in synthesize_reverse.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Checked PDF p. 4 Lemma 1. Proved exact GL(n, F₂) cardinality & Ω(n²/log₂ n) lower bound in worst_case_cnot_theta_n2_div_log_n (with padded_count support).",
+        "errata": []
+      },
+      "c003": {
+        "test": "Checked PDF pp. 6–10. Proved constructive O(n²/log₂ n) synthesis in worst_case_cnot_theta_n2_div_log_n; also documented two confirmed pseudocode/intermediate-bound errata e001 (p. 6 off-by-one loop) and e002 (p. 9 Step A < n + m).",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      },
+      "c004": {
+        "test": "Checked PDF pp. 1, 10. Proved O(n³/log n) worst-case runtime and Θ(log n) speedup over O(n³) Gaussian elimination in block_elimination_runtime_o_n3_div_log_n.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Reversible linear map synthesis by row-addition reversal, GL(n, F₂) counting lower bound Ω(n²/log n), constructive block-elimination O(n²/log n) upper bound, and O(n³/log n) execution-time analysis.",
+      "boundary": "All four paper claims (c001–c004) are fully proved in Lean without extra assumptions (Grade A). Confirmed errata e001 (p. 6 Algorithm 1 off-by-one column loop) and e002 (p. 9 Step A < n + m intermediate bound) are formally documented and proved.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.synthesize_reverse": {
+              "coverage": "full",
+              "note": "Exact row-addition reversal synthesis."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.padded_count": {
+              "coverage": "partial_support",
+              "note": "Finite alphabet-power inequality."
+            },
+            "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n": {
+              "coverage": "full",
+              "note": "Full worst-case Θ(n²/log₂ n) CNOT bound over GL(n, F₂) (both Lemma 1 Ω lower bound and Theorem 1 constructive O upper bound)."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n": {
+              "coverage": "full",
+              "note": "Full worst-case Θ(n²/log₂ n) CNOT bound over GL(n, F₂) (both Lemma 1 Ω lower bound and Theorem 1 constructive O upper bound)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.block_elimination_runtime_o_n3_div_log_n": {
+              "coverage": "full",
+              "note": "Full O(n³/log n) execution-time bound and Θ(log n) speedup."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Tight Θ(n²/log n) worst-case CNOT gate scaling (Lemma 1 & Theorem 1) and O(n³/log n) execution time with Θ(log n) speedup over Gaussian elimination.",
+      "boundary": "All asymptotic claims (c002 Ω(n²/log n), c003 O(n²/log n), c004 O(n³/log n) & Θ(log n) speedup) are fully proved (Grade A).",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n": {
+              "coverage": "full",
+              "note": "Exact matching Θ(n²/log₂ n) worst-case lower and upper bounds."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n": {
+              "coverage": "full",
+              "note": "Exact matching Θ(n²/log₂ n) worst-case lower and upper bounds."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.block_elimination_runtime_o_n3_div_log_n": {
+              "coverage": "full",
+              "note": "Exact O(n³/log n) runtime and Θ(log n) speedup."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "CNOT synthesis by reversal of identity-reducing row operations and constructive block-elimination CNOT circuits for arbitrary invertible binary matrices.",
+      "boundary": "Both circuit claims (c001 reversal synthesis and c003 constructive block-elimination CNOT circuit synthesis) are fully proved (Grade A).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.synthesize_reverse": {
+              "coverage": "full",
+              "note": "Exact CNOT reversal synthesis."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n": {
+              "coverage": "full",
+              "note": "Constructive CNOT synthesis for every M ∈ GL(n, F₂)."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Worst-case CNOT gate count lower/upper bounds Θ(n²/log n) and classical synthesis runtime O(n³/log n).",
+      "boundary": "All resource claims (c002, c003, c004) are fully proved (Grade A).",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n": {
+              "coverage": "full",
+              "note": "Exact Θ(n²/log₂ n) worst-case CNOT gate count bounds."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n": {
+              "coverage": "full",
+              "note": "Exact Θ(n²/log₂ n) worst-case CNOT gate count bounds."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.LinearCnot03.block_elimination_runtime_o_n3_div_log_n": {
+              "coverage": "full",
+              "note": "O(n³/log n) classical execution time."
+            }
+          }
+        }
+      }
+    }
+  }
+}

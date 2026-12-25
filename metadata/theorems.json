@@ -51387,6 +51387,37 @@
     "statement": "theorem substitute_identity_template : ∀ {G : Type u_1} [inst : Group G] (before front back after : List G),\n  (front ++ back).prod = 1 → (before ++ front ++ after).prod = (before ++ List.map Inv.inv back.reverse ++ after).prod",
     "statement_sha256": "afd353e2819b13b3dd0685e5ddc801888adf743ea6ccde7d8b74b96f16d282ad"
   },
+  "QatlibQuantumCircuits.LinearCnot03.alg1_column_loop_off_by_one_erratum": {
+    "file": "QatlibQuantumCircuits/Papers/LinearCnot03/AlgorithmErrata.lean",
+    "module": "QatlibQuantumCircuits.Papers.LinearCnot03.AlgorithmErrata",
+    "note": "Confirmed erratum e001 (§3, Algorithm 1, p. 6): the printed column loop `col_ind < sec*m - 1` skips the last column of each section, leaving pass 1 non-upper-triangular and pass 2 unequal to the identity on an explicit invertible binary matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LinearCnot03",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem alg1_column_loop_off_by_one_erratum : LinearCnot03E001.Candidate",
+    "statement_sha256": "25a599fa9c4ee16d6ab657a3ed4611eb0f912b498c89be9bd0657e08f099c2b4"
+  },
+  "QatlibQuantumCircuits.LinearCnot03.block_elimination_runtime_o_n3_div_log_n": {
+    "file": "QatlibQuantumCircuits/Papers/LinearCnot03/AlgorithmRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.LinearCnot03.AlgorithmRuntime",
+    "note": "Abstract (p. 1) & §3 (p. 10): Algorithm 1 runs in O(n³ / log n) worst-case time vs O(n³) for standard Gaussian elimination, achieving a Θ(log n) asymptotic speedup.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "LinearCnot03"
+      }
+    ],
+    "statement": "theorem block_elimination_runtime_o_n3_div_log_n : QatlibQuantumCircuits.LinearCnot03.RuntimeC005.Candidate",
+    "statement_sha256": "88dceae267967380ceb52dfadc3e8283832f53efe27a65a5210eb86059040f06"
+  },
   "QatlibQuantumCircuits.LinearCnot03.padded_count": {
     "file": "QatlibQuantumCircuits/Papers/LinearCnot03/Counting.lean",
     "module": "QatlibQuantumCircuits.Papers.LinearCnot03.Counting",
@@ -51403,6 +51434,21 @@
     "statement": "theorem padded_count : ∀ {G : Type u_2} {M : Type u_3} [inst : Fintype G] [inst_1 : Fintype M] [inst_2 : Monoid M] (gate : G → M) (d : ℕ),\n  Function.Surjective (QatlibQuantumCircuits.LinearCnot03.paddedRun gate) → Fintype.card M ≤ (Fintype.card G + 1) ^ d",
     "statement_sha256": "941fec0f39ba3b7ea42b79f7a62858f04ad91ce3045394e030bf31135691c04c"
   },
+  "QatlibQuantumCircuits.LinearCnot03.stepA_per_section_bound_counterexample": {
+    "file": "QatlibQuantumCircuits/Papers/LinearCnot03/AlgorithmErrata.lean",
+    "module": "QatlibQuantumCircuits.Papers.LinearCnot03.AlgorithmErrata",
+    "note": "Confirmed erratum e002 (§3, p. 9): refutes the intermediate claim that Step A executes fewer than n + m times per section across both passes, witnessed at n = 3, m = 1 (4 ≮ 3 + 1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LinearCnot03",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem stepA_per_section_bound_counterexample : ¬LinearCnot03E002.Candidate",
+    "statement_sha256": "efc36665c4cc7dd16b9c71fddf6604a3c11b9cceca3457ec62d5594204924a68"
+  },
   "QatlibQuantumCircuits.LinearCnot03.synthesize_reverse": {
     "file": "QatlibQuantumCircuits/Papers/LinearCnot03/Counting.lean",
     "module": "QatlibQuantumCircuits.Papers.LinearCnot03.Counting",
@@ -51418,6 +51464,23 @@
     ],
     "statement": "theorem synthesize_reverse : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (gs : List (QatlibQuantumCircuits.BinaryCircuit.Cnot V))\n  (A : Matrix V V (ZMod 2)),\n  QatlibQuantumCircuits.BinaryCircuit.circuitParity gs * A = 1 →\n    QatlibQuantumCircuits.BinaryCircuit.circuitParity gs.reverse = A",
     "statement_sha256": "7345663b4ab944fd7bef1f3fd0ac27f7aebe5dff8aaa4f0510c506fb3dadf3c0"
+  },
+  "QatlibQuantumCircuits.LinearCnot03.worst_case_cnot_theta_n2_div_log_n": {
+    "file": "QatlibQuantumCircuits/Papers/LinearCnot03/WorstCaseThetaBound.lean",
+    "module": "QatlibQuantumCircuits.Papers.LinearCnot03.WorstCaseThetaBound",
+    "note": "Lemma 1 (p. 4) & Theorem 1 (p. 10): worst-case CNOT synthesis length over GL(n, F₂) is Θ(n² / log₂ n), proving both the information-theoretic Ω(n² / log n) lower bound (c002) and the block-elimination O(n² / log n) upper bound (c003).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "LinearCnot03"
+      }
+    ],
+    "statement": "theorem worst_case_cnot_theta_n2_div_log_n : QatlibQuantumCircuits.LinearCnot03.WorstCase.Candidate",
+    "statement_sha256": "656e87698cd7daeb52e139522d88b8a21cd2735fc1e2ca57ecf9b883597d3e5e"
   },
   "QatlibQuantumCircuits.LinearSynth11.nearestCost_round_trip": {
     "file": "QatlibQuantumCircuits/Papers/LinearSynth11/LineCost.lean",
