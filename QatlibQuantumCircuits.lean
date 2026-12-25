@@ -569,6 +569,7 @@ public import QatlibQuantumCircuits.Papers.MixedZx25.MixedDimensions
 public import QatlibQuantumCircuits.Papers.Mlqm24.RelabelBlock
 public import QatlibQuantumCircuits.Papers.ModelCount24.PauliCentralizer
 public import QatlibQuantumCircuits.Papers.ModelCount25.CyclicTrace
+public import QatlibQuantumCircuits.Papers.ModelCount25.ErrataAndRefutations
 public import QatlibQuantumCircuits.Papers.ModularMul18.BarrettCorrection
 public import QatlibQuantumCircuits.Papers.MpoEquiv25.MpoTraceCheck
 public import QatlibQuantumCircuits.Papers.MultiCtrl24.DyadicDepth
