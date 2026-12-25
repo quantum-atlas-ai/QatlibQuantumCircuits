@@ -22,6 +22,9 @@ public import QatlibQuantumCircuits.Papers.AnalyticZx24.SpiderDerivative
 public import QatlibQuantumCircuits.Papers.AncFreeArith25.FanoutLadder
 public import QatlibQuantumCircuits.Papers.AncillaBudget22.AncillaBudget
 public import QatlibQuantumCircuits.Papers.AncillaCT12.ControlledError
+public import QatlibQuantumCircuits.Papers.AncillaCT12.DyadicRoundingAndError
+public import QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime
+public import QatlibQuantumCircuits.Papers.AncillaCT12.VolumeSetIdentityErratum
 public import QatlibQuantumCircuits.Papers.AncillaFree25.SpectralGap
 public import QatlibQuantumCircuits.Papers.AngleCompile22.HiddenSignificand
 public import QatlibQuantumCircuits.Papers.ApproxAdder16.ReducedFidelity
