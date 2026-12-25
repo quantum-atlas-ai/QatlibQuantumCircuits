@@ -15773,6 +15773,141 @@
     "statement": "theorem preparationBudget_le_twice : ∀ (qubits ancillas : ℕ),\n  0 < qubits →\n    2 ^ qubits ≤ ↑qubits * (↑qubits + ↑ancillas) →\n      QatlibQuantumCircuits.AncillaBudget22.preparationBudget qubits ancillas ≤ 2 * ↑qubits",
     "statement_sha256": "30b55d376a611a1430b59e6a9365998856176a8d993bb374da3c82cea5af658c"
   },
+  "QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder.control_ops_bound": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "theorem control_ops_bound : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder),\n  ∃ Cc,\n    0 < Cc ∧\n      ∀ (k : ℕ) (φ : ℝ) (a b c d : ℤ),\n        a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = QatlibQuantumCircuits.AncillaCT12.C006.rhs k φ →\n          ↑(self.controlOps k φ a b c d) ≤ Cc * (↑k + 1)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AncillaCT12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem control_ops_bound : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder),\n  ∃ Cc,\n    0 < Cc ∧\n      ∀ (k : ℕ) (φ : ℝ) (a b c d : ℤ),\n        a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = QatlibQuantumCircuits.AncillaCT12.C006.rhs k φ →\n          ↑(self.controlOps k φ a b c d) ≤ Cc * (↑k + 1)",
+    "statement_sha256": "fdbf909c1ecdbc15d797d11e90d822394bc4ce8b07c3c0ef7c1fb917ac234147"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder.gate_bound": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "theorem gate_bound : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder),\n  ∃ Cg,\n    0 < Cg ∧\n      ∀ (k : ℕ) (φ : ℝ) (a b c d : ℤ),\n        a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = QatlibQuantumCircuits.AncillaCT12.C006.rhs k φ →\n          Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n              (Qatlib.Concepts.GateVocabulary.FiniteGateDescription.finiteCodeCircuit 3 (self.circuit k φ a b c d)) ≤\n            Cg * (k + 1)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AncillaCT12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem gate_bound : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder),\n  ∃ Cg,\n    0 < Cg ∧\n      ∀ (k : ℕ) (φ : ℝ) (a b c d : ℤ),\n        a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = QatlibQuantumCircuits.AncillaCT12.C006.rhs k φ →\n          Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n              (Qatlib.Concepts.GateVocabulary.FiniteGateDescription.finiteCodeCircuit 3 (self.circuit k φ a b c d)) ≤\n            Cg * (k + 1)",
+    "statement_sha256": "1cd19dc9fb2ef03e73d0c1dbcd3f5ead7f5349c913184d252846462768b2cc65"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder.legal": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "theorem legal : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder) (k : ℕ) (φ : ℝ) (a b c d : ℤ),\n  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = QatlibQuantumCircuits.AncillaCT12.C006.rhs k φ →\n    Qatlib.Concepts.GateVocabulary.FiniteGateDescription.finiteWordLegal 3 (self.circuit k φ a b c d) = true",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AncillaCT12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem legal : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder) (k : ℕ) (φ : ℝ) (a b c d : ℤ),\n  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = QatlibQuantumCircuits.AncillaCT12.C006.rhs k φ →\n    Qatlib.Concepts.GateVocabulary.FiniteGateDescription.finiteWordLegal 3 (self.circuit k φ a b c d) = true",
+    "statement_sha256": "85698df74116e6f7d58b5a7af7462f85aa5a67fba2e95bd530964b3e6b78be34"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder.prep_ops_bound": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "theorem prep_ops_bound : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder),\n  ∃ Cp,\n    0 < Cp ∧\n      ∀ (k : ℕ) (φ : ℝ) (a b c d : ℤ),\n        a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = QatlibQuantumCircuits.AncillaCT12.C006.rhs k φ →\n          ↑(self.prepOps k φ a b c d) ≤ Cp * (↑k + 1)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AncillaCT12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem prep_ops_bound : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder),\n  ∃ Cp,\n    0 < Cp ∧\n      ∀ (k : ℕ) (φ : ℝ) (a b c d : ℤ),\n        a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = QatlibQuantumCircuits.AncillaCT12.C006.rhs k φ →\n          ↑(self.prepOps k φ a b c d) ≤ Cp * (↑k + 1)",
+    "statement_sha256": "539ba6c61bf79ce6057827cd0b835edfd4b65a7291f17eecebab424106f57d6f"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder.run_eq": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "theorem run_eq : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder) (k : ℕ) (φ : ℝ) (a b c d : ℤ) (α β : ℂ),\n  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = QatlibQuantumCircuits.AncillaCT12.C006.rhs k φ →\n    Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n        (Qatlib.Concepts.GateVocabulary.FiniteGateDescription.finiteCodeCircuit 3 (self.circuit k φ a b c d))\n        (QatlibQuantumCircuits.AncillaCT12.C006.inputState α β) =\n      QatlibQuantumCircuits.AncillaCT12.C006.controlledOutput k φ a b c d α β",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AncillaCT12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem run_eq : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder) (k : ℕ) (φ : ℝ) (a b c d : ℤ) (α β : ℂ),\n  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = QatlibQuantumCircuits.AncillaCT12.C006.rhs k φ →\n    Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n        (Qatlib.Concepts.GateVocabulary.FiniteGateDescription.finiteCodeCircuit 3 (self.circuit k φ a b c d))\n        (QatlibQuantumCircuits.AncillaCT12.C006.inputState α β) =\n      QatlibQuantumCircuits.AncillaCT12.C006.controlledOutput k φ a b c d α β",
+    "statement_sha256": "e0ef78d27deebf1d85f7ef250b9d43a17f44ee2513c7718d53c54f929481b0ea"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.C006.FourSquareOutcome.operand_bound": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "theorem operand_bound : ∀ {M : ℕ} (self : QatlibQuantumCircuits.AncillaCT12.C006.FourSquareOutcome M),\n  2 ≤ M → ∀ op ∈ self.trace, ∀ x ∈ op, |x| < ↑M",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AncillaCT12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem operand_bound : ∀ {M : ℕ} (self : QatlibQuantumCircuits.AncillaCT12.C006.FourSquareOutcome M),\n  2 ≤ M → ∀ op ∈ self.trace, ∀ x ∈ op, |x| < ↑M",
+    "statement_sha256": "11f6662599cd2ca9ee395551e67d556e9ecc28f23452a52a2f955660d3e8b56a"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.C006.FourSquareOutcome.valid": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "theorem valid : ∀ {M : ℕ} (self : QatlibQuantumCircuits.AncillaCT12.C006.FourSquareOutcome M),\n  self.a ^ 2 + self.b ^ 2 + self.c ^ 2 + self.d ^ 2 = ↑M",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AncillaCT12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem valid : ∀ {M : ℕ} (self : QatlibQuantumCircuits.AncillaCT12.C006.FourSquareOutcome M),\n  self.a ^ 2 + self.b ^ 2 + self.c ^ 2 + self.d ^ 2 = ↑M",
+    "statement_sha256": "a79dbda58d7ffc4b0f453efcfec5c48be343a39e05327744f5c3b6b918049b16"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.C006.FourSquareSolver.avg_bound": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "theorem avg_bound : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.FourSquareSolver),\n  ∃ C,\n    0 < C ∧\n      (∀ (M : ℕ),\n          4 ≤ M →\n            QatlibQuantumCircuits.AncillaCT12.C006.expectedTraceOps (self.dist M) ≤\n              C * Real.log ↑M ^ 2 * Real.log (Real.log ↑M)) ∧\n        ∀ M < 4, QatlibQuantumCircuits.AncillaCT12.C006.expectedTraceOps (self.dist M) ≤ C",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AncillaCT12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem avg_bound : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.FourSquareSolver),\n  ∃ C,\n    0 < C ∧\n      (∀ (M : ℕ),\n          4 ≤ M →\n            QatlibQuantumCircuits.AncillaCT12.C006.expectedTraceOps (self.dist M) ≤\n              C * Real.log ↑M ^ 2 * Real.log (Real.log ↑M)) ∧\n        ∀ M < 4, QatlibQuantumCircuits.AncillaCT12.C006.expectedTraceOps (self.dist M) ≤ C",
+    "statement_sha256": "eb68bbf8891843716f155c415dc3ea49ac69ddfe99c3e57e9c885ee00ccf5cde"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.C006.FourSquareSolver.ops_summable": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "theorem ops_summable : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.FourSquareSolver) (M : ℕ),\n  Summable fun r => ((self.dist M) r).toReal * ↑r.trace.length",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AncillaCT12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem ops_summable : ∀ (self : QatlibQuantumCircuits.AncillaCT12.C006.FourSquareSolver) (M : ℕ),\n  Summable fun r => ((self.dist M) r).toReal * ↑r.trace.length",
+    "statement_sha256": "b9f5dc891d603373ccd63bb3657056c99c30c8ecfad02ab96132864d27837a05"
+  },
   "QatlibQuantumCircuits.AncillaCT12.controlled_error": {
     "file": "QatlibQuantumCircuits/Papers/AncillaCT12/ControlledError.lean",
     "module": "QatlibQuantumCircuits.Papers.AncillaCT12.ControlledError",
@@ -15788,6 +15923,151 @@
     ],
     "statement": "theorem controlled_error : ∀ {z γ β : ℂ} {ε : ℝ},\n  ‖z‖ = 1 → ‖γ‖ ≤ 1 → ‖β‖ ≤ 1 → ‖z - γ‖ ≤ ε → ‖β * (z - γ)‖ ^ 2 + ‖β‖ ^ 2 * (1 - ‖γ‖ ^ 2) ≤ ε ^ 2 + 2 * ε",
     "statement_sha256": "925025b21f6ed361520ae2424d0d7751473e666cb0f6d864ceaca22208c76d48"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.controlled_phase_squared_distance": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/DyadicRoundingAndError.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.DyadicRoundingAndError",
+    "note": "§2.2 (p. 3): the squared state distance between the controlled approximate preparation and target α|000⟩ + β e^{iφ}|100⟩ equals |β(e^{iφ} − γ)|² + |β|² ‖g‖².",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AncillaCT12"
+      }
+    ],
+    "statement": "theorem controlled_phase_squared_distance : QatlibQuantumCircuits.AncillaCT12.ControlledDistance.Candidate",
+    "statement_sha256": "4394c52f06fb231a8cc85aee38201de2d819aa977c7f8ddc508b3fbd86028c72"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.controlled_phase_total_error_with_reference": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/DyadicRoundingAndError.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.DyadicRoundingAndError",
+    "note": "§2.2 (p. 3): combining target-amplitude rounding and ancilla leakage gives total output state distance O(2^{-k/2}), both on a single data qubit and when embedded with an arbitrary reference register.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AncillaCT12"
+      }
+    ],
+    "statement": "theorem controlled_phase_total_error_with_reference : QatlibQuantumCircuits.AncillaCT12.TotalError.Candidate",
+    "statement_sha256": "26b57a8f706259398d16d8f5c1087f863406bf43b572f67be19c466348f89cf0"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.dyadic_four_square_completion": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/DyadicRoundingAndError.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.DyadicRoundingAndError",
+    "note": "§2.1 (p. 3): for 0 ≤ φ ≤ π/4 and k ∈ ℕ, Lagrange four-square completion produces a normalized 2-qubit state |v⟩ over ℤ[i, 1/√2] with amplitude γ = (⌊2^k cos φ⌋ + i ⌊2^k sin φ⌋) / 2^k on |00⟩.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "AncillaCT12"
+      }
+    ],
+    "statement": "theorem dyadic_four_square_completion : QatlibQuantumCircuits.AncillaCT12.Target.Candidate",
+    "statement_sha256": "2fa127fbafa959760f80f22bfe70960e62b31d058291b0c58e13f05575e7656a"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.dyadic_phase_rounding_error_bound": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/DyadicRoundingAndError.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.DyadicRoundingAndError",
+    "note": "§2.2 (p. 3): dyadic rounding satisfies |γ − e^{iφ}| ≤ √2 / 2^k and |β(e^{iφ} − γ)|² = O(4^{-k}).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AncillaCT12"
+      }
+    ],
+    "statement": "theorem dyadic_phase_rounding_error_bound : QatlibQuantumCircuits.AncillaCT12.RoundingC008.Candidate",
+    "statement_sha256": "c320d60d6d2c9af2ea04d7bcc7c0d54011b102f361341ea1e837cf7f5c3b21f9"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.four_square_residual_linear_bound": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/DyadicRoundingAndError.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.DyadicRoundingAndError",
+    "note": "§2.1 (p. 3): the four-square integer residual M = 4^k − ⌊2^k cos φ⌋² − ⌊2^k sin φ⌋² satisfies M ≤ 4 · 2^k + C = O(2^k) uniformly on 0 ≤ φ ≤ π/4.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "AncillaCT12"
+      }
+    ],
+    "statement": "theorem four_square_residual_linear_bound : QatlibQuantumCircuits.AncillaCT12.ResidualBound.Candidate",
+    "statement_sha256": "297995f098f029605333be8412bb9cde4917d0a4c4f850074221b6aeadd30559"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.orthogonal_ancilla_leakage_bound": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/DyadicRoundingAndError.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.DyadicRoundingAndError",
+    "note": "§2.2 (p. 3): the orthogonal ancilla component |g⟩ in |v⟩ = γ|00⟩ + |1⟩ ⊗ |g⟩ satisfies ‖g‖² = 1 − |γ|² = O(2^{-k}).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AncillaCT12"
+      }
+    ],
+    "statement": "theorem orthogonal_ancilla_leakage_bound : QatlibQuantumCircuits.AncillaCT12.C009.Candidate",
+    "statement_sha256": "7b83a0e19941cfd459338e49a57d52b5fb3cf220f49c497fd5bc785711491873"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.rabin_shallit_classical_runtime_bound": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "Abstract & §§2.1–2.2 (pp. 1, 3): combining M = O(2^k) with Rabin–Shallit four-square runtime O(log² M · log log M) and O(k) circuit synthesis yields expected classical work O(log²(1/ε) log log(1/ε)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AncillaCT12"
+      }
+    ],
+    "statement": "theorem rabin_shallit_classical_runtime_bound : QatlibQuantumCircuits.AncillaCT12.C006.Candidate",
+    "statement_sha256": "aa19cf3129a47a43fb6b247f1a079f486b9de6bf19e72bd0ba396c76b7ec71a3"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.two_ancilla_controlled_two_level_reduction": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/TwoAncillaAndRuntime.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+    "note": "§2.3 (p. 4): controlling the Giles–Selinger Lemma 20 two-level unitary sequence yields two-level unitaries requiring no third ancilla, keeping the total ancilla count at two.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AncillaCT12"
+      }
+    ],
+    "statement": "theorem two_ancilla_controlled_two_level_reduction : QatlibQuantumCircuits.AncillaCT12.TwoAncilla.Candidate",
+    "statement_sha256": "c0f88998afbbd547d1f5bfa594cf43c2fbd29f15277079bbb57a75c71c471fc4"
+  },
+  "QatlibQuantumCircuits.AncillaCT12.volume_lemma_set_identity_counterexample": {
+    "file": "QatlibQuantumCircuits/Papers/AncillaCT12/VolumeSetIdentityErratum.lean",
+    "module": "QatlibQuantumCircuits.Papers.AncillaCT12.VolumeSetIdentityErratum",
+    "note": "Confirmed erratum e002 (§3, p. 4): refutes the printed set equality {V | ρ(U₀, V) < ε} = {V | ρ(V_min† U₀, V) < ε} (unitary invariance requires V_min† V on the right-hand side; only Haar measures agree).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AncillaCT12",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem volume_lemma_set_identity_counterexample : ¬QatlibQuantumCircuits.AncillaCT12.E002.Candidate",
+    "statement_sha256": "566a695fa119a25389dfc10aead826eb999a883d0855dffe8fcfa0ce95f14ad1"
   },
   "QatlibQuantumCircuits.AncillaFree25.chord_trace_complement": {
     "file": "QatlibQuantumCircuits/Papers/AncillaFree25/SpectralGap.lean",

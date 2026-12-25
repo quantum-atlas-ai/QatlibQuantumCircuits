@@ -343,10 +343,13 @@
     "claims": 3,
     "file": "metadata/papers/AncillaCT12.json",
     "modules": [
-      "QatlibQuantumCircuits.Papers.AncillaCT12.ControlledError"
+      "QatlibQuantumCircuits.Papers.AncillaCT12.ControlledError",
+      "QatlibQuantumCircuits.Papers.AncillaCT12.DyadicRoundingAndError",
+      "QatlibQuantumCircuits.Papers.AncillaCT12.TwoAncillaAndRuntime",
+      "QatlibQuantumCircuits.Papers.AncillaCT12.VolumeSetIdentityErratum"
     ],
-    "supplemental_results": 0,
-    "theorems": 1,
+    "supplemental_results": 2,
+    "theorems": 19,
     "title": "Asymptotically optimal approximation of single qubit unitaries by Clifford and T circuits using a constant number of ancillary qubits",
     "year": "2012"
   },

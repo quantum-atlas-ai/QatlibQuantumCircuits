@@ -1,0 +1,45 @@
+{
+  "paper_id": "AncillaCT12",
+  "source_sha256": "61887ef7bfb5352d5e1ea7f472f6b057da4de6997736ba06d282d9d412119989",
+  "library_commit": "d744a82c0215ea323f2b8dba6be32840e76f90f8",
+  "scope": "c002",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "C",
+      "aspects": {
+        "math": "C",
+        "asymptotic": "C",
+        "circuit": "C",
+        "resource": "C"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "asymptotic": "D",
+        "resource": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [
+    "c003"
+  ],
+  "verified_scope": [
+    "c002"
+  ],
+  "passed": true
+}

@@ -109,7 +109,7 @@
         {
           "library": "QatlibQuantumCircuits",
           "paper_path": "metadata/papers/AncillaCT12.json",
-          "lean_commit": "76b83aa321f28eda585e4745b3acb811c9b3978f",
+          "lean_commit": "d744a82c0215ea323f2b8dba6be32840e76f90f8",
           "rating_source": "paper_record"
         }
       ]

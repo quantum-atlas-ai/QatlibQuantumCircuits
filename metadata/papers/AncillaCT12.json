@@ -55,49 +55,299 @@
         "c001"
       ],
       "note": "Bounds the exact scalar error formula in terms of an arbitrary amplitude approximation ε. It uses the normalization bound on the prepared amplitude and does not use a synthesized state."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.dyadic_four_square_completion",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "§2.1 (p. 3): proves Lagrange four-square completion yields a normalized 2-qubit state |v⟩ over ℤ[i, 1/√2] for all 0 ≤ φ ≤ π/4 and k ∈ ℕ."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.four_square_residual_linear_bound",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "§2.1 (p. 3): proves M = 4^k − ⌊2^k cos φ⌋² − ⌊2^k sin φ⌋² ≤ 4·2^k + C = O(2^k) uniformly on 0 ≤ φ ≤ π/4."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.dyadic_phase_rounding_error_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "§2.2 (p. 3): proves |γ − e^{iφ}| ≤ √2/2^k and |β(e^{iφ} − γ)|² = O(4^{-k})."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.orthogonal_ancilla_leakage_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "§2.2 (p. 3): proves ‖g‖² = 1 − |γ|² = O(2^{-k}) for the orthogonal ancilla state |g⟩."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.controlled_phase_squared_distance",
+      "claims": [
+        "c001"
+      ],
+      "note": "§2.2 (p. 3): proves the exact controlled-preparation squared state distance |β(e^{iφ} − γ)|² + |β|²‖g‖²."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.controlled_phase_total_error_with_reference",
+      "claims": [
+        "c001"
+      ],
+      "note": "§2.2 (p. 3): proves total output state distance O(2^{-k/2}) both on a single data qubit and entangled with an arbitrary reference system."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.two_ancilla_controlled_two_level_reduction",
+      "claims": [
+        "c002"
+      ],
+      "note": "§2.3 (p. 4): proves controlling Giles–Selinger Lemma 20 two-level unitaries yields two-level unitaries needing no third ancilla (total ancillae = 2)."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.rabin_shallit_classical_runtime_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Abstract & §§2.1–2.2 (pp. 1, 3): proves expected classical work O(log²(1/ε) log log(1/ε)) combining M = O(2^k) with Rabin–Shallit four-square solver and O(k) circuit construction."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.volume_lemma_set_identity_counterexample",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed counterexample erratum e001 (§3, p. 4): refutes printed set equality {V | ρ(U₀, V) < ε} = {V | ρ(V_min† U₀, V) < ε}."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder.control_ops_bound",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Structure invariant projection for the §2.1–2.2 Rabin–Shallit & O(k) classical circuit-construction interface."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder.gate_bound",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Structure invariant projection for the §2.1–2.2 Rabin–Shallit & O(k) classical circuit-construction interface."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder.legal",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Structure invariant projection for the §2.1–2.2 Rabin–Shallit & O(k) classical circuit-construction interface."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder.prep_ops_bound",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Structure invariant projection for the §2.1–2.2 Rabin–Shallit & O(k) classical circuit-construction interface."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.C006.ClassicalCircuitBuilder.run_eq",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Structure invariant projection for the §2.1–2.2 Rabin–Shallit & O(k) classical circuit-construction interface."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.C006.FourSquareOutcome.operand_bound",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Structure invariant projection for the §2.1–2.2 Rabin–Shallit & O(k) classical circuit-construction interface."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.C006.FourSquareOutcome.valid",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Structure invariant projection for the §2.1–2.2 Rabin–Shallit & O(k) classical circuit-construction interface."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.C006.FourSquareSolver.avg_bound",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Structure invariant projection for the §2.1–2.2 Rabin–Shallit & O(k) classical circuit-construction interface."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.AncillaCT12.C006.FourSquareSolver.ops_summable",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Structure invariant projection for the §2.1–2.2 Rabin–Shallit & O(k) classical circuit-construction interface."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Counterexample to the §3 (p. 4) Lemma 1 volume-argument printed set equality {V | ρ(U₀, V) < ε} = {V | ρ(V_min† U₀, V) < ε}: unitary invariance yields ρ(U₀, V) = ρ(V_min† U₀, V_min† V), so the two sets differ whenever V_min ≠ I (only their Haar measures agree by left invariance).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§3, p. 4 (Lemma 1 proof, line after unitary invariance)",
+        "note": "Lean proof backing confirmed erratum e001."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Interface structure invariants (ClassicalCircuitBuilder, FourSquareOutcome, FourSquareSolver) formalizing the Giles–Selinger & Rabin–Shallit subroutine specifications used in rabin_shallit_classical_runtime_bound.",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "basis": {
+        "locator": "§§2.1–2.2, p. 3",
+        "note": "Lean structure-field projections supporting the c002 classical runtime theorem."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "§3, p. 4 (Lemma 1 volume proof): immediately after invoking unitary invariance of the Frobenius distance ρ, the paper prints the set equality {V | ρ(U₀, V) < ε} = {V | ρ(V_min† U₀, V) < ε}. Unitary invariance actually yields ρ(U₀, V) = ρ(V_min† U₀, V_min† V), so the printed sets are not equal (only their Haar measures coincide via left-invariance V ↦ V_min V). Retaining V_min† V or applying Haar left-invariance restores the volume step.",
+      "source": {
+        "locator": "§3, p. 4 (Lemma 1 proof, set equality after unitary invariance)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1212.0822v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:1212.0822v2 p. 4. volume_lemma_set_identity_counterexample proves ¬ QatlibQuantumCircuits.AncillaCT12.E002.Candidate in Lean."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.volume_lemma_set_identity_counterexample",
+          "file": "QatlibQuantumCircuits/Papers/AncillaCT12/VolumeSetIdentityErratum.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
-      "target": "Controlled phase approximation, normalized dyadic state preparation and the volume lower bound.",
-      "boundary": "§§2.1–2.2, dyadic state and controlled-preparation error: Bounds the exact scalar error formula in terms of an arbitrary amplitude approximation ε. It uses the normalization bound on the prepared amplitude and does not use a synthesized state. §§2.1–2.3, approximation construction and count: The stated source obligation remains open. §3, Lemma 1: The stated source obligation remains open.",
+      "target": "Controlled phase approximation, normalized dyadic four-square state preparation, classical complexity reduction, and the Lemma 1 volume lower bound.",
+      "boundary": "c001 (§§2.1–2.2 dyadic state completion, rounding, leakage, and controlled-preparation O(2^{-k/2}) error with reference system) is fully proved (Grade A). c002 is restricted (Grade C): four-square completion, M = O(2^k), two-ancilla controlled two-level reduction, and Rabin–Shallit expected classical runtime are proved, while arbitrary U(2) Euler synthesis and Giles–Selinger Lemma 20 O(k) gate count remain open. c003 (§3 Lemma 1 Haar-volume lower bound) remains open; confirmed erratum e001 refutes its printed set equality on p. 4.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumCircuits.AncillaCT12.controlled_error",
+          "coverage": "partial_support",
+          "note": "Scalar amplitude+leakage error bound ε² + 2ε."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.controlled_phase_squared_distance",
+          "coverage": "full",
+          "note": "Exact controlled-preparation squared distance formula."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.controlled_phase_total_error_with_reference",
+          "coverage": "full",
+          "note": "Full O(2^{-k/2}) error bound with and without an arbitrary reference register."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.dyadic_four_square_completion",
+          "coverage": "full",
+          "note": "Lagrange four-square completion yielding normalized 2-qubit state over ℤ[i, 1/√2]."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.dyadic_phase_rounding_error_bound",
+          "coverage": "full",
+          "note": "Exact |γ − e^{iφ}| ≤ √2/2^k and O(4^{-k}) bound."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.four_square_residual_linear_bound",
+          "coverage": "full",
+          "note": "Uniform O(2^k) bound on four-square residual M."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.orthogonal_ancilla_leakage_bound",
+          "coverage": "full",
+          "note": "Exact ‖g‖² = 1 − |γ|² = O(2^{-k}) leakage bound."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.rabin_shallit_classical_runtime_bound",
           "coverage": "restricted",
-          "note": "Bounds the exact scalar error formula in terms of an arbitrary amplitude approximation ε. It uses the normalization bound on the prepared amplitude and does not use a synthesized state."
+          "note": "Expected classical runtime O(log²(1/ε) log log(1/ε)) combining M = O(2^k) with Rabin–Shallit & O(k) circuit construction."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.two_ancilla_controlled_two_level_reduction",
+          "coverage": "restricted",
+          "note": "§2.3 controlled two-level reduction preserving two ancillae."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Precision scaling, gate upper and lower bounds, and expected classical runtime.",
-      "boundary": "§§2.1–2.3, approximation construction and count: The stated source obligation remains open. §3, Lemma 1: The stated source obligation remains open."
+      "rank": "C",
+      "target": "Precision scaling, Clifford+T gate upper and lower bounds, and expected classical runtime O(log²(1/ε) log log(1/ε)).",
+      "boundary": "c002 is covered at Grade C (restricted): M = O(2^k) and Rabin–Shallit expected classical runtime O(log²(1/ε) log log(1/ε)) are formally proved (eliminating the prior Grade D on asymptotic). The O(log(1/ε)) Clifford+T gate upper bound for arbitrary U(2) and the §3 Lemma 1 Ω(log(1/ε)) lower bound (c003) remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.four_square_residual_linear_bound",
+          "coverage": "restricted",
+          "note": "Uniform M = O(2^k) scaling."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.rabin_shallit_classical_runtime_bound",
+          "coverage": "restricted",
+          "note": "Expected classical runtime O(log²(1/ε) log log(1/ε))."
+        }
+      ]
     },
     "circuit": {
       "rank": "C",
-      "target": "Clifford+T implementation of the controlled preparation and arbitrary single-qubit unitary.",
-      "boundary": "§§2.1–2.2, dyadic state and controlled-preparation error: Bounds the exact scalar error formula in terms of an arbitrary amplitude approximation ε. It uses the normalization bound on the prepared amplitude and does not use a synthesized state. §§2.1–2.3, approximation construction and count: The stated source obligation remains open.",
+      "target": "Controlled two-ancilla phase preparation and Clifford+T implementation of arbitrary single-qubit unitaries.",
+      "boundary": "c001 (controlled approximate phase preparation error on 3-qubit & reference-extended registers) is fully proved (Grade A). c002 is restricted (Grade C): controlled two-level unitary reduction eliminating the third ancilla (§2.3) is proved, while full Clifford+T compilation of Giles–Selinger Lemma 20 and arbitrary U(2) Euler decomposition remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumCircuits.AncillaCT12.controlled_error",
+          "coverage": "partial_support",
+          "note": "Scalar error bound."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.controlled_phase_squared_distance",
+          "coverage": "full",
+          "note": "Exact controlled-preparation squared state distance."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.controlled_phase_total_error_with_reference",
+          "coverage": "full",
+          "note": "O(2^{-k/2}) total error for controlled preparation with reference register."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.two_ancilla_controlled_two_level_reduction",
           "coverage": "restricted",
-          "note": "Bounds the exact scalar error formula in terms of an arbitrary amplitude approximation ε. It uses the normalization bound on the prepared amplitude and does not use a synthesized state."
+          "note": "§2.3 controlled two-level reduction eliminating the third ancilla."
         }
       ]
     },
     "resource": {
-      "rank": "D",
-      "target": "Clifford+T gate count, two clean ancillae and finite-library lower bounds.",
-      "boundary": "§§2.1–2.3, approximation construction and count: The stated source obligation remains open. §3, Lemma 1: The stated source obligation remains open."
+      "rank": "C",
+      "target": "Clifford+T gate count, two clean ancillae, expected classical work, and finite-library gate lower bounds.",
+      "boundary": "c002 is covered at Grade C (restricted): two clean ancillae (§2.3) and O(log²(1/ε) log log(1/ε)) expected classical operations (§§2.1–2.2) are formally proved (eliminating the prior Grade D on resource). The O(log(1/ε)) Clifford+T gate count and §3 Lemma 1 Ω(log(1/ε)) lower bound (c003) remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.rabin_shallit_classical_runtime_bound",
+          "coverage": "restricted",
+          "note": "Proves O(log²(1/ε) log log(1/ε)) expected classical work."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.AncillaCT12.two_ancilla_controlled_two_level_reduction",
+          "coverage": "restricted",
+          "note": "Proves two clean ancillae suffice via controlled two-level unitaries."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "76b83aa321f28eda585e4745b3acb811c9b3978f"
+    "library_commit": "d744a82c0215ea323f2b8dba6be32840e76f90f8",
+    "note": "Incremental upgrade: c001 upgraded to Grade A (full) on math & circuit; c002 upgraded from D to C across all four dimensions (eliminating D on asymptotic & resource); confirmed erratum e001 recorded on §3 Lemma 1. c003 remains explicitly open."
   }
 }

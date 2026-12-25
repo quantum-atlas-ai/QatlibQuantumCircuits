@@ -1,0 +1,197 @@
+{
+  "paper_id": "AncillaCT12",
+  "source_sha256": "61887ef7bfb5352d5e1ea7f472f6b057da4de6997736ba06d282d9d412119989",
+  "library_commit": "d744a82c0215ea323f2b8dba6be32840e76f90f8",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§§2.1–2.2, p. 3: dyadic four-square state completion, rounding error, ancilla leakage, and controlled-preparation error O(2^{-k/2})": [
+        "c001"
+      ],
+      "§§2.1–2.3, pp. 2–4: two-ancilla Clifford+T approximation construction, O(log(1/ε)) gates, and O(log²(1/ε) log log(1/ε)) expected classical work": [
+        "c002"
+      ],
+      "§3, p. 4, Lemma 1: Ω(log(1/ε)) gate lower bound for fixed ancilla count and finite universal library": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§§2.1–2.2 (p. 3) assert Lagrange four-square completion over ℤ[i, 1/√2], M = O(2^k), |γ − e^{iφ}| ≤ √2/2^k, 1 − |γ|² = O(2^{-k}), exact squared distance |β(e^{iφ} − γ)|² + |β|²‖g‖², and O(2^{-k/2}) error with or without a reference system.",
+        "circuit": "§2.2 (p. 3) asserts controlled application of the 2-qubit state-preparation circuit C on clean ancillae |00⟩ realizes the approximate phase gate with error O(2^{-k/2})."
+      },
+      "c002": {
+        "math": "§§2.1–2.3 (pp. 2–4) assert dyadic rounding, four-square completion, and controlled two-level synthesis approximate any single-qubit unitary to precision ε.",
+        "asymptotic": "Abstract & §§2.1–2.2 (pp. 1, 3) assert O(log(1/ε)) Clifford+T gates and O(log²(1/ε) log log(1/ε)) expected classical operations.",
+        "circuit": "§§2.2–2.3 (pp. 2–4) assert controlled Clifford+T synthesis using at most two clean |0⟩ ancillae via controlled two-level unitaries.",
+        "resource": "Abstract & §§2.2–2.3 assert O(log(1/ε)) gates, ≤ 2 clean ancillae, and O(log²(1/ε) log log(1/ε)) expected classical runtime."
+      },
+      "c003": {
+        "math": "§3, Lemma 1 (p. 4) asserts a Haar-volume covering argument giving a unitary V(ε) not ε-approximable within M_{V(ε)} by ≤ k gates.",
+        "asymptotic": "§3, Lemma 1 (p. 4) asserts Ω(log(1/ε)) worst-case gate scaling.",
+        "resource": "§3, Lemma 1 (p. 4) asserts a finite-library gate-count lower bound Ω(log(1/ε)) for fixed ancilla count m."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Checked PDF p. 3. Proved four-square completion (dyadic_four_square_completion), M = O(2^k) (four_square_residual_linear_bound), |γ − e^{iφ}| ≤ √2/2^k (dyadic_phase_rounding_error_bound), ‖g‖² = O(2^{-k}) (orthogonal_ancilla_leakage_bound), exact squared distance (controlled_phase_squared_distance), and O(2^{-k/2}) total error with reference system (controlled_phase_total_error_with_reference).",
+        "errata": []
+      },
+      "c002": {
+        "test": "Checked PDF pp. 1–4. Proved four-square completion, M = O(2^k), two-ancilla controlled two-level reduction (two_ancilla_controlled_two_level_reduction), and Rabin–Shallit O(log²(1/ε) log log(1/ε)) expected classical work (rabin_shallit_classical_runtime_bound). Remaining open sub-steps: Giles–Selinger Lemma 20 O(k) Clifford+T gate count and Euler reduction for arbitrary U(2).",
+        "errata": []
+      },
+      "c003": {
+        "test": "Checked PDF p. 4. Volume lower bound remains open; proved counterexample to the printed Lemma 1 set equality {V | ρ(U₀, V) < ε} = {V | ρ(V_min† U₀, V) < ε} (e001: volume_lemma_set_identity_counterexample).",
+        "errata": [
+          "e001"
+        ]
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Controlled phase approximation, normalized dyadic four-square state preparation, classical complexity reduction, and the Lemma 1 volume lower bound.",
+      "boundary": "c001 (§§2.1–2.2 dyadic state completion, rounding, leakage, and controlled-preparation O(2^{-k/2}) error with reference system) is fully proved (Grade A). c002 is restricted (Grade C): four-square completion, M = O(2^k), two-ancilla controlled two-level reduction, and Rabin–Shallit expected classical runtime are proved, while arbitrary U(2) Euler synthesis and Giles–Selinger Lemma 20 O(k) gate count remain open. c003 (§3 Lemma 1 Haar-volume lower bound) remains open; confirmed erratum e001 refutes its printed set equality on p. 4.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.AncillaCT12.controlled_error": {
+              "coverage": "partial_support",
+              "note": "Scalar amplitude+leakage error bound ε² + 2ε."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.dyadic_four_square_completion": {
+              "coverage": "full",
+              "note": "Lagrange four-square completion yielding normalized 2-qubit state over ℤ[i, 1/√2]."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.four_square_residual_linear_bound": {
+              "coverage": "full",
+              "note": "Uniform O(2^k) bound on four-square residual M."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.dyadic_phase_rounding_error_bound": {
+              "coverage": "full",
+              "note": "Exact |γ − e^{iφ}| ≤ √2/2^k and O(4^{-k}) bound."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.orthogonal_ancilla_leakage_bound": {
+              "coverage": "full",
+              "note": "Exact ‖g‖² = 1 − |γ|² = O(2^{-k}) leakage bound."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.controlled_phase_squared_distance": {
+              "coverage": "full",
+              "note": "Exact controlled-preparation squared distance formula."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.controlled_phase_total_error_with_reference": {
+              "coverage": "full",
+              "note": "Full O(2^{-k/2}) error bound with and without an arbitrary reference register."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumCircuits.AncillaCT12.two_ancilla_controlled_two_level_reduction": {
+              "coverage": "restricted",
+              "note": "§2.3 controlled two-level reduction preserving two ancillae."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.rabin_shallit_classical_runtime_bound": {
+              "coverage": "restricted",
+              "note": "Expected classical runtime O(log²(1/ε) log log(1/ε)) combining M = O(2^k) with Rabin–Shallit & O(k) circuit construction."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Precision scaling, Clifford+T gate upper and lower bounds, and expected classical runtime O(log²(1/ε) log log(1/ε)).",
+      "boundary": "c002 is covered at Grade C (restricted): M = O(2^k) and Rabin–Shallit expected classical runtime O(log²(1/ε) log log(1/ε)) are formally proved (eliminating the prior Grade D on asymptotic). The O(log(1/ε)) Clifford+T gate upper bound for arbitrary U(2) and the §3 Lemma 1 Ω(log(1/ε)) lower bound (c003) remain open.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumCircuits.AncillaCT12.four_square_residual_linear_bound": {
+              "coverage": "restricted",
+              "note": "Uniform M = O(2^k) scaling."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.rabin_shallit_classical_runtime_bound": {
+              "coverage": "restricted",
+              "note": "Expected classical runtime O(log²(1/ε) log log(1/ε))."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "target": "Controlled two-ancilla phase preparation and Clifford+T implementation of arbitrary single-qubit unitaries.",
+      "boundary": "c001 (controlled approximate phase preparation error on 3-qubit & reference-extended registers) is fully proved (Grade A). c002 is restricted (Grade C): controlled two-level unitary reduction eliminating the third ancilla (§2.3) is proved, while full Clifford+T compilation of Giles–Selinger Lemma 20 and arbitrary U(2) Euler decomposition remain open.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.AncillaCT12.controlled_error": {
+              "coverage": "partial_support",
+              "note": "Scalar error bound."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.controlled_phase_squared_distance": {
+              "coverage": "full",
+              "note": "Exact controlled-preparation squared state distance."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.controlled_phase_total_error_with_reference": {
+              "coverage": "full",
+              "note": "O(2^{-k/2}) total error for controlled preparation with reference register."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumCircuits.AncillaCT12.two_ancilla_controlled_two_level_reduction": {
+              "coverage": "restricted",
+              "note": "§2.3 controlled two-level reduction eliminating the third ancilla."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Clifford+T gate count, two clean ancillae, expected classical work, and finite-library gate lower bounds.",
+      "boundary": "c002 is covered at Grade C (restricted): two clean ancillae (§2.3) and O(log²(1/ε) log log(1/ε)) expected classical operations (§§2.1–2.2) are formally proved (eliminating the prior Grade D on resource). The O(log(1/ε)) Clifford+T gate count and §3 Lemma 1 Ω(log(1/ε)) lower bound (c003) remain open.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumCircuits.AncillaCT12.two_ancilla_controlled_two_level_reduction": {
+              "coverage": "restricted",
+              "note": "Proves two clean ancillae suffice via controlled two-level unitaries."
+            },
+            "QatlibQuantumCircuits.AncillaCT12.rabin_shallit_classical_runtime_bound": {
+              "coverage": "restricted",
+              "note": "Proves O(log²(1/ε) log log(1/ε)) expected classical work."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  }
+}
