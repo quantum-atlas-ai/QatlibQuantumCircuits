@@ -538,7 +538,10 @@ public import QatlibQuantumCircuits.Papers.LeakageModel25.RetainedPopulation
 public import QatlibQuantumCircuits.Papers.LeakageRb15.TwoPopulations
 public import QatlibQuantumCircuits.Papers.LearnSynth23.PhaseAnchor
 public import QatlibQuantumCircuits.Papers.LevelCompact08.IdentityTemplate
+public import QatlibQuantumCircuits.Papers.LinearCnot03.AlgorithmErrata
+public import QatlibQuantumCircuits.Papers.LinearCnot03.AlgorithmRuntime
 public import QatlibQuantumCircuits.Papers.LinearCnot03.Counting
+public import QatlibQuantumCircuits.Papers.LinearCnot03.WorstCaseThetaBound
 public import QatlibQuantumCircuits.Papers.LinearSynth11.LineCost
 public import QatlibQuantumCircuits.Papers.LocalAdder13.LeadingDepth
 public import QatlibQuantumCircuits.Papers.LogicalRb17.ThreeBitLogical
