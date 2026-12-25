@@ -213,7 +213,7 @@
         {
           "library": "QatlibQuantumCircuits",
           "paper_path": "metadata/papers/ModelCount25.json",
-          "lean_commit": "39bec6a54824b8cd1c4a164e68724aed4a3c3dc6",
+          "lean_commit": "10e240d17d00c2089acb57813d041633ac227a73",
           "rating_source": "paper_record"
         }
       ]

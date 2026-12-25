@@ -60,10 +60,235 @@
         "c001"
       ],
       "note": "Using the identity as the second transition specializes the closed sum to the trace of the first transition."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.ModelCount25.t_gate_matrix_typo_refutation",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed erratum e001 (p. 3 & §7.2 p. 13): refutes the literal printed T = diag(1, i) = S against S = TT."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.ModelCount25.example9_maxwmc_arithmetic_refutation",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Confirmed erratum e002 (§4, p. 10, Example 9): refutes printed Max#SAT weights 0.854 and 1 against exact 1 + 1/√2 and 2."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.ModelCount25.prop11_cb_threshold_inequivalence",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Confirmed erratum e003 (§5, p. 11, Proposition 11): proves computational-basis threshold |c|/2ⁿ > 1 − ε is inequivalent to fidelity ≥ 1 − ε."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.ModelCount25.circuit_fidelity_unnormalized_trace_refutation",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Confirmed erratum e004 (§5, p. 11, after Theorem 10): refutes unnormalized Fid_J(U, V) = Tr(U† V) = Fid_J(I, V U†)."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.ModelCount25.lcpb_unconstrained_aux_var_collapse_refutation",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "Confirmed erratum e005 (§4, pp. 8–10, Eqs. (7)/(13)): refutes literal LC-PB Proposition 8 due to unconstrained auxiliary variable u with W(r)+W(¬r) = −1 + 1 = 0 collapsing WMC to 0."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Refutation of the literal p. 3 printing T = diag(1, i) = S against p. 13's identity S = TT.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2, p. 3 & §7.2, p. 13",
+        "note": "Lean proof backing confirmed erratum e001."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Refutation of §4 Example 9 (p. 10) printed Max#SAT weights (0.854 for C₁, 1 for C₂) against the exact values 1 + 1/√2 and 2.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§4, Example 9, p. 10",
+        "note": "Lean proof backing confirmed erratum e002."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Proof that the §5 Proposition 11 (p. 11) computational-basis threshold |c|/2ⁿ > 1 − ε is inequivalent to the fidelity threshold Fid_J ≥ 1 − ε due to the omitted square and strict inequality.",
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "basis": {
+        "locator": "§5, Proposition 11, p. 11",
+        "note": "Lean proof backing confirmed erratum e003."
+      }
+    },
+    {
+      "id": "s004",
+      "statement": "Refutation of the §5 (p. 11, paragraph after Theorem 10) unnormalized circuit-fidelity chain Fid_J(U, V) = Tr(U† V) = Fid_J(I, V U†) (missing 1/4ⁿ and |·|²).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§5, p. 11 (after Theorem 10)",
+        "note": "Lean proof backing confirmed erratum e004."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "Refutation of §4 Proposition 8 for the literal LC-PB encoding (pp. 8–10, Eqs. (7) and (13)): an unconstrained auxiliary variable u with W(r) + W(¬r) = −1 + 1 = 0 collapses the weighted model count to 0 (witnessed at n = 1, G₁ = {I, Z}, U₁ = Z).",
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "basis": {
+        "locator": "§4, pp. 8–10, Eqs. (7) & (13), Prop. 8",
+        "note": "Lean proof backing confirmed erratum e005."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "§2, p. 3 prints both S and T as diag(1, i), whereas §7.2 (p. 13) uses S = TT (Table 2 gives T = diag(1, e^{iπ/4})). Under the literal p. 3 definition, T² = diag(1, −1) ≠ diag(1, i) = S.",
+      "source": {
+        "locator": "§2, p. 3 (gate matrix display) & §7.2, p. 13 (`S = TT`)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2508.00416v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2508.00416v2 pp. 3, 13. Proved in t_gate_matrix_typo_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumCircuits.ModelCount25.t_gate_matrix_typo_refutation",
+          "file": "QatlibQuantumCircuits/Papers/ModelCount25/ErrataAndRefutations.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "§4, Example 9 (p. 10) reports weighted model counts 0.854 for C₁ = T and 1 for C₂ = I under the computational-basis encoding. Under the paper's own encoding rules, the exact weights are 1 + 1/√2 (≈ 1.707) for C₁ and 2 for C₂ (off by a factor of 2).",
+      "source": {
+        "locator": "§4, Example 9, p. 10",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2508.00416v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2508.00416v2 p. 10. Proved in example9_maxwmc_arithmetic_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumCircuits.ModelCount25.example9_maxwmc_arithmetic_refutation",
+          "file": "QatlibQuantumCircuits/Papers/ModelCount25/ErrataAndRefutations.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "§5, Proposition 11 (p. 11) translates the fidelity bound Fid_J ≥ 1 − ε into the computational-basis Max#SAT threshold |c|/2ⁿ > 1 − ε. Since Fid_J = |c|²/4ⁿ = (|c|/2ⁿ)², the printed condition omits the square (or √(1 − ε)) and replaces ≥ with strict >, making the two conditions inequivalent.",
+      "source": {
+        "locator": "§5, Proposition 11, p. 11",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2508.00416v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2508.00416v2 p. 11. Proved in prop11_cb_threshold_inequivalence."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumCircuits.ModelCount25.prop11_cb_threshold_inequivalence",
+          "file": "QatlibQuantumCircuits/Papers/ModelCount25/ErrataAndRefutations.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "§5, p. 11 (paragraph after Theorem 10) writes Fid_J(C₁, C₂) = Tr(C₁† C₂) = Tr(C₂ C₁†) = Fid_J(I, C₂ C₁†), omitting both the 1/4ⁿ normalization factor and the squared modulus |·|² from Eq. (2) on p. 4.",
+      "source": {
+        "locator": "§5, p. 11 (paragraph immediately following proof of Theorem 10)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2508.00416v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2508.00416v2 pp. 4, 11. Proved in circuit_fidelity_unnormalized_trace_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumCircuits.ModelCount25.circuit_fidelity_unnormalized_trace_refutation",
+          "file": "QatlibQuantumCircuits/Papers/ModelCount25/ErrataAndRefutations.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "§4, pp. 8–10 (Eqs. (7) and (13), Proposition 8): in the literal LC-PB encoding, an unused/unconstrained auxiliary phase variable u (such as the rotation indicator r with weights W(r) = −1, W(¬r) = 1) contributes a multiplicative factor W(r) + W(¬r) = 0, collapsing the entire weighted model count to 0 even for an exact synthesis (witnessed at n = 1, G₁ = {I, Z}, U₁ = Z).",
+      "source": {
+        "locator": "§4, pp. 8–10, Eqs. (7) & (13) and Proposition 8",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2508.00416v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2508.00416v2 pp. 8–10. Proved in lcpb_unconstrained_aux_var_collapse_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumCircuits.ModelCount25.lcpb_unconstrained_aux_var_collapse_refutation",
+          "file": "QatlibQuantumCircuits/Papers/ModelCount25/ErrataAndRefutations.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
@@ -112,6 +337,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "39bec6a54824b8cd1c4a164e68724aed4a3c3dc6"
+    "library_commit": "10e240d17d00c2089acb57813d041633ac227a73",
+    "note": "Added five formally proved, non-degenerate errata/refutations (e001–e005) verified directly against arXiv:2508.00416v2. Existing coverage ranks (C/not_applicable/C/D) are preserved unchanged."
   }
 }

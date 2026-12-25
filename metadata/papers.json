@@ -4657,10 +4657,11 @@
     "claims": 3,
     "file": "metadata/papers/ModelCount25.json",
     "modules": [
-      "QatlibQuantumCircuits.Papers.ModelCount25.CyclicTrace"
+      "QatlibQuantumCircuits.Papers.ModelCount25.CyclicTrace",
+      "QatlibQuantumCircuits.Papers.ModelCount25.ErrataAndRefutations"
     ],
-    "supplemental_results": 0,
-    "theorems": 2,
+    "supplemental_results": 5,
+    "theorems": 7,
     "title": "Reducing Quantum Circuit Synthesis to #SAT",
     "year": "2025"
   },

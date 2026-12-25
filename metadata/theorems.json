@@ -52154,6 +52154,21 @@
     "statement": "theorem scalar_of_pauli_commute : ∀ {Wire : Type u_1} [inst : DecidableEq Wire] [inst_1 : Fintype Wire] (operator : Matrix (Wire → Bool) (Wire → Bool) ℂ),\n  (∀ (i : Wire),\n      QatlibQuantumCircuits.ModelCount24.xGate i * operator = operator * QatlibQuantumCircuits.ModelCount24.xGate i) →\n    (∀ (i : Wire),\n        QatlibQuantumCircuits.ModelCount24.zGate i * operator = operator * QatlibQuantumCircuits.ModelCount24.zGate i) →\n      ∃ coefficient, operator = coefficient • 1",
     "statement_sha256": "6dd3b937f18f7ddda32b387839763778cc94387748a815193962e1546027324e"
   },
+  "QatlibQuantumCircuits.ModelCount25.circuit_fidelity_unnormalized_trace_refutation": {
+    "file": "QatlibQuantumCircuits/Papers/ModelCount25/ErrataAndRefutations.lean",
+    "module": "QatlibQuantumCircuits.Papers.ModelCount25.ErrataAndRefutations",
+    "note": "Confirmed erratum e004 (§5, p. 11, paragraph after Theorem 10): refutes the unnormalized equality Fid_J(U, V) = Tr(U† V) = Fid_J(I, V U†) (missing 1/4ⁿ and |·|²).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ModelCount25",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem circuit_fidelity_unnormalized_trace_refutation : ¬QatlibQuantumCircuits.ModelCount25.CircuitFidelityChain.Candidate",
+    "statement_sha256": "dee01174e471dcd6ffadbaebbe58006eceebae3919b477d50ebe94caf2a7b8aa"
+  },
   "QatlibQuantumCircuits.ModelCount25.closedWeight_eq_trace": {
     "file": "QatlibQuantumCircuits/Papers/ModelCount25/CyclicTrace.lean",
     "module": "QatlibQuantumCircuits.Papers.ModelCount25.CyclicTrace",
@@ -52170,6 +52185,21 @@
     "statement": "theorem closedWeight_eq_trace : ∀ {ι : Type u_1} [inst : Fintype ι] (A B : Matrix ι ι ℂ),\n  QatlibQuantumCircuits.ModelCount25.closedWeight A B = (A * B).trace",
     "statement_sha256": "07c380e1157ceed093538af3450a5e45753c67fd7365ecbe564bcaa22d52eb29"
   },
+  "QatlibQuantumCircuits.ModelCount25.example9_maxwmc_arithmetic_refutation": {
+    "file": "QatlibQuantumCircuits/Papers/ModelCount25/ErrataAndRefutations.lean",
+    "module": "QatlibQuantumCircuits.Papers.ModelCount25.ErrataAndRefutations",
+    "note": "Confirmed erratum e002 (§4, p. 10, Example 9): refutes the printed Max#SAT counts (0.854 for C₁, 1 for C₂) against the exact values 1 + 1/√2 and 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ModelCount25",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem example9_maxwmc_arithmetic_refutation : ¬ModelCount25E002.Candidate",
+    "statement_sha256": "bc87dcea60d43e1f9673114a318c11e576f2bf153ff4d0526a41ab8e4bd407c9"
+  },
   "QatlibQuantumCircuits.ModelCount25.identity_closure": {
     "file": "QatlibQuantumCircuits/Papers/ModelCount25/CyclicTrace.lean",
     "module": "QatlibQuantumCircuits.Papers.ModelCount25.CyclicTrace",
@@ -52185,6 +52215,51 @@
     ],
     "statement": "theorem identity_closure : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι ℂ),\n  QatlibQuantumCircuits.ModelCount25.closedWeight A 1 = A.trace",
     "statement_sha256": "4af0f9084ac2a6f8bee7bbc2f688944f2abec431b7a74d9a15c020a521c26105"
+  },
+  "QatlibQuantumCircuits.ModelCount25.lcpb_unconstrained_aux_var_collapse_refutation": {
+    "file": "QatlibQuantumCircuits/Papers/ModelCount25/ErrataAndRefutations.lean",
+    "module": "QatlibQuantumCircuits.Papers.ModelCount25.ErrataAndRefutations",
+    "note": "Confirmed erratum e005 (§4, pp. 8–10, Eqs. (7) and (13)): refutes Proposition 8 for the literal LC-PB encoding because an unconstrained auxiliary variable u with W(r)+W(¬r) = −1 + 1 = 0 collapses the WMC to 0 (witnessed at n = 1, G₁ = {I, Z}, U₁ = Z).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ModelCount25",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem lcpb_unconstrained_aux_var_collapse_refutation : ¬ModelCount25C008.Candidate",
+    "statement_sha256": "30314e8d64cf0a3a5f7c7e0ce42d2ac1c0324c9006dc3ee3ea83e365400fef5b"
+  },
+  "QatlibQuantumCircuits.ModelCount25.prop11_cb_threshold_inequivalence": {
+    "file": "QatlibQuantumCircuits/Papers/ModelCount25/ErrataAndRefutations.lean",
+    "module": "QatlibQuantumCircuits.Papers.ModelCount25.ErrataAndRefutations",
+    "note": "Confirmed erratum e003 (§5, p. 11, Proposition 11): proves the computational-basis threshold |c|/2ⁿ > 1 − ε is not equivalent to the fidelity threshold Fid_J ≥ 1 − ε (missing square and strict inequality).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ModelCount25",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem prop11_cb_threshold_inequivalence : ModelCount25E004.Candidate",
+    "statement_sha256": "371eb1f5283e90cde93a12be906255a51130243c3069a6cd860cf03ddf7450d7"
+  },
+  "QatlibQuantumCircuits.ModelCount25.t_gate_matrix_typo_refutation": {
+    "file": "QatlibQuantumCircuits/Papers/ModelCount25/ErrataAndRefutations.lean",
+    "module": "QatlibQuantumCircuits.Papers.ModelCount25.ErrataAndRefutations",
+    "note": "Confirmed erratum e001 (p. 3 & §7.2 p. 13): refutes the literal p. 3 printing T = diag(1, i) = S against p. 13's identity S = TT.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ModelCount25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem t_gate_matrix_typo_refutation : ¬QatlibQuantumCircuits.ModelCount25.ErratumE001.Candidate",
+    "statement_sha256": "e07aeb0bde9d58343c816e51344501aef44b4ae6c7a947551882f6bfc3f27903"
   },
   "QatlibQuantumCircuits.ModularMul18.correct_candidate": {
     "file": "QatlibQuantumCircuits/Papers/ModularMul18/BarrettCorrection.lean",
