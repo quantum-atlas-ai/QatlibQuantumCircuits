@@ -554,6 +554,10 @@ public import QatlibQuantumCircuits.Papers.MeasFlowDet07.MainResults.ConjugateBo
 public import QatlibQuantumCircuits.Papers.MeasFlowDet07.MainResults.GFlowAlgebra
 public import QatlibQuantumCircuits.Papers.MeasFlowDet07.MainResults.PlaneAnachronical
 public import QatlibQuantumCircuits.Papers.MeasFlowDet07.MainResults.PlaneLemma
+public import QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection
+public import QatlibQuantumCircuits.Papers.MeasureOnly00.CircuitsAndIrregular
+public import QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers
+public import QatlibQuantumCircuits.Papers.MeasureOnly00.GatesAndByproducts
 public import QatlibQuantumCircuits.Papers.MeasureOnly00.TeleportBound.MeasurementComposition
 public import QatlibQuantumCircuits.Papers.MeasureOnly00.TeleportBound.MeasurementCompositionDefs
 public import QatlibQuantumCircuits.Papers.MeasureOnly00.TeleportBound.MeasurementEndpoint
