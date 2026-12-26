@@ -3542,7 +3542,7 @@
       "Cyril Allouche"
     ],
     "cited_by": [],
-    "claims": 14,
+    "claims": 13,
     "file": "metadata/papers/GreedyCnot22.json",
     "modules": [
       "QatlibQuantumCircuits.Papers.GreedyCnot22.Asymptotic",
@@ -3568,10 +3568,11 @@
       "QatlibQuantumCircuits.Papers.GreedyCnot22.RowElimination",
       "QatlibQuantumCircuits.Papers.GreedyCnot22.Selector",
       "QatlibQuantumCircuits.Papers.GreedyCnot22.Termination",
+      "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
       "QatlibQuantumCircuits.Papers.GreedyCnot22.Work"
     ],
     "supplemental_results": 3,
-    "theorems": 113,
+    "theorems": 127,
     "title": "Gaussian Elimination versus Greedy Methods for the Synthesis of Linear Reversible Circuits",
     "year": "2022"
   },

@@ -1,0 +1,740 @@
+{
+  "paper_id": "GreedyCnot22",
+  "source_sha256": "38eaaec0ffdba786c75a349e6635fecef99523207e6924f807bcd96b0866f6d4",
+  "library_commit": "36210b6a91c3ddc59d874dbf306fd1a25312843a",
+  "source_version": "2201.06508v1",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§3.1, Eq. (1) and Algorithm 1, ordered update, leftmost choice and termination": [
+        "c001",
+        "c002",
+        "c005"
+      ],
+      "§3.2, Algorithm 2, recursive column-pass precomputation and O(n³) vs O(n⁴) classical work": [
+        "c006",
+        "c014"
+      ],
+      "§3.3, duplicate-prefix estimate before Eq. (3) and block bounds Eqs. (2)–(5)": [
+        "c007",
+        "c003"
+      ],
+      "§3.3, Eqs. (6)–(7), subleading comparison and leading coefficient": [
+        "c013",
+        "c008"
+      ],
+      "§4.1, pivot adjustment and upper pass": [
+        "c009"
+      ],
+      "§4.2, pivoted LU decomposition with sparse/minimizing-cost strategies and deferred output permutation": [
+        "c010"
+      ],
+      "§5, four objective minima and cost-matrix updates": [
+        "c011",
+        "c012"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§3.1, Algorithm 1 (pp. 6–7) asserts that on a unit lower triangular binary matrix, adding the lower-indexed of two selected rows to the higher-indexed row preserves unit lower triangularity, clears common ones, and reversing an identity-reducing trace recovers the input.",
+        "circuit": "§3.1, Algorithm 1 (pp. 6–7) asserts that the reversed CNOT sequence from an identity-reducing ordered elimination trace compiles to a CNOT circuit implementing the input binary operator."
+      },
+      "c002": {
+        "math": "§3.1, Algorithm 1 (pp. 6–8) asserts that SelectRowOperation always returns two distinct rows sharing a one in the earliest unfinished column for every nonterminal unit lower triangular matrix, and that iterating ordered XORs terminates at the identity.",
+        "circuit": "§3.1, Algorithm 1 (pp. 6–8) asserts that Synthesis(L, n) terminates on every unit lower triangular input and its reversed CNOT word implements L."
+      },
+      "c003": {
+        "asymptotic": "§3.3, Eqs. (2)–(5) (pp. 9–11) assert that for any partition of the n columns into positive block widths k_i, Algorithm 1 uses at most sum_i (i * k_i + 2^(k_i + 1)) CNOTs, specializing to Eq. (5) for uniform width k.",
+        "resource": "§3.3, Eqs. (2)–(5) (pp. 9–11) bound the exact CNOT count of Algorithm 1 on any n × n unit lower triangular matrix by sum_i (i * k_i + 2^(k_i + 1)) and by n^2/(2k) + (n/k) 2^(k+1) + n/2 for uniform k."
+      },
+      "c005": {
+        "math": "§3.1, Eq. (1) (p. 6) asserts that in ordered elimination of a lower triangular matrix, row i is targeted at most i - min{j | L[i, j] = 1} times.",
+        "resource": "§3.1, Eq. (1) (p. 6) gives the per-row CNOT upper bound i - min{j | L[i, j] = 1} on row operations targeting row i."
+      },
+      "c006": {
+        "math": "§3.2, Algorithm 2 (pp. 8–9) asserts that SelectAllRowOperations recursively splits active one-rows into zero/one classes, produces ordered pairs clearing each column while retaining the pivot row, and terminates on all unit lower triangular inputs.",
+        "circuit": "§3.2, Algorithm 2 (pp. 8–9) asserts that composing the column passes of FastGreedyGE and reversing the resulting CNOT list synthesizes the input triangular operator."
+      },
+      "c007": {
+        "resource": "§3.3, p. 9, first bullet asserts that for a k-bit block with k < log_2 n, at most n - 2^k row operations are used to zero all duplicate rows (FALSE: refuted at n = 5, k = 2 by e001 / duplicate_bound_fails)."
+      },
+      "c008": {
+        "asymptotic": "§3.3, Eqs. (6)–(7) and leading-coefficient limit (pp. 11–12) assert that two triangular passes synthesize any invertible n × n binary operator in at most (1 + o(1)) n^2 / log_2 n = O(n^2 / log n) CNOTs up to a free output wire permutation.",
+        "resource": "§3.3, pp. 11–12 assert a worst-case two-pass CNOT gate count at most (1 + ε) n^2 / log_2 n for every ε > 0 and sufficiently large n under free output relabelling."
+      },
+      "c009": {
+        "math": "§4.1 (p. 12) asserts that any invertible binary matrix can be reduced to an upper triangular matrix by FastGreedyGE with a single maximizing row adjustment whenever a diagonal pivot is zero, and then reduced to identity by a second triangular pass.",
+        "circuit": "§4.1 (p. 12) asserts that concatenating the second triangular pass (transposed/dualized) and the reversed first pass implements the general invertible operator with no output permutation.",
+        "resource": "§4.1 (p. 12) asserts that pivot adjustments add at most n extra CNOT gates across the first pass."
+      },
+      "c010": {
+        "math": "§4.2 (p. 13) asserts that iteratively selecting nonzero row/column pivots (including the 'sparse' minimum row+column Hamming weight and 'minimizing cost' minimum updated h_sum(A') strategies), swapping to the diagonal, and clearing produces P_1 A P_2 = L U, and commuting P_2 yields A = P_1^-1 P_2^-1 L' U'.",
+        "circuit": "§4.2 (p. 13) asserts that synthesizing L and U by triangular passes and conjugating by P_2 implements A up to the deferred output permutation P_1^-1 P_2^-1, instantiated for both the 'sparse' and 'minimizing cost' pivot strategies.",
+        "resource": "§4.2 (p. 13) asserts that moving P_1^-1 P_2^-1 to the output leaves only the sum of the two triangular CNOT-word lengths (and preserves the (1 + o(1)) n^2 / log_2 n worst-case gate bound for both strategies) under free wire relabelling."
+      },
+      "c011": {
+        "math": "§5 (p. 15) asserts that on invertible binary matrices, h_sum(A), h_prod(A), H_sum(A) = h_sum(A) + h_sum(A^-1), and H_prod(A) = h_prod(A) + h_prod(A^-1) attain their minima exactly at permutation matrices."
+      },
+      "c012": {
+        "math": "§5 (p. 15) asserts that applying elementary row operation E_ij to A updates A^-1 by the corresponding column operation A^-1 E_ij, and leaves the h_sum cost change unchanged for any row pair not involving target row j.",
+        "circuit": "§5 (p. 15) asserts the inverse-circuit column-update law (E_ij A)^-1 = A^-1 E_ij and local h_sum cost-matrix update invariance for elementary CNOT row operations."
+      },
+      "c013": {
+        "asymptotic": "§3.3, pp. 11–12 assert that for 0 < α < 1, the subleading term 4 n^(1+α)/(α log_2 n) in Eq. (6) strictly improves on 2 n^(1+α) in Eq. (7) whenever α log_2 n > 2, and in particular for all n > 16 at α = 1/2.",
+        "resource": "§3.3, pp. 11–12 establish the exact subleading CNOT overhead comparison 4 n^(1+α)/(α log_2 n) < 2 n^(1+α) iff α log_2 n > 2 (n > 16 at α = 1/2)."
+      },
+      "c014": {
+        "asymptotic": "§3.1 (p. 7) and §3.2 (pp. 8–9) assert that GreedyGE runs in polynomial classical time (O(n^4) entry operations) and that FastGreedyGE precomputes each column pass in a single recursive partition traversal, achieving O(n^3) total classical work across all passes.",
+        "resource": "§3.1 (p. 7) and §3.2 (pp. 8–9) bound the classical entry-operation work: GreedyGE uses at most 2 n^4 + n^3 + n^2 (O(n^4)) operations, while FastGreedyGE precomputes all |oneRows| - 1 operations per column in ≤ n^2 reads and runs in O(n^3) total work (≤ 2 n^3 + n^2 + n triangular; ≤ 5 n^3 + 3 n^2 + 2 n two-pass general)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified in Lean (RowElimination.lean, CompiledReverse.lean): ordered row XOR preserves unit lower triangularity, clears common entries, and reversing an identity-reducing trace implements the input.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified in Lean (Selector.lean, FirstPivot.lean, Termination.lean, CompiledGreedy.lean): SelectRowOperation returns two rows with a one in the earliest unfinished column and terminates at the identity on all widths.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Verified in Lean (BlockBound.lean, Partition.lean): independent marked-prefix accounting proves Eq. (3)–(5) and the general non-divisible block bound without relying on the false duplicate-row bullet c007.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Verified in Lean (Termination.lean): Trace.row_bound proves row i is targeted at most i - k times whenever entries before k vanish.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Verified in Lean (Pairing.lean, FastColumn.lean, FastRun.lean, CompiledGreedy.lean): SelectAllRowOperations clears every column preserving the pivot row and compiles to the exact input map.",
+        "errata": []
+      },
+      "c007": {
+        "test": "Disproved in Lean (DuplicateRows.lean): duplicate_bound_fails exhibits an invertible 5×5 unit lower triangular matrix at k = 2 < log_2 5 where n - 2^k = 1 CNOT always leaves duplicate 10 prefixes. Confirmed counterexample e001; c007 remains honestly open (D).",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c008": {
+        "test": "Verified in Lean (LeadingBound.lean, Asymptotic.lean, CompiledGreedy.lean): compiled_asymptotic proves the exact (1 + ε) n^2 / log_2 n bound for every ε > 0 and sufficiently large n with explicit output permutation.",
+        "errata": []
+      },
+      "c009": {
+        "test": "Verified in Lean (PivotRepair.lean, FastRun.lean, CompiledGreedy.lean): adjust_exists, FastRun.correct, and compiled_general prove general-matrix synthesis with at most n extra pivot adjustments and no output permutation.",
+        "errata": []
+      },
+      "c010": {
+        "test": "Verified in Lean (LUFactors.lean, PivotedLU.lean, Permutations.lean, TunedHeuristicsAndWork.lean): conjugate_lu_factors proves A = P_1^-1 P_2^-1 L' U'; sparseScore and minCostScore formalize both §4.2 strategies; sparseScore_eq_factor_weights links sparseScore to factor weights; compiled_tuned_synthesis_sparse/minCost and compiled_asymptotic_sparse/minCost prove complete end-to-end synthesis and (1 + ε) n^2 / log_2 n scaling under consistent post-swap coordinates (boundary convention documented by e002 / stale_pivot_row).",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c011": {
+        "test": "Verified in Lean (RowCosts.lean, LogCosts.lean): entries_minimum, log_minimum, and combined_minima characterize all four objectives' minima as permutation matrices.",
+        "errata": []
+      },
+      "c012": {
+        "test": "Verified in Lean (RowCosts.lean): inverse_update and untouched_cost verify the inverse column update and unaffected h_sum delta invariance.",
+        "errata": []
+      },
+      "c013": {
+        "test": "Verified in Lean (LeadingBound.lean): overhead_iff and half_width_threshold verify 4/(α log_2 n) < 2 iff α log_2 n > 2 and n > 16 at α = 1/2.",
+        "errata": []
+      },
+      "c014": {
+        "test": "Verified in Lean (Work.lean, TunedHeuristicsAndWork.lean): greedyGE_quartic_work proves O(n^4) classical work for GreedyGE; fast_selector_single_pass_clear proves one recursive partition traversal precomputes all operations for a column in ≤ n^2 reads; FastRunWithWork.work_bound, triangular_work_bound, and fast_general_cubic_work prove complete O(n^3) classical work (≤ 2 n^3 + n^2 + n triangular; ≤ 5 n^3 + 3 n^2 + 2 n two-pass general) covering pivot repairs, column scans, tree reads, and row XORs.",
+        "errata": []
+      }
+    },
+    "exclusions": [
+      "Historical item c004 (§6, pp. 15–25, empirical Julia timings and gate-count benchmarks on Intel Xeon E7-8890 v4 over sampled random and reversible-circuit families) retired under claim-extraction.md#复核历史-d as empirical evaluation (kind: empirical), not a formalizable mathematical claim; historical records GreedyCnot22.json and GreedyCnot22-paper-report.json remain preserved and c004 is never reused.",
+      "The generic background LU existence theorem, lower bound from [38] and SWAP decomposition are attributed to prior work.",
+      "Heuristic choice of a low-scoring LU pivot and random escape from local minima in §5 carry no claimed global optimality theorem."
+    ]
+  },
+  "dimensions": {
+    "math": {
+      "target": "Verify GreedyGE and FastGreedyGE triangular selectors and termination, per-row bound Eq. (1), general-matrix pivot adjustment, §4.2 pivoted LU decomposition with concrete 'sparse' and 'minimizing cost' strategies and conjugated-factor identity A = P_1^-1 P_2^-1 L' U', and all four §5 pathfinding objective minima and cost-matrix updates.",
+      "boundary": "All eight math claims (c001, c002, c005, c006, c009, c010, c011, c012) are completely proved in Lean without extra assumptions (Grade A). Confirmed boundary erratum e002 documents that the saved pivot row v in §4.2 step 3 must follow the column interchange.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.greedy_step": {
+              "coverage": "full",
+              "note": "The ordered XOR preserves the entire triangular invariant and clears matching entries."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.reverse_synthesizes": {
+              "coverage": "full",
+              "note": "The reversed list has exactly the specified binary map."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.execute_reverse": {
+              "coverage": "generalization",
+              "note": "Every successful elimination trace compiles with the stated basis action and exact counts."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.selected_card": {
+              "coverage": "full",
+              "note": "At width at least two, scanning the columns of a unit lower triangular input returns exactly two candidates."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.First.chosen": {
+              "coverage": "full",
+              "note": "Every returned row has a one in the first unfinished column."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.trace_exists": {
+              "coverage": "full",
+              "note": "A strictly decreasing finite credit count proves existence of a complete trace from every triangular input."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.correct": {
+              "coverage": "full",
+              "note": "All completed traces eliminate to the identity and reverse to the given input."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_triangular": {
+              "coverage": "full",
+              "note": "The two terminating selectors yield equal compiled operators on arbitrary inputs."
+            }
+          }
+        },
+        "c005": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.row_bound": {
+              "coverage": "generalization",
+              "note": "The count of gates targeting i is at most i−k whenever all previous positions before k vanish, including the leftmost-one choice."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.select_all_exists": {
+              "coverage": "full",
+              "note": "Recursive partitioning terminates on any suffix distinguishing the active rows."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.SelectAll.valid": {
+              "coverage": "full",
+              "note": "Every pair uses two still-active rows and the merged set has at most one survivor."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.SelectAll.clear": {
+              "coverage": "full",
+              "note": "The surviving row is the pivot, earlier columns are preserved and the number of gates equals the number of active ones minus one."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.fast_triangular": {
+              "coverage": "full",
+              "note": "All columns are processed without any extra correction, and the reversed trace implements the input."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_triangular": {
+              "coverage": "full",
+              "note": "The two terminating selectors yield equal compiled operators on arbitrary inputs."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.adjust_exists": {
+              "coverage": "full",
+              "note": "When the pivot is zero, a row with a pivot one maximizing cancellations to the right exists."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.FastRun.correct": {
+              "coverage": "full",
+              "note": "The output is upper triangular and the total number of pivot adjustments is at most the number of remaining columns."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_general": {
+              "coverage": "full",
+              "note": "The concatenation implements the original operator with no output permutation, no queries and the exact sum of the word lengths."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.tuned_lu": {
+              "coverage": "full",
+              "note": "Complete P_1 A P_2 = L U factorization with coherent post-swap coordinates for any pivot score."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.tuned_synthesis": {
+              "coverage": "full",
+              "note": "Two-pass triangular synthesis with deferred output permutation for any pivot score."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.defer_permutations": {
+              "coverage": "full",
+              "note": "Moving two given permutations to the output preserves the sum of both factor-word lengths."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.conjugate_lu_factors": {
+              "coverage": "full",
+              "note": "Exact §4.2 identity A = P_1^-1 P_2^-1 L' U' with conjugated factors L' = P_2 L P_2^-1 and U' = P_2 U P_2^-1."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.sparseScore_eq_factor_weights": {
+              "coverage": "full",
+              "note": "The §4.2 'sparse' pivot score equals the active Hamming weights of the generated U-row and L-column."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis_sparse": {
+              "coverage": "full",
+              "note": "End-to-end P_1 A P_2 = L U and compiled synthesis for the concrete §4.2 'sparse' heuristic."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis_minCost": {
+              "coverage": "full",
+              "note": "End-to-end P_1 A P_2 = L U and compiled synthesis for the concrete §4.2 'minimizing cost' heuristic."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.entries_minimum": {
+              "coverage": "full",
+              "note": "The entry-count minimum is n and equality characterizes permutations."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.log_minimum": {
+              "coverage": "full",
+              "note": "Row weights are positive and the sum of logarithms vanishes exactly on permutations."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.combined_minima": {
+              "coverage": "full",
+              "note": "Adding the inverse gives minima 2n and zero at exactly the same matrices."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.inverse_update": {
+              "coverage": "full",
+              "note": "Both inverse identities are preserved with the target column added to the control column."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.untouched_cost": {
+              "coverage": "generalization",
+              "note": "The h_sum difference is unchanged whenever both tested rows avoid the modified target, even without invertibility."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Verify block-partition CNOT bounds Eqs. (2)–(5), tight (1 + o(1)) n^2 / log_2 n two-pass asymptotic bound Eqs. (6)–(7), subleading-term comparison, and complete O(n^4) GreedyGE vs O(n^3) FastGreedyGE classical work bounds.",
+      "boundary": "All four asymptotic claims (c003, c008, c013, c014) are completely proved in Lean (Grade A), including the full (1 + ε) n^2 / log_2 n bound for arbitrary and concrete §4.2 pivot strategies and end-to-end O(n^3) FastRun / fast_general classical work. Empirical §6 benchmarks (former c004) are retired as non-theoretical evaluation.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.block_bound": {
+              "coverage": "generalization",
+              "note": "For the actual trace, the block starting at b has at most n−b+2^w gates."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.indexed_bound": {
+              "coverage": "full",
+              "note": "The sum in Eq. (4) holds for all partitions of one trace."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.uniform_bound": {
+              "coverage": "generalization",
+              "note": "After multiplication by 2k the estimate improves Eq. (5) by a factor two on its exponential term."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.rounded_bound": {
+              "coverage": "generalization",
+              "note": "The last block need not be full. The estimate is valid at every positive width up to n."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.leading_bound": {
+              "coverage": "full",
+              "note": "For every positive integer t a common threshold gives leading factor 1+1/t on twice the triangular count."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.asymptotic_synthesis": {
+              "coverage": "full",
+              "note": "For every real ε > 0 a uniform threshold applies to all invertible binary matrices and any pivot score."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_asymptotic": {
+              "coverage": "full",
+              "note": "The final output permutation and the exact compiled two-qubit count occur together in the theorem."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_asymptotic_sparse": {
+              "coverage": "full",
+              "note": "Exact (1 + ε) n^2 / log_2 n compiled synthesis bound instantiated for the §4.2 'sparse' heuristic."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_asymptotic_minCost": {
+              "coverage": "full",
+              "note": "Exact (1 + ε) n^2 / log_2 n compiled synthesis bound instantiated for the §4.2 'minimizing cost' heuristic."
+            }
+          }
+        },
+        "c013": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.overhead_iff": {
+              "coverage": "generalization",
+              "note": "For every positive common scale, 4 times that scale divided by k is less than twice the scale exactly for k > 2."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.half_width_threshold": {
+              "coverage": "full",
+              "note": "At α=1/2 the real width exceeds 2 for all n>16."
+            }
+          }
+        },
+        "c014": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.work_bound": {
+              "coverage": "partial_support",
+              "note": "Counts identity comparisons, row XORs and bit inspections across all iterations of GreedyGE."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.greedyGE_quartic_work": {
+              "coverage": "full",
+              "note": "Explicit polynomial O(n^4) classical work bound (≤ 2 n^4 + n^3 + n^2; ≤ 4 n^4 for n ≥ 1) for GreedyGE."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.fast_scan_bound": {
+              "coverage": "full",
+              "note": "Recursive partitions inspect at most n^3 row-column entries over all pivots."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.tree_reads_bound": {
+              "coverage": "full",
+              "note": "One partition traversal inspects at most the rectangle of active rows and remaining columns."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.fast_selector_single_pass_clear": {
+              "coverage": "full",
+              "note": "Single recursive partition traversal precomputes all |oneRows| - 1 operations clearing column q in ≤ n^2 reads."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork.work_bound": {
+              "coverage": "full",
+              "note": "Complete O(n^3) classical work bound (≤ (n - k)(3 n^2 + 2 n + 1)) for general FastRun including pivot repairs, scans, tree reads, and row XORs."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork.triangular_work_bound": {
+              "coverage": "full",
+              "note": "Complete O(n^3) classical work bound (≤ (n - k)(2 n^2 + n + 1)) for triangular FastRun."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.fast_general_cubic_work": {
+              "coverage": "full",
+              "note": "Complete two-pass general FastGreedyGE synthesis runs in O(n^3) total classical work (≤ 5 n^3 + 3 n^2 + 2 n; ≤ 10 n^3 for n ≥ 1)."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Verify compiled Reg n CNOT circuits for GreedyGE, FastGreedyGE, pivot-adjusted general synthesis, §4.2 tuned LU synthesis (arbitrary, sparse, and minimizing-cost heuristics with deferred output permutation), and §5 inverse-circuit update rules.",
+      "boundary": "All six circuit claims (c001, c002, c006, c009, c010, c012) are completely verified on compiled unitary CNOT circuits with exact basis actions and gate counts (Grade A).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.greedy_step": {
+              "coverage": "full",
+              "note": "The ordered XOR preserves the entire triangular invariant and clears matching entries."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.reverse_synthesizes": {
+              "coverage": "full",
+              "note": "The reversed list has exactly the specified binary map."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.execute_reverse": {
+              "coverage": "generalization",
+              "note": "Every successful elimination trace compiles with the stated basis action and exact counts."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.selected_card": {
+              "coverage": "full",
+              "note": "At width at least two, scanning the columns of a unit lower triangular input returns exactly two candidates."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.First.chosen": {
+              "coverage": "full",
+              "note": "Every returned row has a one in the first unfinished column."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.trace_exists": {
+              "coverage": "full",
+              "note": "A strictly decreasing finite credit count proves existence of a complete trace from every triangular input."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.correct": {
+              "coverage": "full",
+              "note": "All completed traces eliminate to the identity and reverse to the given input."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_triangular": {
+              "coverage": "full",
+              "note": "The two terminating selectors yield equal compiled operators on arbitrary inputs."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.select_all_exists": {
+              "coverage": "full",
+              "note": "Recursive partitioning terminates on any suffix distinguishing the active rows."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.SelectAll.valid": {
+              "coverage": "full",
+              "note": "Every pair uses two still-active rows and the merged set has at most one survivor."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.SelectAll.clear": {
+              "coverage": "full",
+              "note": "The surviving row is the pivot, earlier columns are preserved and the number of gates equals the number of active ones minus one."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.fast_triangular": {
+              "coverage": "full",
+              "note": "All columns are processed without any extra correction, and the reversed trace implements the input."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_triangular": {
+              "coverage": "full",
+              "note": "The two terminating selectors yield equal compiled operators on arbitrary inputs."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.adjust_exists": {
+              "coverage": "full",
+              "note": "When the pivot is zero, a row with a pivot one maximizing cancellations to the right exists."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.FastRun.correct": {
+              "coverage": "full",
+              "note": "The output is upper triangular and the total number of pivot adjustments is at most the number of remaining columns."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_general": {
+              "coverage": "full",
+              "note": "The concatenation implements the original operator with no output permutation, no queries and the exact sum of the word lengths."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.tuned_lu": {
+              "coverage": "full",
+              "note": "Complete P_1 A P_2 = L U factorization with coherent post-swap coordinates for any pivot score."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.tuned_synthesis": {
+              "coverage": "full",
+              "note": "Two-pass triangular synthesis with deferred output permutation for any pivot score."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.defer_permutations": {
+              "coverage": "full",
+              "note": "Moving two given permutations to the output preserves the sum of both factor-word lengths."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis": {
+              "coverage": "full",
+              "note": "Compiled unitary CNOT circuit realizing §4.2 tuned LU synthesis for any pivot score with explicit deferred output permutation."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis_sparse": {
+              "coverage": "full",
+              "note": "Compiled unitary CNOT circuit for the concrete §4.2 'sparse' heuristic."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis_minCost": {
+              "coverage": "full",
+              "note": "Compiled unitary CNOT circuit for the concrete §4.2 'minimizing cost' heuristic."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.inverse_update": {
+              "coverage": "full",
+              "note": "Both inverse identities are preserved with the target column added to the control column."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.untouched_cost": {
+              "coverage": "generalization",
+              "note": "The h_sum difference is unchanged whenever both tested rows avoid the modified target, even without invertibility."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Verify per-row Eq. (1) and per-block Eqs. (2)–(5) CNOT bounds, two-pass compiled gate count (1 + o(1)) n^2 / log_2 n, at most n extra pivot gates in §4.1, exact §4.2 factor-word sum with free relabelling, complete O(n^3)/O(n^4) classical work, and check the §3.3 p. 9 duplicate-row bullet c007.",
+      "boundary": "Every provable resource claim (c003, c005, c008, c009, c010, c013, c014 — including all five core claims) is completely proved (Grade A). The sole open claim c007 (§3.3 p. 9 first bullet claiming ≤ n - 2^k operations clear all duplicate k-bit rows) is genuinely false and refuted by confirmed Lean counterexample e001 (duplicate_bound_fails at n = 5, k = 2), keeping the honest dimension rank at B rather than suppressing a refuted claim. Empirical §6 benchmark item c004 is retired.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.block_bound": {
+              "coverage": "generalization",
+              "note": "For the actual trace, the block starting at b has at most n−b+2^w gates."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.indexed_bound": {
+              "coverage": "full",
+              "note": "The sum in Eq. (4) holds for all partitions of one trace."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.uniform_bound": {
+              "coverage": "generalization",
+              "note": "After multiplication by 2k the estimate improves Eq. (5) by a factor two on its exponential term."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.rounded_bound": {
+              "coverage": "generalization",
+              "note": "The last block need not be full. The estimate is valid at every positive width up to n."
+            }
+          }
+        },
+        "c005": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.row_bound": {
+              "coverage": "generalization",
+              "note": "The count of gates targeting i is at most i−k whenever all previous positions before k vanish, including the leftmost-one choice."
+            }
+          }
+        },
+        "c007": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.leading_bound": {
+              "coverage": "full",
+              "note": "For every positive integer t a common threshold gives leading factor 1+1/t on twice the triangular count."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.asymptotic_synthesis": {
+              "coverage": "full",
+              "note": "For every real ε > 0 a uniform threshold applies to all invertible binary matrices and any pivot score."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_asymptotic": {
+              "coverage": "full",
+              "note": "The final output permutation and the exact compiled two-qubit count occur together in the theorem."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_asymptotic_sparse": {
+              "coverage": "full",
+              "note": "Exact (1 + ε) n^2 / log_2 n compiled CNOT count bound for the §4.2 'sparse' heuristic."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_asymptotic_minCost": {
+              "coverage": "full",
+              "note": "Exact (1 + ε) n^2 / log_2 n compiled CNOT count bound for the §4.2 'minimizing cost' heuristic."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.adjust_exists": {
+              "coverage": "full",
+              "note": "When the pivot is zero, a row with a pivot one maximizing cancellations to the right exists."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.FastRun.correct": {
+              "coverage": "full",
+              "note": "The output is upper triangular and the total number of pivot adjustments is at most the number of remaining columns."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_general": {
+              "coverage": "full",
+              "note": "The concatenation implements the original operator with no output permutation, no queries and the exact sum of the word lengths."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.tuned_lu": {
+              "coverage": "full",
+              "note": "Complete P_1 A P_2 = L U factorization with coherent post-swap coordinates for any pivot score."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.tuned_synthesis": {
+              "coverage": "full",
+              "note": "Two-pass triangular synthesis with deferred output permutation for any pivot score."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.defer_permutations": {
+              "coverage": "full",
+              "note": "Moving two given permutations to the output preserves the sum of both factor-word lengths."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis": {
+              "coverage": "full",
+              "note": "Exact compiled CNOT count us.length + ls.length and zero queries for any pivot score."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis_sparse": {
+              "coverage": "full",
+              "note": "Exact compiled CNOT count us.length + ls.length for the §4.2 'sparse' heuristic."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis_minCost": {
+              "coverage": "full",
+              "note": "Exact compiled CNOT count us.length + ls.length for the §4.2 'minimizing cost' heuristic."
+            }
+          }
+        },
+        "c013": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.overhead_iff": {
+              "coverage": "generalization",
+              "note": "For every positive common scale, 4 times that scale divided by k is less than twice the scale exactly for k > 2."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.half_width_threshold": {
+              "coverage": "full",
+              "note": "At α=1/2 the real width exceeds 2 for all n>16."
+            }
+          }
+        },
+        "c014": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.GreedyCnot22.Trace.work_bound": {
+              "coverage": "partial_support",
+              "note": "Counts identity comparisons, row XORs and bit inspections across all iterations of GreedyGE."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.greedyGE_quartic_work": {
+              "coverage": "full",
+              "note": "Explicit polynomial O(n^4) classical work bound (≤ 2 n^4 + n^3 + n^2; ≤ 4 n^4 for n ≥ 1) for GreedyGE."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.fast_scan_bound": {
+              "coverage": "full",
+              "note": "Recursive partitions inspect at most n^3 row-column entries over all pivots."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.tree_reads_bound": {
+              "coverage": "full",
+              "note": "One partition traversal inspects at most the rectangle of active rows and remaining columns."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.fast_selector_single_pass_clear": {
+              "coverage": "full",
+              "note": "Single recursive partition traversal precomputes all |oneRows| - 1 operations clearing column q in ≤ n^2 reads."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork.work_bound": {
+              "coverage": "full",
+              "note": "Complete O(n^3) classical work bound (≤ (n - k)(3 n^2 + 2 n + 1)) for general FastRun including pivot repairs, scans, tree reads, and row XORs."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork.triangular_work_bound": {
+              "coverage": "full",
+              "note": "Complete O(n^3) classical work bound (≤ (n - k)(2 n^2 + n + 1)) for triangular FastRun."
+            },
+            "QatlibQuantumCircuits.GreedyCnot22.fast_general_cubic_work": {
+              "coverage": "full",
+              "note": "Complete two-pass general FastGreedyGE synthesis runs in O(n^3) total classical work (≤ 5 n^3 + 3 n^2 + 2 n; ≤ 10 n^3 for n ≥ 1)."
+            }
+          }
+        }
+      }
+    }
+  }
+}

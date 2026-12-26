@@ -43979,6 +43979,22 @@
     "statement": "theorem correct : ∀ {n : ℕ} {A U : Matrix (Fin n) (Fin n) (ZMod 2)} {k e : ℕ}\n  {gs : List (QatlibQuantumCircuits.BinaryCircuit.Cnot (Fin n))},\n  QatlibQuantumCircuits.GreedyCnot22.FastRun k A gs e U →\n    QatlibQuantumCircuits.GreedyCnot22.Through A k →\n      QatlibQuantumCircuits.BinaryCircuit.circuitParity gs * A = U ∧\n        QatlibQuantumCircuits.GreedyCnot22.Through U n ∧ e + k ≤ n",
     "statement_sha256": "2e3e996f400bd7a60903af0dbe0293ff3cfe008ffffefa5670f0602bb5a12254"
   },
+  "QatlibQuantumCircuits.GreedyCnot22.FastRun.exists_work": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "Every `FastRun` execution admits an exact classical work accounting.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem exists_work : ∀ {n k e : ℕ} {A U : Matrix (Fin n) (Fin n) (ZMod 2)} {gs : List (QatlibQuantumCircuits.BinaryCircuit.Cnot (Fin n))},\n  QatlibQuantumCircuits.GreedyCnot22.FastRun k A gs e U →\n    ∃ w, QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork k A gs e U w",
+    "statement_sha256": "f24d73291a053644fc6fd569d685da6edab125006f5ff09137a16415926d7181"
+  },
   "QatlibQuantumCircuits.GreedyCnot22.FastRun.lower": {
     "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/FastRun.lean",
     "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.FastRun",
@@ -44010,6 +44026,54 @@
     ],
     "statement": "theorem triangular : ∀ {n : ℕ} {A U : Matrix (Fin n) (Fin n) (ZMod 2)} {e : ℕ}\n  {gs : List (QatlibQuantumCircuits.BinaryCircuit.Cnot (Fin n))},\n  QatlibQuantumCircuits.GreedyCnot22.FastRun 0 A gs e U →\n    QatlibQuantumCircuits.GreedyCnot22.Lower A →\n      U = 1 ∧ e = 0 ∧ QatlibQuantumCircuits.BinaryCircuit.circuitParity gs.reverse = A",
     "statement_sha256": "cecf854fafe3ab4c80bbd82c2e4ff7eb7797a4b92511adc90f2e31ab5969242b"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork.toFastRun": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "Forgetting the classical work count recovers the underlying `FastRun`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem toFastRun : ∀ {n k e w : ℕ} {A U : Matrix (Fin n) (Fin n) (ZMod 2)} {gs : List (QatlibQuantumCircuits.BinaryCircuit.Cnot (Fin n))},\n  QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork k A gs e U w →\n    QatlibQuantumCircuits.GreedyCnot22.FastRun k A gs e U",
+    "statement_sha256": "566cf668c86da1d0fccfcdba109ac6dc859672026109a723b7fd1162d6f7468d"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork.triangular_work_bound": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "Tighter O(n³) classical work bound for `FastRun` on unit lower triangular\ninputs (where no pivot repair ever triggers): total work is at most\n`(n - k) * (2 n² + n + 1) ≤ 2 n³ + n² + n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem triangular_work_bound : ∀ {n k e w : ℕ} {A U : Matrix (Fin n) (Fin n) (ZMod 2)} {gs : List (QatlibQuantumCircuits.BinaryCircuit.Cnot (Fin n))},\n  QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork k A gs e U w →\n    QatlibQuantumCircuits.GreedyCnot22.Through A k →\n      QatlibQuantumCircuits.GreedyCnot22.Lower A → w ≤ (n - k) * (2 * n ^ 2 + n + 1)",
+    "statement_sha256": "715a3392600ccd18e434f03bfd3ea95dea771c7d57b08dbd3893eef7735a4647"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork.work_bound": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "Complete O(n³) classical work bound for any `FastRun` execution (including\npivot checks, pivot-repair scans, column scans, recursive partition `treeReads`,\nand all row XOR updates).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem work_bound : ∀ {n k e w : ℕ} {A U : Matrix (Fin n) (Fin n) (ZMod 2)} {gs : List (QatlibQuantumCircuits.BinaryCircuit.Cnot (Fin n))},\n  QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork k A gs e U w →\n    QatlibQuantumCircuits.GreedyCnot22.Through A k → w ≤ (n - k) * (3 * n ^ 2 + 2 * n + 1)",
+    "statement_sha256": "872ca66736e68094afc75c572b0e438202866ad4927e9771c0f91da833e3b9c3"
   },
   "QatlibQuantumCircuits.GreedyCnot22.First.before": {
     "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/FirstPivot.lean",
@@ -44894,6 +44958,40 @@
     "statement": "theorem compiled_asymptotic : ∀ (ε : ℝ),\n  0 < ε →\n    ∃ N,\n      2 ≤ N ∧\n        ∀ m ≥ N,\n          ∀ (M : Matrix (Fin m) (Fin m) (ZMod 2)),\n            IsUnit M →\n              ∀ (score : QatlibQuantumCircuits.GreedyCnot22.PivotScore m),\n                ∃ σ τ L U ws,\n                  QatlibQuantumCircuits.GreedyCnot22.LUTrace score M m σ τ L U ∧\n                    (∀ (r : Qatlib.Foundations.PureStateMath.Reg m),\n                        Qatlib.Foundations.QueryWordCore.Circuit.Run 1 (QatlibQuantumCircuits.BinaryCircuit.compile ws)\n                            (Qatlib.Foundations.PureStateMath.Ket r) =\n                          Qatlib.Foundations.PureStateMath.Ket\n                            (QatlibQuantumCircuits.BinaryCircuit.decode\n                              ((QatlibQuantumCircuits.GreedyCnot22.perm\n                                    ((Equiv.symm σ).trans (Equiv.symm τ)).symm).mulVec\n                                (M.mulVec (QatlibQuantumCircuits.BinaryCircuit.encode r))))) ∧\n                      Qatlib.Foundations.QueryWordCore.Circuit.IsUnitaryCircuit\n                          (QatlibQuantumCircuits.BinaryCircuit.compile ws) ∧\n                        Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                              (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                            0 ∧\n                          Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                                (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                              Qatlib.Concepts.CostModels.Reflection.count Qatlib.Concepts.CostModels.Reflection.pair\n                                (QatlibQuantumCircuits.BinaryCircuit.gates ws) ∧\n                            ↑(Qatlib.Concepts.CostModels.Reflection.count Qatlib.Concepts.CostModels.Reflection.pair\n                                  (QatlibQuantumCircuits.BinaryCircuit.gates ws)) ≤\n                              (1 + ε) * ↑m ^ 2 / QatlibQuantumCircuits.GreedyCnot22.logTwo ↑m",
     "statement_sha256": "a0322825720c515d2ee41ec6249a783f6cecd7d3b403ac797e5308f3d23147ab"
   },
+  "QatlibQuantumCircuits.GreedyCnot22.compiled_asymptotic_minCost": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "The `(1 + ε) n² / log₂ n` worst-case CNOT count bound instantiated on the\n§4.2 \"minimizing cost\" pivot strategy.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008",
+          "c010"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem compiled_asymptotic_minCost : ∀ (ε : ℝ),\n  0 < ε →\n    ∃ N,\n      2 ≤ N ∧\n        ∀ m ≥ N,\n          ∀ (M : Matrix (Fin m) (Fin m) (ZMod 2)),\n            IsUnit M →\n              ∃ σ τ L U ws,\n                QatlibQuantumCircuits.GreedyCnot22.LUTrace QatlibQuantumCircuits.GreedyCnot22.minCostScore M m σ τ L U ∧\n                  (∀ (r : Qatlib.Foundations.PureStateMath.Reg m),\n                      Qatlib.Foundations.QueryWordCore.Circuit.Run 1 (QatlibQuantumCircuits.BinaryCircuit.compile ws)\n                          (Qatlib.Foundations.PureStateMath.Ket r) =\n                        Qatlib.Foundations.PureStateMath.Ket\n                          (QatlibQuantumCircuits.BinaryCircuit.decode\n                            ((QatlibQuantumCircuits.GreedyCnot22.perm ((Equiv.symm σ).trans (Equiv.symm τ)).symm).mulVec\n                              (M.mulVec (QatlibQuantumCircuits.BinaryCircuit.encode r))))) ∧\n                    Qatlib.Foundations.QueryWordCore.Circuit.IsUnitaryCircuit\n                        (QatlibQuantumCircuits.BinaryCircuit.compile ws) ∧\n                      Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                            (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                          0 ∧\n                        Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                              (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                            Qatlib.Concepts.CostModels.Reflection.count Qatlib.Concepts.CostModels.Reflection.pair\n                              (QatlibQuantumCircuits.BinaryCircuit.gates ws) ∧\n                          ↑(Qatlib.Concepts.CostModels.Reflection.count Qatlib.Concepts.CostModels.Reflection.pair\n                                (QatlibQuantumCircuits.BinaryCircuit.gates ws)) ≤\n                            (1 + ε) * ↑m ^ 2 / QatlibQuantumCircuits.GreedyCnot22.logTwo ↑m",
+    "statement_sha256": "7db77c56ca48a1eaaa9adf852bd20f71348f3b11e2aa6b8d38bd1e4d0c01783e"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.compiled_asymptotic_sparse": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "The `(1 + ε) n² / log₂ n` worst-case CNOT count bound instantiated on the\n§4.2 \"sparse\" pivot strategy.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008",
+          "c010"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem compiled_asymptotic_sparse : ∀ (ε : ℝ),\n  0 < ε →\n    ∃ N,\n      2 ≤ N ∧\n        ∀ m ≥ N,\n          ∀ (M : Matrix (Fin m) (Fin m) (ZMod 2)),\n            IsUnit M →\n              ∃ σ τ L U ws,\n                QatlibQuantumCircuits.GreedyCnot22.LUTrace QatlibQuantumCircuits.GreedyCnot22.sparseScore M m σ τ L U ∧\n                  (∀ (r : Qatlib.Foundations.PureStateMath.Reg m),\n                      Qatlib.Foundations.QueryWordCore.Circuit.Run 1 (QatlibQuantumCircuits.BinaryCircuit.compile ws)\n                          (Qatlib.Foundations.PureStateMath.Ket r) =\n                        Qatlib.Foundations.PureStateMath.Ket\n                          (QatlibQuantumCircuits.BinaryCircuit.decode\n                            ((QatlibQuantumCircuits.GreedyCnot22.perm ((Equiv.symm σ).trans (Equiv.symm τ)).symm).mulVec\n                              (M.mulVec (QatlibQuantumCircuits.BinaryCircuit.encode r))))) ∧\n                    Qatlib.Foundations.QueryWordCore.Circuit.IsUnitaryCircuit\n                        (QatlibQuantumCircuits.BinaryCircuit.compile ws) ∧\n                      Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                            (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                          0 ∧\n                        Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                              (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                            Qatlib.Concepts.CostModels.Reflection.count Qatlib.Concepts.CostModels.Reflection.pair\n                              (QatlibQuantumCircuits.BinaryCircuit.gates ws) ∧\n                          ↑(Qatlib.Concepts.CostModels.Reflection.count Qatlib.Concepts.CostModels.Reflection.pair\n                                (QatlibQuantumCircuits.BinaryCircuit.gates ws)) ≤\n                            (1 + ε) * ↑m ^ 2 / QatlibQuantumCircuits.GreedyCnot22.logTwo ↑m",
+    "statement_sha256": "0a923e5ead6a98be27fceadb3546e7cccfad97d70c6654d95a962ee701d4af8d"
+  },
   "QatlibQuantumCircuits.GreedyCnot22.compiled_general": {
     "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/CompiledGreedy.lean",
     "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.CompiledGreedy",
@@ -44926,6 +45024,70 @@
     ],
     "statement": "theorem compiled_triangular : ∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) (ZMod 2)},\n  QatlibQuantumCircuits.GreedyCnot22.Lower A →\n    ∃ ops gs,\n      QatlibQuantumCircuits.GreedyCnot22.Trace A ops ∧\n        QatlibQuantumCircuits.GreedyCnot22.FastRun 0 A gs 0 1 ∧\n          Qatlib.Concepts.CircuitLang.QueryWords.Denote 1\n                (QatlibQuantumCircuits.BinaryCircuit.compile\n                  (QatlibQuantumCircuits.GreedyCnot22.eliminationWord ops).reverse) =\n              Qatlib.Concepts.CircuitLang.QueryWords.Denote 1 (QatlibQuantumCircuits.BinaryCircuit.compile gs.reverse) ∧\n            (∀ (r : Qatlib.Foundations.PureStateMath.Reg n),\n                Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                    (QatlibQuantumCircuits.BinaryCircuit.compile\n                      (QatlibQuantumCircuits.GreedyCnot22.eliminationWord ops).reverse)\n                    (Qatlib.Foundations.PureStateMath.Ket r) =\n                  Qatlib.Foundations.PureStateMath.Ket\n                    (QatlibQuantumCircuits.BinaryCircuit.decode\n                      (A.mulVec (QatlibQuantumCircuits.BinaryCircuit.encode r)))) ∧\n              Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                    (QatlibQuantumCircuits.BinaryCircuit.compile\n                      (QatlibQuantumCircuits.GreedyCnot22.eliminationWord ops).reverse) =\n                  ops.length ∧\n                Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                    (QatlibQuantumCircuits.BinaryCircuit.compile gs.reverse) =\n                  gs.length",
     "statement_sha256": "8d466cc42964859a2c3dac9d30a26dd05cd6bb43fa5d61bdcb5d1654c4125a05"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "End-to-end compiled tuned LU synthesis for any invertible binary matrix and\nany pivot score: produces `P₁ A P₂ = L U`, two fast triangular runs, and a\ncompiled unitary CNOT circuit of length `us.length + ls.length` with zero queries\nand explicit deferred output permutation `perm (σ.symm.trans τ.symm)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem compiled_tuned_synthesis : ∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) (ZMod 2)},\n  IsUnit A →\n    ∀ (score : QatlibQuantumCircuits.GreedyCnot22.PivotScore n),\n      ∃ σ τ L U ls us ws,\n        QatlibQuantumCircuits.GreedyCnot22.LUTrace score A n σ τ L U ∧\n          QatlibQuantumCircuits.GreedyCnot22.perm σ * A * QatlibQuantumCircuits.GreedyCnot22.perm τ = L * U ∧\n            QatlibQuantumCircuits.GreedyCnot22.Lower L ∧\n              QatlibQuantumCircuits.GreedyCnot22.Through U n ∧\n                QatlibQuantumCircuits.GreedyCnot22.FastRun 0 L ls 0 1 ∧\n                  QatlibQuantumCircuits.GreedyCnot22.FastRun 0 U.transpose us 0 1 ∧\n                    ws.length = us.length + ls.length ∧\n                      A =\n                          QatlibQuantumCircuits.GreedyCnot22.perm ((Equiv.symm σ).trans (Equiv.symm τ)) *\n                            QatlibQuantumCircuits.BinaryCircuit.circuitParity ws ∧\n                        (∀ (r : Qatlib.Foundations.PureStateMath.Reg n),\n                            Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                                (QatlibQuantumCircuits.BinaryCircuit.compile ws)\n                                (Qatlib.Foundations.PureStateMath.Ket r) =\n                              Qatlib.Foundations.PureStateMath.Ket\n                                (QatlibQuantumCircuits.BinaryCircuit.decode\n                                  ((QatlibQuantumCircuits.GreedyCnot22.perm\n                                        ((Equiv.symm σ).trans (Equiv.symm τ)).symm).mulVec\n                                    (A.mulVec (QatlibQuantumCircuits.BinaryCircuit.encode r))))) ∧\n                          Qatlib.Foundations.QueryWordCore.Circuit.IsUnitaryCircuit\n                              (QatlibQuantumCircuits.BinaryCircuit.compile ws) ∧\n                            Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                                  (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                                0 ∧\n                              Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                                    (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                                  us.length + ls.length ∧\n                                Qatlib.Concepts.CostModels.Reflection.count Qatlib.Concepts.CostModels.Reflection.pair\n                                    (QatlibQuantumCircuits.BinaryCircuit.gates ws) =\n                                  us.length + ls.length",
+    "statement_sha256": "93ede1400629f1031810704029ac5094e7fafecd805fceab239765d3c70e6634"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis_minCost": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "Instantiation of §4.2 tuned LU synthesis with the concrete \"minimizing cost\"\n(minimum remaining ones in the updated submatrix `A'`) pivot heuristic.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem compiled_tuned_synthesis_minCost : ∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) (ZMod 2)},\n  IsUnit A →\n    ∃ σ τ L U ls us ws,\n      QatlibQuantumCircuits.GreedyCnot22.LUTrace QatlibQuantumCircuits.GreedyCnot22.minCostScore A n σ τ L U ∧\n        QatlibQuantumCircuits.GreedyCnot22.perm σ * A * QatlibQuantumCircuits.GreedyCnot22.perm τ = L * U ∧\n          QatlibQuantumCircuits.GreedyCnot22.Lower L ∧\n            QatlibQuantumCircuits.GreedyCnot22.Through U n ∧\n              QatlibQuantumCircuits.GreedyCnot22.FastRun 0 L ls 0 1 ∧\n                QatlibQuantumCircuits.GreedyCnot22.FastRun 0 U.transpose us 0 1 ∧\n                  ws.length = us.length + ls.length ∧\n                    A =\n                        QatlibQuantumCircuits.GreedyCnot22.perm ((Equiv.symm σ).trans (Equiv.symm τ)) *\n                          QatlibQuantumCircuits.BinaryCircuit.circuitParity ws ∧\n                      (∀ (r : Qatlib.Foundations.PureStateMath.Reg n),\n                          Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                              (QatlibQuantumCircuits.BinaryCircuit.compile ws)\n                              (Qatlib.Foundations.PureStateMath.Ket r) =\n                            Qatlib.Foundations.PureStateMath.Ket\n                              (QatlibQuantumCircuits.BinaryCircuit.decode\n                                ((QatlibQuantumCircuits.GreedyCnot22.perm\n                                      ((Equiv.symm σ).trans (Equiv.symm τ)).symm).mulVec\n                                  (A.mulVec (QatlibQuantumCircuits.BinaryCircuit.encode r))))) ∧\n                        Qatlib.Foundations.QueryWordCore.Circuit.IsUnitaryCircuit\n                            (QatlibQuantumCircuits.BinaryCircuit.compile ws) ∧\n                          Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                                (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                              0 ∧\n                            Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                                  (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                                us.length + ls.length ∧\n                              Qatlib.Concepts.CostModels.Reflection.count Qatlib.Concepts.CostModels.Reflection.pair\n                                  (QatlibQuantumCircuits.BinaryCircuit.gates ws) =\n                                us.length + ls.length",
+    "statement_sha256": "d524fa0b839c6903ac9647ed7c69956f6fd21cd47213715a11435312d4c0049b"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.compiled_tuned_synthesis_sparse": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "Instantiation of §4.2 tuned LU synthesis with the concrete \"sparse\"\n(minimum row+column Hamming weight) pivot heuristic.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem compiled_tuned_synthesis_sparse : ∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) (ZMod 2)},\n  IsUnit A →\n    ∃ σ τ L U ls us ws,\n      QatlibQuantumCircuits.GreedyCnot22.LUTrace QatlibQuantumCircuits.GreedyCnot22.sparseScore A n σ τ L U ∧\n        QatlibQuantumCircuits.GreedyCnot22.perm σ * A * QatlibQuantumCircuits.GreedyCnot22.perm τ = L * U ∧\n          QatlibQuantumCircuits.GreedyCnot22.Lower L ∧\n            QatlibQuantumCircuits.GreedyCnot22.Through U n ∧\n              QatlibQuantumCircuits.GreedyCnot22.FastRun 0 L ls 0 1 ∧\n                QatlibQuantumCircuits.GreedyCnot22.FastRun 0 U.transpose us 0 1 ∧\n                  ws.length = us.length + ls.length ∧\n                    A =\n                        QatlibQuantumCircuits.GreedyCnot22.perm ((Equiv.symm σ).trans (Equiv.symm τ)) *\n                          QatlibQuantumCircuits.BinaryCircuit.circuitParity ws ∧\n                      (∀ (r : Qatlib.Foundations.PureStateMath.Reg n),\n                          Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                              (QatlibQuantumCircuits.BinaryCircuit.compile ws)\n                              (Qatlib.Foundations.PureStateMath.Ket r) =\n                            Qatlib.Foundations.PureStateMath.Ket\n                              (QatlibQuantumCircuits.BinaryCircuit.decode\n                                ((QatlibQuantumCircuits.GreedyCnot22.perm\n                                      ((Equiv.symm σ).trans (Equiv.symm τ)).symm).mulVec\n                                  (A.mulVec (QatlibQuantumCircuits.BinaryCircuit.encode r))))) ∧\n                        Qatlib.Foundations.QueryWordCore.Circuit.IsUnitaryCircuit\n                            (QatlibQuantumCircuits.BinaryCircuit.compile ws) ∧\n                          Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                                (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                              0 ∧\n                            Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                                  (QatlibQuantumCircuits.BinaryCircuit.compile ws) =\n                                us.length + ls.length ∧\n                              Qatlib.Concepts.CostModels.Reflection.count Qatlib.Concepts.CostModels.Reflection.pair\n                                  (QatlibQuantumCircuits.BinaryCircuit.gates ws) =\n                                us.length + ls.length",
+    "statement_sha256": "256b026e0e5b6c0fe8b4a4385294e6ce8fb19a4b6fe7748cb7b9f818f94b33c7"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.conjugate_lu_factors": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "Explicit §4.2 conjugated-factor identity: from `P₁ A P₂ = L U`, conjugating\nboth triangular factors by `P₂` gives `A = P₁⁻¹ P₂⁻¹ L' U'` where\n`L' = P₂ L P₂⁻¹` and `U' = P₂ U P₂⁻¹`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem conjugate_lu_factors : ∀ {n : ℕ} (σ τ : Equiv.Perm (Fin n)) (A L U : Matrix (Fin n) (Fin n) (ZMod 2)),\n  QatlibQuantumCircuits.GreedyCnot22.perm σ * A * QatlibQuantumCircuits.GreedyCnot22.perm τ = L * U →\n    have L' := QatlibQuantumCircuits.GreedyCnot22.perm τ * L * QatlibQuantumCircuits.GreedyCnot22.perm (Equiv.symm τ);\n    have U' := QatlibQuantumCircuits.GreedyCnot22.perm τ * U * QatlibQuantumCircuits.GreedyCnot22.perm (Equiv.symm τ);\n    A =\n        QatlibQuantumCircuits.GreedyCnot22.perm (Equiv.symm σ) *\n              QatlibQuantumCircuits.GreedyCnot22.perm (Equiv.symm τ) *\n            L' *\n          U' ∧\n      A = QatlibQuantumCircuits.GreedyCnot22.perm ((Equiv.symm σ).trans (Equiv.symm τ)) * (L' * U')",
+    "statement_sha256": "857a42c6c001cfbd5b131fadd7990dc58fe51cef043584bea5987505b38d8fee"
   },
   "QatlibQuantumCircuits.GreedyCnot22.defer_permutations": {
     "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/Permutations.lean",
@@ -45022,6 +45184,22 @@
     "statement": "theorem fast_general : ∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) (ZMod 2)},\n  IsUnit A →\n    ∃ gs e U us,\n      QatlibQuantumCircuits.GreedyCnot22.FastRun 0 A gs e U ∧\n        e ≤ n ∧\n          QatlibQuantumCircuits.GreedyCnot22.Through U n ∧\n            QatlibQuantumCircuits.GreedyCnot22.FastRun 0 U.transpose us 0 1 ∧\n              QatlibQuantumCircuits.BinaryCircuit.circuitParity\n                    (List.map QatlibQuantumCircuits.GraphCnot23.dual us ++ gs.reverse) =\n                  A ∧\n                (List.map QatlibQuantumCircuits.GraphCnot23.dual us ++ gs.reverse).length = us.length + gs.length",
     "statement_sha256": "618c31d910b3384fcfa370d5ff6c0a194713d2416ac47648d149a566f95881bc"
   },
+  "QatlibQuantumCircuits.GreedyCnot22.fast_general_cubic_work": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "End-to-end two-pass `FastGreedyGE` synthesis of any invertible `n × n`\nbinary matrix runs in total O(n³) classical entry operations: at most\n`5 n³ + 3 n² + 2 n` operations (and at most `10 n³` for `1 ≤ n`), combining\nboth passes' pivot repairs, column scans, recursive partition traversals, and\nrow XORs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem fast_general_cubic_work : ∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) (ZMod 2)},\n  IsUnit A →\n    ∃ gs e U us w₁ w₂,\n      QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork 0 A gs e U w₁ ∧\n        QatlibQuantumCircuits.GreedyCnot22.FastRunWithWork 0 U.transpose us 0 1 w₂ ∧\n          e ≤ n ∧\n            QatlibQuantumCircuits.BinaryCircuit.circuitParity\n                  (List.map QatlibQuantumCircuits.GraphCnot23.dual us ++ gs.reverse) =\n                A ∧\n              w₁ + w₂ ≤ 5 * n ^ 3 + 3 * n ^ 2 + 2 * n ∧ (1 ≤ n → w₁ + w₂ ≤ 10 * n ^ 3)",
+    "statement_sha256": "293571cb56f7916a8631ea5dd27b77734e3b5977ba136e4f1ad63b67e1a040bc"
+  },
   "QatlibQuantumCircuits.GreedyCnot22.fast_run_exists": {
     "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/FastRun.lean",
     "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.FastRun",
@@ -45053,6 +45231,22 @@
     ],
     "statement": "theorem fast_scan_bound : ∀ {n : ℕ} (stage : Fin n → Matrix (Fin n) (Fin n) (ZMod 2)),\n  ∑ q,\n      QatlibQuantumCircuits.GreedyCnot22.treeReads (stage q) (QatlibQuantumCircuits.GreedyCnot22.suffixCols q)\n        (QatlibQuantumCircuits.GreedyCnot22.oneRows (stage q) q) ≤\n    n ^ 3",
     "statement_sha256": "8b4d33ec06b2b48d2089b90078f5e891d2588a2f00bdc86e7b8cdef63aef9cf9"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.fast_selector_single_pass_clear": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "Single-traversal precomputation property of Algorithm 2 (§3.2): at any\ncolumn `q` with unit pivot, one recursive partition traversal `SelectAll`\nprecomputes all `|oneRows A q| - 1` row operations that completely clear column\n`q` below the diagonal, using at most `(n - 1 - q) * |oneRows A q| ≤ n²` entry\nreads without re-running `SelectRowOperation` after each gate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem fast_selector_single_pass_clear : ∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) (ZMod 2)} {q : Fin n},\n  QatlibQuantumCircuits.GreedyCnot22.Through A ↑q →\n    IsUnit A →\n      A q q = 1 →\n        ∃ gs r,\n          QatlibQuantumCircuits.GreedyCnot22.SelectAll A (QatlibQuantumCircuits.GreedyCnot22.suffixCols q)\n              (QatlibQuantumCircuits.GreedyCnot22.oneRows A q) gs r ∧\n            QatlibQuantumCircuits.GreedyCnot22.Through (QatlibQuantumCircuits.BinaryCircuit.circuitParity gs * A)\n                (↑q + 1) ∧\n              gs.length + 1 = (QatlibQuantumCircuits.GreedyCnot22.oneRows A q).card ∧\n                QatlibQuantumCircuits.GreedyCnot22.treeReads A (QatlibQuantumCircuits.GreedyCnot22.suffixCols q)\n                      (QatlibQuantumCircuits.GreedyCnot22.oneRows A q) ≤\n                    (n - 1 - ↑q) * (QatlibQuantumCircuits.GreedyCnot22.oneRows A q).card ∧\n                  QatlibQuantumCircuits.GreedyCnot22.treeReads A (QatlibQuantumCircuits.GreedyCnot22.suffixCols q)\n                      (QatlibQuantumCircuits.GreedyCnot22.oneRows A q) ≤\n                    n ^ 2",
+    "statement_sha256": "fbed13b9a04de9b788efc4fc5cb16fd5160755a136c301af1cc5730bca218743"
   },
   "QatlibQuantumCircuits.GreedyCnot22.fast_triangular": {
     "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/FastRun.lean",
@@ -45101,6 +45295,22 @@
     ],
     "statement": "theorem first_exists : ∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) (ZMod 2)},\n  QatlibQuantumCircuits.GreedyCnot22.Lower A → A ≠ 1 → ∃ q, QatlibQuantumCircuits.GreedyCnot22.First A q",
     "statement_sha256": "cc4eb52d6d34ad063f1d758901343ab86107e895dbbbfec4082c6a850b56fb59"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.greedyGE_quartic_work": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "Explicit polynomial O(n⁴) classical work bound for `GreedyGE` (Algorithm 1):\nevery terminating trace on an `n × n` unit lower triangular matrix uses at most\n`2 n⁴ + n³ + n²` entry operations (at most `4 n⁴` for `1 ≤ n`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem greedyGE_quartic_work : ∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) (ZMod 2)} {ops : List (Fin n × QatlibQuantumCircuits.BinaryCircuit.Cnot (Fin n))},\n  QatlibQuantumCircuits.GreedyCnot22.Trace A ops →\n    QatlibQuantumCircuits.GreedyCnot22.scanWork A ops ≤ 2 * n ^ 4 + n ^ 3 + n ^ 2 ∧\n      (1 ≤ n → QatlibQuantumCircuits.GreedyCnot22.scanWork A ops ≤ 4 * n ^ 4)",
+    "statement_sha256": "844b5715efd37ca3d736083f07d9f51bcc68c19aac429d481eb65a6510d9347b"
   },
   "QatlibQuantumCircuits.GreedyCnot22.greedy_step": {
     "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/RowElimination.lean",
@@ -45591,6 +45801,22 @@
     ],
     "statement": "theorem selected_prefix : ∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) (ZMod 2)} {i j : Fin n},\n  i ∈ QatlibQuantumCircuits.GreedyCnot22.selected A →\n    j ∈ QatlibQuantumCircuits.GreedyCnot22.selected A →\n      i ≠ j → ∀ {d : Fin n}, A i d ≠ A j d → ∀ (r : Fin n), (∀ t < d, A r t = A i t) → r = i ∨ r = j",
     "statement_sha256": "a4e4170fefda4bf4bdc7d26a61ea29b48baacfaf451d3d3f436b29079b755c23"
+  },
+  "QatlibQuantumCircuits.GreedyCnot22.sparseScore_eq_factor_weights": {
+    "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/TunedHeuristicsAndWork.lean",
+    "module": "QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork",
+    "note": "For any valid active pivot `(r, c)`, `sparseScore B q (r, c)` equals the\nactive Hamming weight of row `q` of the post-swap matrix `M = pivotBlock B q r c`\nplus the active Hamming weight of column `q` of the new lower factor\n`pivotFactor M q`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "GreedyCnot22"
+      }
+    ],
+    "statement": "theorem sparseScore_eq_factor_weights : ∀ {n : ℕ} (B : Matrix (Fin n) (Fin n) (ZMod 2)) (q r c : Fin n),\n  (r, c) ∈ QatlibQuantumCircuits.GreedyCnot22.pivots B q →\n    have M := QatlibQuantumCircuits.GreedyCnot22.pivotBlock B q r c;\n    QatlibQuantumCircuits.GreedyCnot22.sparseScore B q (r, c) =\n      {j | q ≤ j ∧ M q j = 1}.card + {i | q ≤ i ∧ QatlibQuantumCircuits.GreedyCnot22.pivotFactor M q i q = 1}.card",
+    "statement_sha256": "ca05f80df95ff8f87a40766823f2daa7f118d186438fd09b2b4d4ea61ba79e77"
   },
   "QatlibQuantumCircuits.GreedyCnot22.stale_pivot_row": {
     "file": "QatlibQuantumCircuits/Papers/GreedyCnot22/PivotCoordinates.lean",

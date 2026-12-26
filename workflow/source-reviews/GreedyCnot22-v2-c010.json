@@ -1,0 +1,124 @@
+{
+  "paper_id": "GreedyCnot22",
+  "source_sha256": "38eaaec0ffdba786c75a349e6635fecef99523207e6924f807bcd96b0866f6d4",
+  "library_commit": "36210b6a91c3ddc59d874dbf306fd1a25312843a",
+  "scope": "c010",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c006": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c007": {
+      "rank": "D",
+      "aspects": {
+        "resource": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c008": {
+      "rank": "A",
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c009": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c010": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c011": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c012": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c013": {
+      "rank": "A",
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c014": {
+      "rank": "A",
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [
+    "c007"
+  ],
+  "verified_scope": [
+    "c010"
+  ],
+  "passed": true
+}

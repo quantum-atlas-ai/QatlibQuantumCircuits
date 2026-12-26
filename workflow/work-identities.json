@@ -23,7 +23,7 @@
         {
           "library": "QatlibQuantumCircuits",
           "paper_path": "metadata/papers/GreedyCnot22.json",
-          "lean_commit": "f0ba9a4696da80a1298d582b41bb7ffd9431b24c",
+          "lean_commit": "36210b6a91c3ddc59d874dbf306fd1a25312843a",
           "rating_source": "paper_record"
         }
       ]

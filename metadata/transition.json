@@ -1,6 +1,6 @@
 {
-  "base_metadata_commit": "78d6bce26c6b17c886065379078e39b1ca0c3d1b",
-  "candidate_library_commit": "08ea7d7df01565cf15f4e2505f561d92612fa706",
+  "base_metadata_commit": "f5bb9da6a508e5d355ec6c9674e8a489c7d42b50",
+  "candidate_library_commit": "36210b6a91c3ddc59d874dbf306fd1a25312843a",
   "retained_papers": {
     "AbInitio22": "c8ecb3cce97f8f8cb8e15dd8c8aa9780d4782f2302bbfdf90d467c8115f78003",
     "AcceleratedRb14": "86d857cb4c269e56133508066df5e423b6be7c7f81b2bfac4805ed7983ce72c6",
@@ -167,7 +167,6 @@
     "GraphCode24": "73e4a9e24366bfe190a6fb046bf3c89cd39bf04d52dd69bb4e3c707f3bc3086a",
     "GraphZx20": "1dcfeb9723ae4065abc6e056f5eca12685693c4655b135140add2ad14c88709b",
     "GraphicalCss23": "96a602fbdf4c9267cde0d1c54709de71753bc7474a843b5857d25e78da0df5ca",
-    "GreedyCnot22": "f825e4c66a0bbaf1eb616cc00dcf0f1e5da04fdc0f48e83137efa0050585ce16",
     "GridAdder10": "26fc1b05d61a74bfb2fa4dd907c95485021993d6825ef1c6e3e7d65aeaaaf602",
     "GroverEquiv24": "6cf66cfde5d2965e6a35c058e3d674ce9ae0c239caa1852128da73eb53701a20",
     "GroverRc25": "e3e19b8014baddbad90ef2204e2c71846c765234c7d88260e54fa96649fd1d01",
@@ -210,6 +209,7 @@
     "MbqcCla09": "f34c2dda4ab1fd31fe6cbe2c7e25583aac087fa1253258ce3ee6c5d04870010d",
     "MbqcRb16": "aad807197ba43bc5b36f711bba7557d731ab8b86e9a9031a99c14bd5863657df",
     "MbqcResources09": "7da9269e567935399e26b0c289ca88988e3489b6d4e14a278655e42dbdb3b432",
+    "MeasureOnly00": "d447c38ad8732cc291cc9c693ae6b34d661f90373bdafa349bcfbf22dd656f6a",
     "MeierRb18": "2859196d7372dfdcbf7973f2d4e176b8274d850da3ca2ae5d298cc65f3b11f8e",
     "MidMeasure24": "e5e16cb91c16d1bee11535c77a0fd3587d9b73648d4ae51a5b14efff03eb1bf1",
     "MinStabZx20": "e405d4b77900161490fcbc70320338102f66252a309018842b240ffb39542882",
