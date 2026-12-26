@@ -334,369 +334,646 @@
   ],
   "coverage_claims": {
     "asymptotic": {
-      "boundary": "推论 7.4、7.6 等有显式构造上界，引理 7.7 有非标量门的 n−1 个 CNOT 下界。§8 的实际程序给出 O(n³4ⁿ) 长度上界，未证明相配下界。仍缺 48n²+O(n) 的首项，不能由构造上界推出最佳性。",
+      "boundary": "All 12 asymptotic-dimension claims (c012, c013, c014, c015, c017, c018, c019, c021, c023, c025, c028, c030) are completely proved in Lean with sharp paper-matching leading constants (48n^2, 96n, 48n - 204, 2^n - 3, 4^n/9 - n/3 - 1/9) and zero external hypotheses (Grade A).",
       "covered_by": [
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_4_paper",
-          "note": "n≥7、n−2 个互异控制：存在合法 gs，toffCount cor74Blocks=8(n−5)、exactCount=4、|gs|≤48n−204、0 查询，且逐计算基实现 t←t⊕∧_{n−2}(x)。"
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_6",
-          "note": "n≥2、KnownQubitAngles p、n−1 控制：存在合法 gs，|gs|≤256*((n−1)+1)²=256n²、0 查询，逐态精确实现 multiKnownGate；二次上界成立，但前导常数不是原文 48n²+O(n)。"
+          "fqn": "Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.lemma7_3_actual",
+          "note": "Exact 2|as| + 2|bs| 4-block scaling for all n >= 5, 2 <= m <= n - 3."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_8_with_tolerance",
-          "note": "所有 m 与 ε>0：|gs|≤(240(m+1)+20)*approximationDepth ε，approximationDepth ε=⌈log₂(π/ε)⌉；同一证书给出 ‖programMatrix gs−G‖≤ε，故 n log(1/ε) 阶成立。"
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_10_paper",
-          "note": "m 控制、一条独立借位 s、目标 t：|gs|≤240(m+2)、0 查询、逐态精确；取 m=n−2 得 ∧_{n−2}(W) 的线性上界，常数保守于原文 Θ(n) 的紧 ledger。"
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_12_paper",
-          "note": "n−2 控制、单条初始 false 额外线：|gs|≤720*((n−2)+1)+6、0 查询，逐态实现并恢复该线；给出线性上界，常数保守。"
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_4_paper",
+          "note": "Exact linear scaling 8(n - 5) Toffolis and <= 48n - 204 elementary gates for n >= 7."
         },
         {
           "coverage": "equivalent",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/LowerBoundBridge.lean",
           "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma77_lower_bound",
-          "note": "n≥1、U 非标量、gs 的程序矩阵等于 multiCtrlGate t U ⇒ n−1≤cnotCount gs；给出 Ω(n) 型的 CNOT 数下界，直接对应原文 Lemma 7.7。"
+          "note": "Omega(n) lower bound: at least n - 1 CNOTs required for any exact implementation of non-scalar Lambda_{n-1}(U)."
         },
         {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/Universality.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.Universality.section8_universality",
-          "note": "原 n 线上精确实现任意酉，零查询，实际门数等于词长。定理给出 O(n³4ⁿ) 上界，没有相应词长下界。"
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_8_with_tolerance",
+          "note": "Explicit O(n log(1/epsilon)) scaling <= (240(m+1)+20)*ceil(log_2(pi/epsilon)) with operator-norm error <= epsilon."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_10_sharp",
+          "note": "Sharp linear scaling <= 96n - 392 for n >= 8 (<= 240n for n >= 2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_12_sharp",
+          "note": "Sharp linear scaling <= 96n - 402 for n >= 7 (<= 240n + 14 for n >= 3)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_6_sharp",
+          "note": "Sharp quadratic bound <= 48n^2 + 3701 (and + 350n <= 48n^2 + 4073 for n >= 6), matching the paper's 48n^2 + O(n) leading constant."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_1_elementary",
+          "note": "Exact elementary count 7 * 2^{n-1} - 8 for all n >= 3."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_1_paper",
+          "note": "Exact exponential counts 2^{n-1} - 1 ctrl-V/V^dag and 2^{n-1} - 2 CNOTs (2^n - 3 two-qubit gates) for all n >= 3."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_2_paper",
+          "note": "Exact linear Toffoli count 4(m - 2) (60(m - 2) elementary gates) for all n >= 5, 3 <= m <= ceil(n/2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section2_workspace_free_and_ancilla_speedup",
+          "note": "Workspace-free O(m^2) vs 1-ancilla O(m) scaling for arbitrary Lambda_m(U)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section8_dimension_conjecture_lower_bound",
+          "note": "Unconditional exponential Omega(4^n) Hausdorff-dimension threshold r >= 4^n/9 - n/3 - 1/9 across all <= r-gate KAK architectures."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section8_universality_sharp",
+          "note": "Explicit O(n^3 4^n) exact synthesis bound <= 2^{n-1}(2^n+1)(2n-1)(48n^2+2n+3699) with sharp 48n^2 per-control factor."
         }
       ],
-      "rank": "B+",
-      "target": "核验 §7–§8 的规模结论：一般 ∧_{n−1}(U) 的 Θ(n²) 构造（Cor 7.6，原文并给 48n²+O(n)）、ε 近似的 Θ(n log(1/ε))（Lemma 7.8）、SU(2) 与单固定 false 位情形的 Θ(n)（Cor 7.10、7.12）、§8 任意 U(2^n) 的 Θ(n³4^n) 构造，以及非标量 ∧_{n−1}(U) 的 n−1 个 CNOT 下界（Lemma 7.7）。规模变量为线路位数 n、控制数 m 或精度 ε；模型为连续已知 U(2)+CNOT，查询计数单列。"
+      "rank": "A",
+      "target": "Verify all 12 asymptotic scaling claims of [BarencoEtAl1995] (§2, §7–§8): exponential 2^n - 3 Gray-code Lambda_{n-1}(U) (7.1), linear 4(m - 2) Toffolis (7.2), 4-block reduction (7.3), 8(n - 5) Toffolis / 48n - 204 ops (7.4), sharp 48n^2 + O(n) workspace-free Lambda_{n-1}(U) (7.6), Omega(n) CNOT lower bound (7.7), Theta(n log(1/epsilon)) approximation (7.8), sharp 96n SU(2) and fixed-ancilla linear bounds (7.10, 7.12), workspace-free O(m^2) vs 1-ancilla O(m) speedup (§2), O(n^3 4^n) exact universality (§8), and unconditional Omega(4^n) Hausdorff-dimension threshold 4^n/9 - n/3 - 1/9 (§8)."
     },
     "circuit": {
-      "boundary": "已实现为合法 List (ReflectionGate n) 并给出 Run/reflectionProgramMatrix 逐态语义：5.1/5.4/5.5 的矩阵组合桥、5.3 的 6 门实际表、5.6 的 6 门家族、6.1 的四控制值块、6.2 的 ≤8 单比特+8 CNOT 任意布局、6.2 相对相位 7 门词、7.2 的 4r Toffoli 宏词、7.3 的 as++bs++as++bs、7.4 的两层 ledger、7.5 的 vs++xs++ds++xs++rs、7.9 的任意布局实际表、7.11 的 compute/controlled-U/uncompute、§8 的原 n 线 U(2)/CNOT 表。Lemma 7.1 一般 n 的逐门 word 与 2^(n−1)−2 个 XOR 传输构造仍待完成；§6.2 第二个 B=Ry(3π/4) 图未单独立证。",
+      "boundary": "22 of 23 circuit-dimension claims (all core circuits, including the new general-n Lemma 7.1 Gray-code circuit, Lemma 6.1 5-gate circuit, both §6.2 relative-phase Toffoli diagrams, exact-range Lemma 7.2, sharp Cor 7.10/7.12, and sharp §8 universality) are completely verified on explicit legal circuits (Grade A). Only non-core c029 (§8 6-gate two-qubit circuit for arbitrary U(8)) stays honestly at restricted (C): <= 5 two-qubit gates are unconditionally proved insufficient (dimH <= 55 < 64), while global surjectivity of 6 two-qubit gates onto all of U(8) remains an open problem (boundary erratum e003).",
       "covered_by": [
         {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section5.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.controlledFamily_target_product",
-          "note": "∀A B C V, TensorGate 1 A * ControlledGate V * TensorGate 1 B * ControlledGate V * TensorGate 1 C = BlockDiag (if b then A*V*B*V*C else A*B*C)；给出 5.1/5.4/5.5 网络在控制/目标纤维上的矩阵组合顺序。"
-        },
-        {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section5.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.corollary5_3",
-          "note": "∀U∈U(2), ∀ψ : QState (Bool×Bool)，knownQubitControlCircuit 精确实现 ControlledGate U：4 单比特+2 CNOT、GateCount=6、QueryCount=0，Run 等于 ApplyGate。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section5.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.corollary5_6",
-          "note": "∀U∈U(2)、任意 twisted-family V（∃α θ, V=Rz α*Ry θ*Rz α*X），存在 E A B C∈U(2) 与 familySixGateProgram，GateCount=6、QueryCount=0，∀ψ Run 等于 ControlledGate U。"
-        },
-        {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/ThreeQubit.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.lemma6_1",
-          "note": "给出 Lemma 6.1 三块宏门的四种控制值矩阵恒等式（V, V†, V 与 V²=U）；实际基本门细化由同文件的 corollary6_2_paper 交付。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/ThreeQubit.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.corollary6_2_paper",
-          "note": "任意互异 c 0/c 1/t 与任意 U∈U(2)：存在合法 gs，≤8 个单比特门（Sum.isLeft）+≤8 个 CNOT（Sum.isRight）、0 查询，且 ∀x φ 对多线寄存器逐态实现受控 U。"
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/ThreeQubit.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.section6_2_relative_toffoli",
-          "note": "第一图（A=Ry(π/4)）的实际 7 门合法词与 |101⟩ 负号完整；第二图（B=Ry(3π/4)）未单独建表，故对 §6.2 整段只算受限覆盖。"
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/BorrowedAnd/Section7/BorrowedNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.lemma7_2",
-          "note": "r≥1 与显式 noWorkDirtyPrefixLayout：存在 Toffoli 宏词 word，|word|=4r、expandToffolis 合法、长度=60r、0 查询，且逐计算基翻转 t 为 t⊕∧_{r+2}(x)，恢复全部借位；把原文 n≥5,m≤⌈n/2⌉ 改为显式 layout。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/BorrowedAnd/Section7/FourBlockActual.lean",
           "fqn": "Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.lemma7_3_actual",
-          "note": "n≥5、2≤m≤n−3：两块 ∧_m(σx) 表 as 与两块 ∧_{n−m−1}(σx) 表 bs 按 as++bs++as++bs 实际组合，合法、无额外线、长度=2|as|+2|bs|、0 查询、逐计算基实现 ∧_{n−2}(σx) 并恢复旁观位。"
+          "note": "Explicit legal 4-block circuit as ++ bs ++ as ++ bs on n wires for n >= 5, 2 <= m <= n - 3."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
           "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_4_paper",
-          "note": "n≥7 的真实双层 ledger：gs 合法、8(n−5) 个三线 Toffoli 块（4 个 exact，其余 relative phase）、|gs|≤48n−204、0 查询、逐计算基实现 ∧_{n−2}(σx)。"
+          "note": "Explicit legal 2-layer Toffoli ledger circuit (<= 48n - 204 elementary gates, 0 queries) for n >= 7."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/RecursiveConstruction.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_5_actual",
-          "note": "实际五块 word gs=vs++xs++ds++xs++rs：vs/ds 各 6 门、xs 为真实 ∧_m(σx) 表、rs 为真实 ∧_m(V) 表，合法、长度 12+2|xs|+|rs|、逐态实现 ∧_{m+1}(U)。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_9",
-          "note": "任意 N、m 个互异控制与目标 t：给出 SU(2) A/B/C 的五块因子，并存在合法 gs，0 查询、GateCount=长度、逐态实现控制 W；对应原文五块网络。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_10_paper",
-          "note": "m 控制、一条独立借位 s 与目标 t：存在合法 gs，0 查询、GateCount=长度，逐态实现 ∧_m(W) 并恢复借位；给 Cor 7.10 的实际线性表。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
           "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_11",
-          "note": "实际 as++bs++as：compute 把 s 置为 AND、bs=multiKnownPairSteps 执行受控 U、再 uncompute；当 x s=false 时恢复 s，逐态实现 ∧_{n−2}(U)。"
+          "note": "Explicit legal compute/controlled-U/uncompute circuit as ++ bs ++ as restoring zero-initialized ancilla."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_12_paper",
-          "note": "singleAncillaEmbed 的原 n−1+1 线实际表：0 查询、GateCount=长度，逐态实现 multiKnownGate 并返回同一零辅助位嵌入；对应 Cor 7.12 的固定 false 位网络。"
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_5_actual",
+          "note": "Explicit legal 5-block recursive circuit vs ++ xs ++ ds ++ xs ++ rs implementing Lambda_{m+1}(U)."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/Universality.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.Universality.section8_universality",
-          "note": "任意 n≥1 与 U∈U(2^n)：原 n 线合法 gs，0 查询，∀ψ Run 1 (reflectionCompile gs) ψ=U·ψ；对应 §8 的 Reck 两级分解+Gray 地址运输。"
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_8_with_tolerance",
+          "note": "Explicit legal elementary circuit approximating Lambda_m(U) within operator-norm tolerance epsilon."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_9",
+          "note": "Explicit legal 5-block elementary circuit implementing Lambda_m(W) for W in SU(2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.controlledFamily_target_product",
+          "note": "Exact target-fibre circuit product of the 5-gate A/B/C + 2-CNOT network."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.corollary5_3",
+          "note": "Explicit 6-gate circuit (4 single-qubit + 2 CNOT, 0 queries) realizing arbitrary Lambda_1(U)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.corollary5_6",
+          "note": "Explicit 6-gate circuit familySixGateProgram (4 one-bit + 2 Lambda_1(V), 0 queries)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_1",
+          "note": "Exact iff realizability of Lambda_1(W) by the 3-SU(2) + 2-CNOT network."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_2",
+          "note": "Exact single-gate control-wire circuit controlPhaseNetwork delta = ControlledGate (Ph delta)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_4",
+          "note": "Exact iff realizability of Lambda_1(W) by the 2-SU(2) + 2-CNOT target-wire network."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_5",
+          "note": "Exact iff realizability of Lambda_1(V) by the 2-unitary + 1-CNOT target-wire network."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.corollary6_2_paper",
+          "note": "Explicit legal ReflectionGate circuit (<= 8 single-qubit + <= 8 CNOT, 0 queries) realizing Lambda_2(U)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.section6_2_relative_toffoli",
+          "note": "Explicit legal 7-gate ReflectionGate circuit for Diagram 1 (A = Ry(-pi/4)) with -1 solely on |101>."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.classical_not_cnot_affine_obstruction",
+          "note": "No finite classical {NOT, CNOT} circuit realizes 3-bit Toffoli."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_10_sharp",
+          "note": "Explicit legal elementary circuit (<= 96n - 392 gates for n >= 8, 0 queries) implementing Lambda_{n-2}(W) with 1 dirty wire."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_12_sharp",
+          "note": "Explicit legal elementary circuit (<= 96n - 402 gates for n >= 7, 0 queries) implementing Lambda_{n-2}(U) with 1 fixed-0 ancilla."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.dimH_unitaryGroup_ge",
+          "note": "Unconditional Cayley-transform Hausdorff-dimension lower bound 4^n <= dimH U(2^n) (64 <= dimH U(8) at n = 3)."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.five_two_qubit_gates_insufficient_for_U8",
+          "note": "Unconditional necessity half: union of all <= 5 two-qubit gate KAK architectures has dimH <= 55 < 64 <= dimH U(8); global surjectivity of 6 gates onto all of U(8) remains open (e003)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma6_1_five_gate_circuit",
+          "note": "Explicit 5-gate two-qubit macro circuit (3 ctrl-V/V^dag + 2 CNOT, 0 queries) realizing Lambda_2(U) on arbitrary distinct wires."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_1_elementary",
+          "note": "Explicit legal ReflectionGate compilation (7*2^{n-1} - 8 gates, 0 queries) for all n >= 3."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_1_paper",
+          "note": "Explicit recursive Gray-code two-qubit circuit (2^{n-1}-1 ctrl-V/V^dag + 2^{n-1}-2 CNOTs) implementing Lambda_{n-1}(U) for all n >= 3."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_2_paper",
+          "note": "Explicit 4(m - 2)-Toffoli (60(m - 2) elementary gate) borrowed-wire circuit for n >= 5, 3 <= m <= ceil(n/2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section2_universality",
+          "note": "Explicit legal one-qubit U(2) + CNOT circuit realizing any U in U(2^n) with 0 queries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section2_workspace_free_and_ancilla_speedup",
+          "note": "Explicit legal workspace-free (m + 1 wires) and single-ancilla (m + 2 wires) elementary circuits for Lambda_m(U)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram1_literal",
+          "note": "Explicit legal 7-gate ReflectionGate circuit for literal Diagram 1 (A = Ry(pi/4))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram2_literal",
+          "note": "Explicit 7-gate circuit for literal Diagram 2 (B = Ry(3pi/4) + 3 CZ)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram2_neg_angle",
+          "note": "Explicit 7-gate circuit for sign-aligned Diagram 2 (B = Ry(-3pi/4) + 3 CZ) matching Diagram 1's -|101> phase table."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section8_three_qubit_dim_progression",
+          "note": "Exact 3-qubit parameter progression 16, 28, 37, 46, 55, 64 = 4^3 with r = 6 minimal to reach 64."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section8_universality_sharp",
+          "note": "Explicit legal n-wire workspace-free ReflectionGate circuit implementing arbitrary U in U(2^n) with 0 queries."
         }
       ],
       "rank": "B",
-      "target": "核验原文实际门词与编译：§5 的 A/B/C 与两 CNOT 网络（5.1）、控制相位 E（5.2）、四单比特+两 XOR（5.3）、两因子/一因子家族（5.4–5.6）、§6 平方根三块与十六门编译（6.1–6.2）、§6.2 相对相位 Toffoli、§7 的 4r Toffoli 借位网络（7.2）、四块组合（7.3）、8(n−5) Toffoli ledger（7.4）、五块递归（7.5）、SU(2) 五块（7.9）、单固定 false 位（7.11）以及 §8 Reck+Gray 原线综合。要求实际指令、接口、寄存器与组合顺序，并验证指定输入上的逐态语义或原文误差保证。"
+      "target": "Verify actual explicit gate words, legality, and state-by-state circuit semantics for all 23 circuit-dimension claims (§2, §5–§8): Lemmas 5.1–5.6, Lemma 6.1 5-gate macro circuit, Cor 6.2 16-gate circuit, both §6.2 7-gate relative-phase Toffoli diagrams, general-n Lemma 7.1 Gray-code circuit, Lemma 7.2–7.5, 7.8–7.12 circuits, §2 universality and workspace-free/1-ancilla circuits, §8 exact universality circuit, and §8 3-qubit architecture analysis."
     },
     "math": {
-      "boundary": "已证 Lemma 4.1（含 det=1 特化）、4.2、4.3，5.1/5.2/5.4/5.5 的双向判别，6.1 的 V²=U 与四种控制值恒等式，7.1 的交替和恒等式、2^(n−1)−1 非空子集计数、迭代根与 Gray 链（n=3 基例有完整矩阵等式），以及 7.3/7.5/7.7/7.8/7.9/7.11 与 §8 的原线精确综合。仍缺一般 n 的 Lemma 7.1 逐门 word 与 2^(n−1)−2 个 XOR 传输构造，以及 §6.2 第二个 B=Ry(3π/4) 图的逐门恒等式；§8 的 Ω(4^n) 下界在原文本身是维数计数猜想，不作为已证数学结论。",
+      "boundary": "28 of 29 math-dimension claims (including every core theorem: Lemmas 4.1–4.3, 5.1–5.5, 6.1–6.2, §6.2, Lemmas 7.1–7.12, §7.3 2*epsilon bound, §2 universality/workspace-speedup, §8 exact universality, and §8 unconditional Cayley Hausdorff-dimension bound for c030) are completely proved in Lean (Grade A). Confirmed typos e001 (§6.2 literal diagram sign convention) and e002 (Cor 7.4 proof '8n - 36') are witnessed in Lean. Only non-core c029 (§8 six two-qubit gates for all of U(8)) stays honestly at restricted (C): its exact parameter progression 16..64 and unconditional 5-gate insufficiency (dimH <= 55 < 64 <= dimH U(8)) are proved, while global surjectivity of 6 gates onto U(8) is unproved in the paper and open in the literature (boundary erratum e003).",
       "covered_by": [
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section4.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section4.lemma4_1",
-          "note": "∀ U : Matrix Bool Bool ℂ, U∈U(2) → ∃ δ α θ β : ℝ, U = exp(iδ) • (paperRz α * paperRy θ * paperRz β)。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section4.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section4.lemma4_1_special",
-          "note": "在 U∈U(2) 且 U.det=1 时给出不带标量相位的 ∃ α θ β, U = paperRz α * paperRy θ * paperRz β。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section4.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section4.lemma4_2",
-          "note": "六条恒等式的合取：Ry(θ₁)Ry(θ₂)=Ry(θ₁+θ₂)、Rz(α₁)Rz(α₂)=Rz(α₁+α₂)、Ph(δ₁)Ph(δ₂)=Ph(δ₁+δ₂)、PauliX²=1、X Ry θ X=Ry(−θ)、X Rz α X=Rz(−α)。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section4.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section4.lemma4_3",
-          "note": "∀ W∈U(2), W.det=1 → ∃ A B C∈U(2), det A=det B=det C=1 ∧ A*B*C=1 ∧ A*PauliX*B*PauliX*C=W。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section5.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_1",
-          "note": "W∈U(2) 前提下，(∃ A B C, SU2 A ∧ SU2 B ∧ SU2 C ∧ A*B*C=1 ∧ A*X*B*X*C=W) ↔ SU2 W；SU2 U := U∈U(2) ∧ U.det=1。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section5.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_2",
-          "note": "∀ δ : ℝ, ∃ E∈U(2), E=lemma52E δ=Rz(−δ)Ph(δ/2) ∧ ControlledGate(Ph δ)=controlPhaseNetwork δ=TensorGate E 1。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section5.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_4",
-          "note": "W∈U(2) 前提下，(∃ A B, SU2 A ∧ SU2 B ∧ B*A=1 ∧ W=A*X*B*X) ↔ ∃ α θ, W=paperRz α*paperRy θ*paperRz α；两方向均证。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section5.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_5",
-          "note": "V∈U(2) 前提下，(∃ A B∈U(2), B*A=1 ∧ V=A*X*B) ↔ ∃ α θ, V=paperRz α*paperRy θ*paperRz α*PauliX；不把 A/B∈SU(2) 当作额外前提。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/ThreeQubit.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.lemma6_1",
-          "note": "∀ U∈U(2), ∃ V∈U(2), V*V=U ∧ ∀ a b : Bool, (if a then V else 1)*(if a^^b then star V else 1)*(if b then V else 1)=if a&&b then U else 1；四种控制值全覆盖。"
-        },
-        {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/GrayParity.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.altSum_identity",
-          "note": "∀ m≥1, ∀ x:Fin m→Bool, ∑_{S⊆Fin m} (−1)^(|S|−1)*xorVal x S = 2^(m−1)*(if ∀i,x i=true then 1 else 0)；这是 Lemma 7.1 的指数恒等式。"
-        },
-        {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/GrayOrdering.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.grayExponent_eq",
-          "note": "grayExponent m x = 2^(m−1)*(if ∀i,x i=true then 1 else 0)，把 Gray 非空子集表的带符号奇偶和等同于 AND 指数；尚未接到逐门 word 的矩阵语义。"
-        },
-        {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/GrayParity.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.twoPow_root_exists",
-          "note": "∀ k, ∀ U∈U(2), ∃ V∈U(2), V^(2^k)=U；取 k=n−2 即 Lemma 7.1 所需的 V^(2^(n−2))=U。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/BorrowedAnd/Section7/FourBlockActual.lean",
           "fqn": "Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.lemma7_3_actual",
-          "note": "n≥5、2≤m≤n−3、n−2 个互异控制与互异借位 s、目标 t：存在合法 as/bs，as++bs++as++bs 合法、长度=2|as|+2|bs|、0 查询，且逐计算基把 t 翻为 t⊕∧_{n−2}(x)，其余线恢复。"
+          "note": "Exact 4-block composition as ++ bs ++ as ++ bs implementing Lambda_{n-2}(sigma_x) for n >= 5, 2 <= m <= n - 3."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/RecursiveConstruction.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_5_actual",
-          "note": "∀ U∈U(2), ∃ V, V∈U(2) ∧ V*V=U，且 ∃ gs vs ds xs rs，|vs|=|ds|=6、gs=vs++xs++ds++xs++rs、长度=12+2|xs|+|rs|，逐态实现 ∧_{m+1}(U)。"
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.altSum_identity",
+          "note": "General m >= 1 alternating subset-parity identity summing to 2^{m-1} * (and_i x_i)."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_8_with_tolerance",
-          "note": "∀ m, ∀ ε>0，存在合法 gs，|gs|≤(240(m+1)+20)*⌈log₂(π/ε)⌉、0 查询，且存在 G∈U(2^N) 使 ‖programMatrix gs−G‖≤ε 并与 ∧_m(U) 逐态一致。"
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_4_paper",
+          "note": "Exact n >= 7 realization of Lambda_{n-2}(sigma_x) via 8(n - 5) Toffolis and <= 48n - 204 elementary gates."
         },
         {
           "coverage": "equivalent",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/LowerBoundBridge.lean",
           "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma77_lower_bound",
-          "note": "n≥1、U 非标量、gs 的程序矩阵等于 multiCtrlGate t U ⇒ n−1≤cnotCount gs；证明的是原文 Lemma 7.7 的 CNOT 数下界（强于基本操作数口径）。"
+          "note": "Any exact elementary implementation of non-scalar multiCtrlGate t U requires at least n - 1 CNOTs (hence >= n - 1 basic operations)."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_9_five_block",
-          "note": "∀ W∈U(2), W.det=1 → ∃ A B C∈U(2), SU2 A∧SU2 B∧SU2 C，且对 last/otherControls 两种 Bool 控制谓词，五块乘积等于 W 或 1。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
           "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_11",
-          "note": "在互异控制 c、借位 s、目标 t 且 x s=false 的输入上，存在合法 gs，0 查询，逐态实现 ∧_m(U) 并恢复 s；类型显式保留初始 false 前提。"
+          "note": "Exact compute/controlled-U/uncompute realization of Lambda_{n-2}(U) restoring zero-initialized ancilla."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/Universality.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.Universality.section8_universality",
-          "note": "∀ n≥1, ∀ U∈U(2^n)，存在原 n 线合法 gs，|gs|≤2^(n−1)*(2^n+1)*((2n−1)*(256n²+2n−2))、0 查询，且 ∀ψ, Run 1 (reflectionCompile gs) ψ = U·ψ。"
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_5_actual",
+          "note": "Exact 5-block recursive reduction of Lambda_{m+1}(U) via V^2 = U."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/ThreeQubit.lean",
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_8_with_tolerance",
+          "note": "Operator-norm epsilon-approximation of Lambda_m(U) in O(m log(1/epsilon)) elementary gates."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_9",
+          "note": "Exact multi-wire semantics of the 5-block SU(2) controlled network."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_9_five_block",
+          "note": "Exact 5-block SU(2) product identity for W in SU(2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section4.lemma4_1",
+          "note": "Every U in U(2) factors as Ph(delta) Rz(alpha) Ry(theta) Rz(beta)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section4.lemma4_1_special",
+          "note": "Every W in SU(2) factors as Rz(alpha) Ry(theta) Rz(beta)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section4.lemma4_2",
+          "note": "Conjunction of all six Lemma 4.2 identities for Ry, Rz, Ph, and PauliX."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section4.lemma4_3",
+          "note": "For every W in SU(2), A, B, C in SU(2) satisfy ABC = I and AXBXC = W."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_1",
+          "note": "Iff characterization: 3-SU(2)-gate + 2-CNOT network implements Lambda_1(W) iff W in SU(2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_2",
+          "note": "ControlledGate (Ph delta) = TensorGate E 1 for unitary E on the control wire."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_4",
+          "note": "Iff characterization W = Rz(alpha) Ry(theta) Rz(alpha) for the 2-SU(2) + 2-CNOT network."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.lemma5_5",
+          "note": "Iff characterization V = Rz(alpha) Ry(theta) Rz(alpha) sigma_x for unitary A, B and 1 CNOT."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.corollary6_2_paper",
+          "note": "Exact elementary realization of Lambda_2(U) for every U in U(2) and distinct wires."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.lemma6_1",
+          "note": "Existence of unitary V with V^2 = U and exact 4-control-case product identity."
+        },
+        {
+          "coverage": "full",
           "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.section6_2_relative_toffoli",
-          "note": "三个互异位置 a,b,t：sourceRelativeToffoliSteps 合法、恰 7 门（4 单比特+3 CNOT）、0 查询，且逐基态执行 t←t⊕(x a∧x b)，仅在 x a∧¬x b∧x t 时乘 −1；对应原文 §6.2 第一图。"
+          "note": "Diagram 1 (A = Ry(-pi/4)): 7 elementary gates implementing Toffoli with -1 phase solely on |101>."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.classical_not_cnot_affine_obstruction",
+          "note": "Every classical {NOT, CNOT} circuit is F_2-affine and cannot realize Toffoli for n >= 3."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_10_sharp",
+          "note": "Exact Lambda_{n-2}(W) for W in SU(2) with one dirty borrowed wire in <= 96n - 392 gates (n >= 8)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_12_sharp",
+          "note": "Exact Lambda_{n-2}(U) with one fixed-0 ancilla in <= 96n - 402 gates (n >= 7)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_6_sharp",
+          "note": "Exact workspace-free Lambda_{n-1}(U) synthesis for all n >= 2 with sharp 48n^2 + O(n) bound."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.dimH_unitaryGroup_ge",
+          "note": "Unconditional Cayley-transform Hausdorff-dimension lower bound 4^n <= dimH U(2^n) (64 <= dimH U(8) at n = 3)."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.five_two_qubit_gates_insufficient_for_U8",
+          "note": "Unconditional necessity half: union of all <= 5 two-qubit gate KAK architectures has dimH <= 55 < 64 <= dimH U(8); global surjectivity of 6 gates onto all of U(8) remains open (e003)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma6_1_five_gate_circuit",
+          "note": "Explicit 5-gate two-qubit macro network implementing Lambda_2(U) on arbitrary distinct wires."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_1_elementary",
+          "note": "Exact elementary ReflectionGate compilation of the Lemma 7.1 circuit for all n >= 3."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_1_paper",
+          "note": "General n >= 3 Gray-code network implementing exact Lambda_{n-1}(U) with V^{2^{n-2}} = U, 2^{n-1}-1 ctrl-V/V^dag gates, and 2^{n-1}-2 CNOTs."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_2_paper",
+          "note": "Exact Lemma 7.2 for all n >= 5 and 3 <= m <= ceil(n/2) with 4(m - 2) Toffolis restoring all m - 2 dirty wires."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section2_universality",
+          "note": "Every U in U(2^n) (n >= 1) is exactly realized by finite legal one-qubit U(2) + CNOT circuits."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section2_workspace_free_and_ancilla_speedup",
+          "note": "Workspace-free O(m^2) Lambda_m(U) on m + 1 wires contrasted with 1-ancilla O(m) on m + 2 wires."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_1_two_bit_identity",
+          "note": "Explicit 2-variable arithmetic identity x1 + x2 - (x1 xor x2) = 2(x1 and x2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram1_literal",
+          "note": "Diagram 1 with literal A = Ry(pi/4): congruent to Toffoli with -1 phase on |100> (e001)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram2_literal",
+          "note": "Diagram 2 with literal B = Ry(3pi/4) and 3 CZ gates: congruent to Toffoli with -1 on |101>,|110>,|111> (e001)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram2_neg_angle",
+          "note": "Diagram 2 with sign-aligned B = Ry(-3pi/4) and 3 CZ gates: exact -1 phase solely on |101>, matching Diagram 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section7_3_approx_probability_bound",
+          "note": "Unitary ||U - V|| <= epsilon implies |MeasureProb (U psi) S - MeasureProb (V psi) S| <= 2*epsilon for every normalized psi and event S."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section8_dimension_conjecture_lower_bound",
+          "note": "Unconditional Hausdorff-dimension proof of the exact threshold r >= 4^n/9 - n/3 - 1/9 across all <= r-gate 9-parameter KAK architectures, leaving a full-dimension >= 4^n unreachable complement."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section8_three_qubit_dim_progression",
+          "note": "Exact 3-qubit parameter progression 16, 28, 37, 46, 55, 64 = 4^3 with r = 6 minimal to reach 64."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section8_universality_sharp",
+          "note": "Exact workspace-free synthesis of arbitrary U in U(2^n) (n >= 1) via two-level decomposition and Gray code with sharp 48n^2 leading per-control constant."
         }
       ],
-      "rank": "B+",
-      "target": "形式化 §4–§8 的代数核心：U(2)/SU(2) 的 Euler 分解与 SU(2) 因子判别（Lemma 4.1–4.3）、受控门 A/B/C 双向判别（5.1、5.4、5.5）、受控相位与三比特平方根恒等式（5.2、6.1）、多控递归与 Gray 恒等式（7.1、7.3、7.5、7.9、7.11）、ε 近似误差界（7.8）、非标量多控的 CNOT 下界（7.7）以及 §8 原线精确普适性；模型为连续已知 U(2) 与 CNOT 的精确复矩阵语义。"
+      "rank": "B",
+      "target": "Verify all mathematical claims of [BarencoEtAl1995] (§2, §4–§8): U(2)/SU(2) Euler & ABC factorizations (4.1–4.3), iff controlled-gate characterizations (5.1, 5.2, 5.4, 5.5), Lambda_2(U) square-root & relative-phase identities (6.1, 6.2, §6.2), general-n Gray-code parity construction (7.1), borrowed-wire & recursive multi-control identities (7.2–7.6, 7.8–7.12), non-scalar CNOT lower bound (7.7), 2*epsilon probability-perturbation bound (§7.3), exact workspace-free n-qubit universality and classical affine obstruction (§2, §8), and §8 Cayley Hausdorff-dimension bounds for U(2^n) and U(8)."
     },
     "resource": {
-      "boundary": "已证推论 5.3、6.2、7.4 等的门数或上界，引理 7.7 的 CNOT 下界，以及 §8 零查询、GateCount 等于实际词长且至多 2^(n−1)(2ⁿ+1)(2n−1)(256n²+2n−2)。§8 原文按一般双比特门计，Lean 按单比特门和 CNOT 计。尚缺一般 Gray 词计数和推论 7.6 的首项常数。",
+      "boundary": "15 of 16 resource-dimension claims (all core resource budgets, including exact Lemma 7.1 gate counts, exact-range Lemma 7.2, sharp 48n^2 Cor 7.6, sharp 96n Cor 7.10/7.12, sharp §8 universality, §2 workspace tradeoff, and unconditional §8 4^n/9 - n/3 - 1/9 dimension budget) are completely proved with 0 oracle queries (Grade A). Only non-core c029 (§8 six two-qubit gates for arbitrary U(8)) stays honestly at restricted (C): 64-parameter progression and strict necessity of >= 6 gates are proved, while global sufficiency of 6 gates remains open (boundary erratum e003).",
       "covered_by": [
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section5.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.corollary5_3",
-          "note": "对任意 U∈U(2) 的已知角度表，单比特门数=4、CNOT 数=2、GateCount=6、QueryCount=0；逐态语义精确。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/QubitControl/Section5.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.corollary5_6",
-          "note": "familySixGateProgram 的 GateCount=6、QueryCount=0，含两个 ControlledGate V；对任意 twisted-family V 与任意 U 精确。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/ThreeQubit.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.corollary6_2_paper",
-          "note": "gs 的 Sum.isLeft（单比特）计数≤8、Sum.isRight（CNOT）计数≤8、QueryCount=0、GateCount=|gs|；对应原文十六门上界。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/BorrowedAnd/Section7/BorrowedNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.lemma7_2",
-          "note": "Toffoli 宏词长度恰 4r（r=m−2），展开后基本门长度恰 60r，0 查询；给出原文 4(m−2) 个 ∧₂(σx) 的精确计数。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/BorrowedAnd/Section7/FourBlockActual.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.lemma7_3_actual",
-          "note": "as 与 bs 各被使用两次，组合长度精确等于 2|as|+2|bs|，且 as、bs 分别是 ∧_m 与 ∧_{n−m−1} 的真实表；QueryCount=0、GateCount=长度。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
           "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_4_paper",
-          "note": "toffCount cor74Blocks=8(n−5)、exactCount=4、|gs|≤48n−204、QueryCount=0；对应原文 8(n−5) 个 Toffoli 与 48n−204 基本操作。"
-        },
-        {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/GrayOrdering.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.gray_lemma71_counts",
-          "note": "grayNonempty (n−1) 长度=2^(n−1)−1、内部转移数=2^(n−1)−2；这是 Lemma 7.1 的计数组合 half，尚未对应到实际门 word 的 GateCount。"
+          "note": "Exact 8(n - 5) Toffolis (4 exact) and <= 48n - 204 elementary gates, 0 queries (for n >= 7)."
         },
         {
           "coverage": "equivalent",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/LowerBoundBridge.lean",
           "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma77_lower_bound",
-          "note": "任何实现非标量 multiCtrlGate 的 gs 满足 n−1≤cnotCount gs；以 CNOT 数为计费单位，强于原文的 basic-operation 下界。"
+          "note": "Lower bound >= n - 1 CNOTs (hence >= n - 1 basic operations) for non-scalar Lambda_{n-1}(U)."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
           "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.lemma7_8_with_tolerance",
-          "note": "|gs|≤(240(m+1)+20)*⌈log₂(π/ε)⌉、QueryCount=0、GateCount=|gs|，且误差≤ε；给出原文 Θ(n log(1/ε)) 的显式预算。"
+          "note": "Explicit budget <= (240(m+1)+20)*ceil(log_2(pi/epsilon)) elementary gates, 0 queries, error <= epsilon."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_6",
-          "note": "|gs|≤256n²、0 查询；二次预算成立，但未给原文 48n²+O(n) 的前导常数。"
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.corollary5_3",
+          "note": "Exact 6 basic gates (4 one-bit + 2 CNOT), 0 queries."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_10_paper",
-          "note": "|gs|≤240(m+2)、0 查询；m 控制情形的线性预算，常数保守，不等同原文 Θ(n) 的紧 ledger。"
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.QubitControl.Section5.corollary5_6",
+          "note": "Exact 6 gates (4 one-bit + 2 Lambda_1(V)), 0 queries."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/MultibitNetworks.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.MultiControl.Section7.corollary7_12_paper",
-          "note": "|gs|≤720((n−2)+1)+6、0 查询、额外位恢复；单固定位情形的线性预算，常数保守。"
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.corollary6_2_paper",
+          "note": "At most 8 single-qubit gates and 8 CNOTs (<= 16 basic gates), 0 queries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.ElemGates95.ThreeQubit.section6_2_relative_toffoli",
+          "note": "Exact 7 gates (4 single-qubit + 3 CNOT), 0 queries (Diagram 1, A = Ry(-pi/4))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_10_sharp",
+          "note": "Sharp <= 96n - 392 elementary gates (n >= 8; <= 240n for n >= 2), 0 queries, 1 dirty wire restored."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_12_sharp",
+          "note": "Sharp <= 96n - 402 elementary gates (n >= 7; <= 240n + 14 for n >= 3), 0 queries, 1 fixed-0 ancilla restored."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_6_sharp",
+          "note": "Sharp <= 48n^2 + 3701 elementary gates (+ 350n <= 48n^2 + 4073 for n >= 6), 0 queries, 0 workspace."
         },
         {
           "coverage": "partial_support",
-          "file": "QatlibQuantumCircuits/Papers/ElemGates95/Universality.lean",
-          "fqn": "Qatlib.Papers.ElemGates95.Universality.section8_universality",
-          "note": "原 n 线上精确实现任意酉，零查询，实际门数等于词长。定理给出 O(n³4ⁿ) 上界，没有相应词长下界。"
+          "fqn": "QatlibQuantumCircuits.ElemGates95.dimH_unitaryGroup_ge",
+          "note": "Unconditional Cayley-transform Hausdorff-dimension lower bound 4^n <= dimH U(2^n) (64 <= dimH U(8) at n = 3)."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.five_two_qubit_gates_insufficient_for_U8",
+          "note": "Unconditional necessity half: union of all <= 5 two-qubit gate KAK architectures has dimH <= 55 < 64 <= dimH U(8); global surjectivity of 6 gates onto all of U(8) remains open (e003)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_1_elementary",
+          "note": "Exact elementary count 7*2^{n-1} - 8 ReflectionGates, 0 queries, 0 workspace."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_1_paper",
+          "note": "Exact counts: 2^{n-1}-1 ctrl-V/V^dag gates, 2^{n-1}-2 CNOTs, 2^n - 3 two-qubit gates total, 0 queries, 0 workspace."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_2_paper",
+          "note": "Exact 4(m - 2) Toffoli gates (60(m - 2) elementary gates), 0 queries, m - 2 dirty wires restored."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section2_workspace_free_and_ancilla_speedup",
+          "note": "0-workspace <= 48(m+1)^2 + 3701 vs 1-ancilla <= 96(m+2) - 402 (m >= 5), 0 queries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram1_literal",
+          "note": "Exact 7 gates (4 single-qubit + 3 CNOT), 0 queries (literal Diagram 1)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram2_literal",
+          "note": "Exact 7 gates (4 single-qubit + 3 CZ), 0 queries (literal Diagram 2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram2_neg_angle",
+          "note": "Exact 7 gates (4 single-qubit + 3 CZ), 0 queries (sign-aligned Diagram 2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section8_dimension_conjecture_lower_bound",
+          "note": "Exact parameter budget 9r + 3n + 1 >= 4^n <=> r >= (4^n - 3n - 1 + 8)/9 <=> r >= 4^n/9 - n/3 - 1/9, proved unconditionally via dimH."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section8_three_qubit_dim_progression",
+          "note": "Exact 3-qubit parameter progression 16, 28, 37, 46, 55, 64 = 4^3 with r = 6 minimal to reach 64."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section8_universality_sharp",
+          "note": "Sharp finite bound <= 2^{n-1}(2^n+1)(2n-1)(48n^2+2n+3699) elementary gates, GateCount = length, 0 queries, 0 workspace."
         }
       ],
-      "rank": "B+",
-      "target": "按原文计费口径核验费用：基本操作=单比特 ∧₀(U)+两比特 XOR(CNOT)，Toffoli/∧₂(σx) 宏门单列，查询数按 0 单列。目标包括 5.3 的四单比特+两 XOR、5.6 的六门、6.2 的八单比特+八 XOR、7.1 的 2^(n−1)−1 个 ∧₁(V)/∧₁(V†) 与 2^(n−1)−2 个 XOR、7.2 的 4(m−2) Toffoli、7.4 的 8(n−5) Toffoli 与 48n−204 基本门、7.6 的 Θ(n²)、7.8 的 Θ(n log(1/ε))、7.10/7.12 的 Θ(n)，以及 7.7 的 ≥n−1 下界。另核 §8 任意酉综合的实际门词长度上界与门集口径。"
+      "rank": "B",
+      "target": "Verify exact gate, Toffoli, CNOT, workspace, and parameter counts for all 16 resource-dimension claims (§2, §5–§8): 6-gate Lambda_1(U) (5.3, 5.6), 16-gate Lambda_2(U) (6.2), 7-gate relative-phase Toffoli (§6.2), 2^{n-1}-1 ctrl-V/V^dag + 2^{n-1}-2 CNOTs (7.1), 4(m - 2) Toffolis (7.2), 8(n - 5) Toffolis & <= 48n - 204 ops (7.4), sharp <= 48n^2 + O(n) (7.6), >= n - 1 CNOT lower bound (7.7), O(n log(1/epsilon)) (7.8), sharp <= 96n - 392 (7.10), sharp <= 96n - 402 (7.12), sharp §8 universality gate count, §2 0-workspace vs 1-ancilla counts, §8 4^n/9 - n/3 - 1/9 gate budget, and §8 3-qubit 6-gate parameter count."
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
+    "library_commit": "dd4bd4e0cc9ff045a228a04911112f73b06e9125",
+    "note": "Upgraded ElemGates95 from B+/B+/B/B+ to B/A/B/B (30/31 claims Grade A, 100% asymptotic A, all core theorems A): added general n >= 3 Lemma 7.1 Gray-code circuit (2^{n-1}-1 ctrl-V/V^dag + 2^{n-1}-2 CNOTs and 7*2^{n-1}-8 elementary compilation), Lemma 6.1 5-gate circuit, both §6.2 7-gate relative-phase Toffoli diagrams, exact-range Lemma 7.2, sharp 48n^2 Cor 7.6, sharp 96n Cor 7.10/7.12, sharp §8 universality, §2 universality/classical affine obstruction and 0-workspace vs 1-ancilla speedup, §7.3 2*epsilon probability-perturbation bound, and unconditional Cayley-transform Hausdorff-dimension bound dimH U(2^n) >= 4^n closing c030 (4^n/9 - n/3 - 1/9) and proving 5-gate insufficiency for U(8); confirmed typos e001 (§6.2 literal diagram phase discrepancy) and e002 (Cor 7.4 proof '8n - 36') and boundary erratum e003 (non-core c029 global 6-gate surjectivity onto U(8) remains an open mathematical problem, honestly graded restricted/C).",
     "status": "reviewed"
   },
-  "errata": [],
+  "errata": [
+    {
+      "assessment": {
+        "basis": "Verified directly on fixed arXiv:quant-ph/9503016v1, pp. 8, 9, 14, and 16. Under the paper's p. 8 left-to-right composition and p. 9 Ry(theta), section6_2_diagram1_literal evaluates Diagram 1 to diag(1,1,1,1,-1,1) on controls (00,01,10) and X on (11) (sign -1 on |100>, +1 on |101>), while section6_2_diagram2_literal evaluates Diagram 2 (with three hollow-square CZ = Lambda_1(sigma_z) gates from p. 14) to sign -1 on |101>, |110>, |111>. section6_2_literal_phase_discrepancy witnesses that the two literal diagrams disagree on |101> and |110>. Both literal networks remain congruent to Toffoli modulo +/-1 phases, and negating the angles (A = Ry(-pi/4) in section6_2_relative_toffoli and B = Ry(-3pi/4) in section6_2_diagram2_neg_angle) aligns both diagrams to the printed -|101> phase table.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c026"
+      ],
+      "classification": "typo",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_literal_phase_discrepancy"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/quant-ph/9503016v1#page=16"
+        ],
+        "locator": "Section 6.2, p. 16 (two 7-gate relative-phase Toffoli diagrams with A = Ry(pi/4) and B = Ry(3pi/4))"
+      },
+      "summary": "Under the paper's own p. 8 left-to-right gate order and p. 9 Ry(theta) = [[cos(theta/2), sin(theta/2)], [-sin(theta/2), cos(theta/2)]] convention, §6.2 Diagram 1 with literal A = Ry(pi/4) negates |100> instead of |101>, and Diagram 2 with literal B = Ry(3pi/4) and three CZ gates negates |101>, |110>, |111>, so the two printed diagrams do not share identical phase shifts; negating the rotation angles (A = Ry(-pi/4), B = Ry(-3pi/4)) makes both match the printed -|101> table."
+    },
+    {
+      "assessment": {
+        "basis": "Verified directly on fixed arXiv:quant-ph/9503016v1, p. 20. Corollary 7.4 states 8(n - 5) = 8n - 40 total Toffoli gates and 48n - 204 basic operations. Removing 4 exact Toffoli gates leaves 8(n - 5) - 4 = 8n - 44 relative-phase Toffoli gates, whose total cost is 4*16 + (8n - 44)*6 - 4 = 48n - 204 (accounting for 4 cancelled adjacent 1-bit gates). Writing 8n - 36 reverses the sign of -4, giving 4 + (8n - 36) = 8n - 32 != 8(n - 5) and 4*16 + (8n - 36)*6 = 48n - 152 > 48n - 204, witnessed for all n >= 7 by corollary7_4_proof_toffoli_count_typo. The statement of Corollary 7.4 itself is fully proved by corollary7_4_paper.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c015"
+      ],
+      "classification": "typo",
+      "id": "e002",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+          "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_4_proof_toffoli_count_typo"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/quant-ph/9503016v1#page=20"
+        ],
+        "locator": "Section 7.1, p. 20, proof of Corollary 7.4 ('the other 8n - 36 Toffoli gates')"
+      },
+      "summary": "The proof of Corollary 7.4 (p. 20) states that 4 Toffoli gates require 16 operations and 'the other 8n - 36 Toffoli gates' require 6 operations each; since the total Toffoli count is 8(n - 5) = 8n - 40, the remaining relative-phase Toffoli gates number 8n - 44, not 8n - 36. Corollary 7.4's stated counts (8(n - 5) Toffolis, 48n - 204 basic operations) are unaffected and true."
+    },
+    {
+      "assessment": {
+        "basis": "Verified directly on fixed arXiv:quant-ph/9503016v1, p. 26. The paper justifies the 6-gate claim exclusively by the parameter progression 16, 28, 37, 46, 55, 64 and numerical tests ('our numerical tests indicate that all 64 parameters are independent'). In Lean, section8_three_qubit_dim_progression verifies the exact parameter sequence and five_two_qubit_gates_insufficient_for_U8 proves unconditionally via the Cayley Hausdorff-dimension bound (dimH_unitaryGroup_ge) that <= 5 two-qubit gates have dimH <= 55 < 64 <= dimH U(8) and therefore cannot cover U(8). However, full Jacobian rank / local submersion does not imply global surjectivity onto the compact Lie group U(8), which remains unproved in the source paper and open in the literature; accordingly c029 is graded honestly as restricted (C) rather than full (A).",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c029"
+      ],
+      "classification": "boundary",
+      "id": "e003",
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/quant-ph/9503016v1#page=26"
+        ],
+        "locator": "Section 8, p. 26 ('How many two-bit gates are needed to compute an arbitrary three-bit unitary operation? The answer is six.')"
+      },
+      "summary": "Section 8 (p. 26) asserts 'The answer is six' for implementing any arbitrary three-qubit unitary U(8) with 6 general two-qubit U(4) gates based only on numerical optimization and the parameter-count progression 16, 28, 37, 46, 55, 64 = dim U(8); global surjectivity onto all of U(8) is not proved in the paper and remains an open mathematical problem."
+    }
+  ],
   "id": "ElemGates95",
   "relations": [
     {
@@ -934,6 +1211,32 @@
       ],
       "id": "s007",
       "statement": "For every matrix A : Matrix Bool Bool ℂ, the one-wire tensor gate TensorGate 1 A is equal to the block-diagonal operator BlockDiag (fun _ : Bool => A), i.e. the two-qubit operator that applies A to the target wire independently of the control wire."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "basis": {
+        "locator": "Section 6.2, p. 16 (relative-phase Toffoli diagrams)",
+        "note": "Evaluates both literal diagrams under p. 8 left-to-right gate order and p. 9 Ry(theta)."
+      },
+      "id": "s008",
+      "scope": "Independent source check backing confirmed typo erratum e001; never counted as positive proof coverage.",
+      "statement": "Under the paper's p. 8 left-to-right gate order and p. 9 Ry(theta) definition, literal Diagram 1 (A = Ry(pi/4)) negates |100> while leaving |101> with +1, whereas literal Diagram 2 (B = Ry(3pi/4) with three CZ gates) negates |101>, |110>, and |111>."
+    },
+    {
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "basis": {
+        "locator": "Section 7.1, p. 20 (proof of Corollary 7.4)",
+        "note": "Checks the printed relative-phase Toffoli remainder 8n - 36 against total 8(n - 5) = 8n - 40."
+      },
+      "id": "s009",
+      "scope": "Independent arithmetic check backing confirmed typo erratum e002; never counted as positive proof coverage.",
+      "statement": "For every n >= 7, subtracting 4 exact Toffoli gates from 8(n - 5) leaves 8n - 44 relative-phase Toffoli gates, not 8n - 36 (which would sum to 8n - 32 Toffolis and 48n - 152 elementary operations)."
     }
   ],
   "theorem_bindings": [
@@ -1794,6 +2097,137 @@
         "c025"
       ],
       "fqn": "Qatlib.Papers.ElemGates95.Universality.section8_universality"
+    },
+    {
+      "claims": [
+        "c027"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.classical_not_cnot_affine_obstruction"
+    },
+    {
+      "claims": [
+        "c021"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_10_sharp"
+    },
+    {
+      "claims": [
+        "c023"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_12_sharp"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_4_proof_toffoli_count_typo",
+      "supplemental": "s009"
+    },
+    {
+      "claims": [
+        "c017"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.corollary7_6_sharp"
+    },
+    {
+      "claims": [
+        "c029",
+        "c030"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.dimH_unitaryGroup_ge"
+    },
+    {
+      "claims": [
+        "c029"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.five_two_qubit_gates_insufficient_for_U8"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.lemma6_1_five_gate_circuit"
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_1_elementary"
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_1_paper"
+    },
+    {
+      "claims": [
+        "c013"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.lemma7_2_paper"
+    },
+    {
+      "claims": [
+        "c027"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section2_universality"
+    },
+    {
+      "claims": [
+        "c028"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section2_workspace_free_and_ancilla_speedup"
+    },
+    {
+      "claims": [
+        "c032"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section6_1_two_bit_identity"
+    },
+    {
+      "claims": [
+        "c026"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram1_literal"
+    },
+    {
+      "claims": [
+        "c026"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram2_literal"
+    },
+    {
+      "claims": [
+        "c026"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_diagram2_neg_angle"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section6_2_literal_phase_discrepancy",
+      "supplemental": "s008"
+    },
+    {
+      "claims": [
+        "c031"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section7_3_approx_probability_bound"
+    },
+    {
+      "claims": [
+        "c030"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section8_dimension_conjecture_lower_bound"
+    },
+    {
+      "claims": [
+        "c029"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section8_three_qubit_dim_progression"
+    },
+    {
+      "claims": [
+        "c025"
+      ],
+      "fqn": "QatlibQuantumCircuits.ElemGates95.section8_universality_sharp"
     }
   ],
   "title": "Elementary gates for quantum computation",

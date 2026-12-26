@@ -37914,6 +37914,357 @@
     "statement": "theorem logical_assignment_counts : ∀ (m n : ℕ), Fintype.card (Fin n → Fin m) = m ^ n ∧ Fintype.card ((Fin n → Fin m) → Fin m) = m ^ m ^ n",
     "statement_sha256": "ac3b09048a94a9a9492cbdec1327877ea87a1745a9fecf33dd1c6187d8662d6e"
   },
+  "QatlibQuantumCircuits.ElemGates95.classical_not_cnot_affine_obstruction": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Section 2 classical contrast (`c027`, p. 7): every finite composition of classical `NOT` and\n`CNOT` gates is `F₂`-affine (`f (x ⊕ y ⊕ z) = f x ⊕ f y ⊕ f z`), so for `n ≥ 3` no finite\ncircuit of classical `NOT` and `CNOT` gates can implement the classical 3-bit Toffoli gate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c027"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem classical_not_cnot_affine_obstruction : ∀ (n : ℕ) (hn : 3 ≤ n),\n  (∀ (gs : List (QatlibQuantumCircuits.ElemGates95.ClassicalLinearGate n))\n      (x y z : Qatlib.Foundations.PureStateMath.Reg n) (i : Fin n),\n      QatlibQuantumCircuits.ElemGates95.classicalLinearWordEval gs (fun k => x k ^^ y k ^^ z k) i =\n        (QatlibQuantumCircuits.ElemGates95.classicalLinearWordEval gs x i ^^\n            QatlibQuantumCircuits.ElemGates95.classicalLinearWordEval gs y i ^^\n          QatlibQuantumCircuits.ElemGates95.classicalLinearWordEval gs z i)) ∧\n    ¬∃ gs,\n        ∀ (x : Qatlib.Foundations.PureStateMath.Reg n),\n          QatlibQuantumCircuits.ElemGates95.classicalLinearWordEval gs x =\n            Function.update x ⟨2, ⋯⟩ (x ⟨2, ⋯⟩ ^^ x ⟨0, ⋯⟩ && x ⟨1, ⋯⟩)",
+    "statement_sha256": "79c98b6a8606618810658340c3741ac48bb41e6b8565f52926cf05f5c291ba1c"
+  },
+  "QatlibQuantumCircuits.ElemGates95.corollary7_10_sharp": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Sharp Corollary 7.10 of [BarencoEtAl1995] (`c021`): for `W ∈ SU(2)` and `m = n - 2`\ncontrols with one dirty borrowed wire `s` (restored without initialization assumptions), a\nlegal query-free circuit implements `∧_{n-2}(W)` in at most `96 * n - 392` elementary gates\nfor `n ≥ 8` (and at most `240 * n` for all `n ≥ 2`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c021"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem corollary7_10_sharp : ∀ {N : ℕ} (n : ℕ),\n  2 ≤ n →\n    ∀ (c : ℕ → Fin N) (s t : Fin N),\n      Set.InjOn c (Set.Iio (n - 2)) →\n        (∀ i < n - 2, c i ≠ s) →\n          (∀ i < n - 2, c i ≠ t) →\n            s ≠ t →\n              ∀ W ∈ 𝐔[Bool],\n                W.det = 1 →\n                  ∃ gs,\n                    Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal gs ∧\n                      gs.length ≤ 240 * n ∧\n                        (8 ≤ n → gs.length ≤ 96 * n - 392) ∧\n                          Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                                (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                              0 ∧\n                            Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                                  (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                                gs.length ∧\n                              ∀ (x : Qatlib.Foundations.PureStateMath.Reg N)\n                                (φ : Qatlib.Foundations.PureStateMath.QState Bool),\n                                Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                                    (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs)\n                                    (Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x φ) =\n                                  Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x\n                                    (Qatlib.Foundations.PureStateMath.ApplyGate\n                                      (if\n                                          Qatlib.Concepts.CircuitImpl.MultiControl.noWorkPrefixAnd (fun i => x (c i))\n                                              (n - 2) =\n                                            true then\n                                        W\n                                      else 1)\n                                      φ)",
+    "statement_sha256": "867bb6b7cd34fae2385de221a6ff15832c91dc83f469ee7e7426b1299d5aa628"
+  },
+  "QatlibQuantumCircuits.ElemGates95.corollary7_12_sharp": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Sharp Corollary 7.12 of [BarencoEtAl1995] (`c023`): for any unitary `U ∈ U(2)` and `n ≥ 3`\nwith `n - 2` controls, target `t`, and one zero-initialized ancilla `s` (restored to `false`),\na legal query-free circuit implements `∧_{n-2}(U)` in at most `96 * n - 402` elementary gates\nfor `n ≥ 7` (and at most `240 * n + 14` for all `n ≥ 3`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c023"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem corollary7_12_sharp : ∀ {N : ℕ} (n : ℕ),\n  3 ≤ n →\n    ∀ (c : ℕ → Fin N) (s t : Fin N),\n      Set.InjOn c (Set.Iio (n - 2)) →\n        (∀ i < n - 2, c i ≠ s) →\n          (∀ i < n - 2, c i ≠ t) →\n            s ≠ t →\n              ∀ U ∈ 𝐔[Bool],\n                ∃ gs,\n                  Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal gs ∧\n                    gs.length ≤ 240 * n + 14 ∧\n                      (7 ≤ n → gs.length ≤ 96 * n - 402) ∧\n                        Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                              (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                            0 ∧\n                          Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                                (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                              gs.length ∧\n                            ∀ (x : Qatlib.Foundations.PureStateMath.Reg N),\n                              x s = false →\n                                ∀ (φ : Qatlib.Foundations.PureStateMath.QState Bool),\n                                  Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                                      (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs)\n                                      (Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x φ) =\n                                    Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x\n                                      (Qatlib.Foundations.PureStateMath.ApplyGate\n                                        (if\n                                            Qatlib.Concepts.CircuitImpl.MultiControl.noWorkPrefixAnd (fun i => x (c i))\n                                                (n - 2) =\n                                              true then\n                                          U\n                                        else 1)\n                                        φ)",
+    "statement_sha256": "9ec8295bae1f055a0c2166d98e6e21c745d7e08587ee4ab8c7dde65b39d0c699"
+  },
+  "QatlibQuantumCircuits.ElemGates95.corollary7_4_proof_toffoli_count_typo": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Lean erratum witness for confirmed typo `e002` (§7.1, p. 20, proof of Corollary 7.4):\nthe total Toffoli count is `8 * (n - 5) = 8n - 40`, so after accounting for the 4 exact\nToffoli gates, the remaining relative-phase Toffoli gates number `8n - 44`, not `8n - 36`\nas printed in the proof text (`4 + (8n - 36) = 8n - 32 ≠ 8(n - 5)`, and `4*16 + (8n - 36)*6\n= 48n - 152 > 48n - 204`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ElemGates95",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem corollary7_4_proof_toffoli_count_typo : ∀ (n : ℕ),\n  7 ≤ n →\n    8 * (n - 5) - 4 = 8 * n - 44 ∧\n      8 * (n - 5) - 4 ≠ 8 * n - 36 ∧\n        4 + (8 * n - 36) ≠ 8 * (n - 5) ∧\n          4 * 16 + (8 * n - 36) * 6 > 48 * n - 204 ∧ 4 * 16 + (8 * n - 44) * 6 - 4 = 48 * n - 204",
+    "statement_sha256": "7ce061265099696ffb75a7cb822c9485450c2792beb2b473e83512c08e805612"
+  },
+  "QatlibQuantumCircuits.ElemGates95.corollary7_6_sharp": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Sharp Corollary 7.6 of [BarencoEtAl1995] (`c017`): for any `n ≥ 2` and arbitrary unitary\n`U ∈ U(2)`, a legal, query-free elementary circuit on `n` wires (no workspace) implements\n`∧_{n-1}(U)` with at most `48 * n^2 + 3701` gates (and `gs.length + 350 * n ≤ 48 * n^2 + 4073`\nfor `n ≥ 6`), matching the paper's `48 n^2 + O(n)` leading constant.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c017"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem corollary7_6_sharp : ∀ {N : ℕ} (n : ℕ),\n  2 ≤ n →\n    ∀ (c : ℕ → Fin N) (t : Fin N),\n      Set.InjOn c (Set.Iio (n - 1)) →\n        (∀ i < n - 1, c i ≠ t) →\n          ∀ U ∈ 𝐔[Bool],\n            ∃ gs,\n              Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal gs ∧\n                gs.length ≤ 48 * n * n + 3701 ∧\n                  (6 ≤ n → gs.length + 350 * n ≤ 48 * n * n + 4073) ∧\n                    Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                          (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                        0 ∧\n                      Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                            (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                          gs.length ∧\n                        ∀ (x : Qatlib.Foundations.PureStateMath.Reg N)\n                          (φ : Qatlib.Foundations.PureStateMath.QState Bool),\n                          Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                              (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs)\n                              (Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x φ) =\n                            Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x\n                              (Qatlib.Foundations.PureStateMath.ApplyGate\n                                (if\n                                    Qatlib.Concepts.CircuitImpl.MultiControl.noWorkPrefixAnd (fun i => x (c i))\n                                        (n - 1) =\n                                      true then\n                                  U\n                                else 1)\n                                φ)",
+    "statement_sha256": "046e58dcc819f4ca14700c857db2a9f12d36a68a83836a93d6a67278c1ef38e2"
+  },
+  "QatlibQuantumCircuits.ElemGates95.dimH_unitaryGroup_ge": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section8Dimension.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section8Dimension",
+    "note": "Unconditional Hausdorff-dimension lower bound for `U(2^n)`: in the ambient matrix space\n`(Fin n → Fin 2) → (Fin n → Fin 2) → ℂ`, the unitary group `unitaryEntrySet n` has Hausdorff\ndimension at least `4 ^ n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c029",
+          "c030"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem dimH_unitaryGroup_ge : ∀ (n : ℕ), ↑(4 ^ n) ≤ dimH (QatlibQuantumCircuits.ElemGates95.unitaryEntrySet n)",
+    "statement_sha256": "6142987df3bc3a9b983c8fca962702042962504288ebfdeba07c79c8c597980c"
+  },
+  "QatlibQuantumCircuits.ElemGates95.five_two_qubit_gates_insufficient_for_U8": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section8Dimension.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section8Dimension",
+    "note": "Unconditional necessity half of the Section 8 three-qubit claim (`c029` & boundary witness\n`e003`, p. 26): the union of ALL 3-qubit circuits with `≤ 5` two-qubit `U(4)` gates (in\n9-parameter KAK form with arbitrary initial local `SU(2)⊗³` layer and global phase) has\nHausdorff dimension at most `55 < 64 ≤ dimH U(8)`, so `≤ 5` two-qubit gates cannot cover\n`U(8)` and `6` gates is strictly necessary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c029"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem five_two_qubit_gates_insufficient_for_U8 : dimH (QatlibQuantumCircuits.ElemGates95.kakReachable 3 5) ≤ 55 ∧\n  64 ≤ dimH (QatlibQuantumCircuits.ElemGates95.unitaryEntrySet 3) ∧\n    dimH (QatlibQuantumCircuits.ElemGates95.kakReachable 3 5) <\n        dimH (QatlibQuantumCircuits.ElemGates95.unitaryEntrySet 3) ∧\n      64 ≤\n          dimH\n            (QatlibQuantumCircuits.ElemGates95.unitaryEntrySet 3 \\ QatlibQuantumCircuits.ElemGates95.kakReachable 3 5) ∧\n        ∃ U ∈ QatlibQuantumCircuits.ElemGates95.unitaryEntrySet 3,\n          U ∉ QatlibQuantumCircuits.ElemGates95.kakReachable 3 5",
+    "statement_sha256": "05269f201b04c9dd507e596adae4d26c1aa2370cd0c048cae414a3208e9d51d5"
+  },
+  "QatlibQuantumCircuits.ElemGates95.lemma6_1_five_gate_circuit": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Lemma 6.1 of [BarencoEtAl1995] as an explicit 5-gate two-qubit macro network: for any\nunitary `U ∈ U(2)` and distinct wires `c0, c1, t`, choosing unitary `V` with `V * V = U`\ngives a 5-gate word (3 controlled-`V`/`V†` gates and 2 CNOTs) implementing `∧₂(U)` exactly\non every target state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem lemma6_1_five_gate_circuit : ∀ {N : ℕ} (c0 c1 t : Fin N),\n  c0 ≠ c1 →\n    c0 ≠ t →\n      c1 ≠ t →\n        ∀ U ∈ 𝐔[Bool],\n          ∃ V ∈ 𝐔[Bool],\n            V * V = U ∧\n              have gs :=\n                [QatlibQuantumCircuits.ElemGates95.TwoQubitCtrlGate.ctrl c1 t V,\n                  QatlibQuantumCircuits.ElemGates95.TwoQubitCtrlGate.cnot c0 c1,\n                  QatlibQuantumCircuits.ElemGates95.TwoQubitCtrlGate.ctrl c1 t V.conjTranspose,\n                  QatlibQuantumCircuits.ElemGates95.TwoQubitCtrlGate.cnot c0 c1,\n                  QatlibQuantumCircuits.ElemGates95.TwoQubitCtrlGate.ctrl c0 t V];\n              gs.length = 5 ∧\n                Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                      (QatlibQuantumCircuits.ElemGates95.compileTwoQubitCtrl gs) =\n                    5 ∧\n                  Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                        (QatlibQuantumCircuits.ElemGates95.compileTwoQubitCtrl gs) =\n                      0 ∧\n                    ∀ (x : Qatlib.Foundations.PureStateMath.Reg N) (φ : Qatlib.Foundations.PureStateMath.QState Bool),\n                      Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                          (QatlibQuantumCircuits.ElemGates95.compileTwoQubitCtrl gs)\n                          (Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x φ) =\n                        Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x\n                          (Qatlib.Foundations.PureStateMath.ApplyGate (if (x c0 && x c1) = true then U else 1) φ)",
+    "statement_sha256": "26d1495f9f3d1aba24868ff1d99671a02f006aac538741df2489b9be1d75a43b"
+  },
+  "QatlibQuantumCircuits.ElemGates95.lemma7_1_elementary": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/Lemma71General.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.MultiControl.Section7.Lemma71General",
+    "note": "Elementary `ReflectionGate` compilation of Lemma 7.1 of [BarencoEtAl1995] for every\n`n ≥ 3`: expanding each `∧₁(V)`/`∧₁(V†)` into 6 elementary gates yields a legal, query-free\ncircuit of length `7 * 2 ^ (n - 1) - 8` implementing `∧_{n - 1}(U)` with no workspace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem lemma7_1_elementary : ∀ {N : ℕ} (n : ℕ),\n  3 ≤ n →\n    ∀ (c : ℕ → Fin N) (t : Fin N),\n      Set.InjOn c (Set.Iio (n - 1)) →\n        (∀ i < n - 1, c i ≠ t) →\n          ∀ U ∈ 𝐔[Bool],\n            ∃ es,\n              Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal es ∧\n                es.length = 7 * 2 ^ (n - 1) - 8 ∧\n                  Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                        (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile es) =\n                      0 ∧\n                    Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                          (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile es) =\n                        es.length ∧\n                      ∀ (x : Qatlib.Foundations.PureStateMath.Reg N) (φ : Qatlib.Foundations.PureStateMath.QState Bool),\n                        Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                            (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile es)\n                            (Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x φ) =\n                          Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x\n                            (Qatlib.Foundations.PureStateMath.ApplyGate\n                              (if\n                                  Qatlib.Concepts.CircuitImpl.MultiControl.noWorkPrefixAnd (fun i => x (c i)) (n - 1) =\n                                    true then\n                                U\n                              else 1)\n                              φ)",
+    "statement_sha256": "66b26caab216b21e6ee6c210908cbf6e2e67b03d330d8a732224c2b3c6f07eb8"
+  },
+  "QatlibQuantumCircuits.ElemGates95.lemma7_1_paper": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/MultiControl/Section7/Lemma71General.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.MultiControl.Section7.Lemma71General",
+    "note": "Lemma 7.1 of [BarencoEtAl1995] (Section 7, pp. 17–18) for every `n ≥ 3`:\nfor any unitary `U ∈ U(2)` and any `n - 1` distinct control wires `c 0, ..., c (n - 2)`\ndisjoint from the target `t`, there exist a unitary `V` with `V ^ (2 ^ (n - 2)) = U` and an\nexplicit Gray-code two-qubit network of `2 ^ (n - 1) - 1` singly controlled `∧₁(V)`/`∧₁(V†)`\ngates and `2 ^ (n - 1) - 2` CNOT (`∧₁(σx)`) gates (`2 ^ n - 3` two-qubit gates total, 0 queries)\nimplementing `∧_{n - 1}(U)` exactly on every target state with no workspace qubits.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem lemma7_1_paper : ∀ {N : ℕ} (n : ℕ),\n  3 ≤ n →\n    ∀ (c : ℕ → Fin N) (t : Fin N),\n      Set.InjOn c (Set.Iio (n - 1)) →\n        (∀ i < n - 1, c i ≠ t) →\n          ∀ U ∈ 𝐔[Bool],\n            ∃ V ∈ 𝐔[Bool],\n              V ^ 2 ^ (n - 2) = U ∧\n                ∃ gs,\n                  QatlibQuantumCircuits.ElemGates95.lemma71CtrlVCount gs = 2 ^ (n - 1) - 1 ∧\n                    QatlibQuantumCircuits.ElemGates95.lemma71CnotCount gs = 2 ^ (n - 1) - 2 ∧\n                      gs.length = 2 ^ n - 3 ∧\n                        Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                              (QatlibQuantumCircuits.ElemGates95.compileLemma71 V gs) =\n                            2 ^ n - 3 ∧\n                          Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                                (QatlibQuantumCircuits.ElemGates95.compileLemma71 V gs) =\n                              0 ∧\n                            ∀ (x : Qatlib.Foundations.PureStateMath.Reg N)\n                              (φ : Qatlib.Foundations.PureStateMath.QState Bool),\n                              Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                                  (QatlibQuantumCircuits.ElemGates95.compileLemma71 V gs)\n                                  (Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x φ) =\n                                Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x\n                                  (Qatlib.Foundations.PureStateMath.ApplyGate\n                                    (if\n                                        Qatlib.Concepts.CircuitImpl.MultiControl.noWorkPrefixAnd (fun i => x (c i))\n                                            (n - 1) =\n                                          true then\n                                      U\n                                    else 1)\n                                    φ)",
+    "statement_sha256": "a3eb03dd10cd35efcf7ddc9e275c60816508cbcfe73cbf23dcc6ae6b4912cc25"
+  },
+  "QatlibQuantumCircuits.ElemGates95.lemma7_2_paper": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Lemma 7.2 of [BarencoEtAl1995] in the paper's exact parameter range: for every `n ≥ 5` and\n`m ∈ {3, ..., ⌈n/2⌉}` (expressed as `3 ≤ m` and `m ≤ (n + 1) / 2`), an `n`-qubit network of\n`4 * (m - 2)` Toffoli gates (`60 * (m - 2)` elementary gates, 0 queries) implements `∧_m(σx)`\non controls `0..m-1` and target `n - 1`, leaving all `m - 2` dirty borrowed wires restored to\ntheir arbitrary initial values.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem lemma7_2_paper : ∀ (n m : ℕ) (hn : 5 ≤ n),\n  3 ≤ m →\n    m ≤ (n + 1) / 2 →\n      have c := fun i => ⟨i % n, ⋯⟩;\n      have t := ⟨n - 1, ⋯⟩;\n      ∃ word,\n        word.length = 4 * (m - 2) ∧\n          Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal\n              (Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.expandToffolis word) ∧\n            (Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.expandToffolis word).length = 60 * (m - 2) ∧\n              Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                    (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile\n                      (Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.expandToffolis word)) =\n                  0 ∧\n                Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                      (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile\n                        (Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.expandToffolis word)) =\n                    60 * (m - 2) ∧\n                  ∀ (x : Qatlib.Foundations.PureStateMath.Reg n),\n                    Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                        (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile\n                          (Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.expandToffolis word))\n                        (Qatlib.Foundations.PureStateMath.Ket x) =\n                      Qatlib.Foundations.PureStateMath.Ket\n                        (Function.update x t\n                          (x t ^^ Qatlib.Concepts.CircuitImpl.MultiControl.noWorkPrefixAnd (fun i => x (c i)) m))",
+    "statement_sha256": "3d546755f70e697480ea9045ba8c7e1dad7b3fb194009df6a6afea8c7262e411"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section2_universality": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Abstract and Section 2 universality (`c027`): every `n`-qubit unitary `U ∈ U(2^n)` is\nexactly realized by a finite legal circuit of one-qubit `∧₀(U)` and two-qubit `CNOT` gates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c027"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem section2_universality : ∀ (n : ℕ),\n  1 ≤ n →\n    ∀ U ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n],\n      ∃ gs,\n        Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal gs ∧\n          Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n              0 ∧\n            ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Qatlib.Foundations.PureStateMath.Reg n)),\n              Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                  (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) ψ =\n                U.mulVec ψ",
+    "statement_sha256": "782c0a40dff9ebc3b7b1e5a040a93b3fdd5fb02aa400cfa4561dc9872d37cf0d"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section2_workspace_free_and_ancilla_speedup": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Section 2 workspace-free polynomial `∧_m(U)` and single-ancilla `O(m²) → O(m)` reduction\n(`c028`): for every `m ≥ 1` and unitary `U ∈ U(2)`:\n1. Without any workspace (`m + 1` wires), `∧_m(U)` is exactly realized in at most\n   `48 * (m + 1)^2 + 3701` elementary gates;\n2. With one zero-initialized ancilla wire (`m + 2` wires, restored to `false`), `∧_m(U)` is\n   exactly realized in at most `240 * (m + 2) + 14` gates (and `≤ 96 * (m + 2) - 402` for\n   `m ≥ 5`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c028"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem section2_workspace_free_and_ancilla_speedup : ∀ (m : ℕ) (hm : 1 ≤ m),\n  ∀ U ∈ 𝐔[Bool],\n    (have c := fun i => ⟨i % (m + 1), ⋯⟩;\n      have t := ⟨m, ⋯⟩;\n      ∃ gs,\n        Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal gs ∧\n          gs.length ≤ 48 * (m + 1) * (m + 1) + 3701 ∧\n            Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                  (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                0 ∧\n              Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                    (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                  gs.length ∧\n                ∀ (x : Qatlib.Foundations.PureStateMath.Reg (m + 1)) (φ : Qatlib.Foundations.PureStateMath.QState Bool),\n                  Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                      (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs)\n                      (Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x φ) =\n                    Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x\n                      (Qatlib.Foundations.PureStateMath.ApplyGate\n                        (if Qatlib.Concepts.CircuitImpl.MultiControl.noWorkPrefixAnd (fun i => x (c i)) m = true then U\n                        else 1)\n                        φ)) ∧\n      have c := fun i => ⟨i % (m + 2), ⋯⟩;\n      have s := ⟨m, ⋯⟩;\n      have t := ⟨m + 1, ⋯⟩;\n      ∃ gs,\n        Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal gs ∧\n          gs.length ≤ 240 * (m + 2) + 14 ∧\n            (5 ≤ m → gs.length ≤ 96 * (m + 2) - 402) ∧\n              Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                    (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                  0 ∧\n                Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                      (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                    gs.length ∧\n                  ∀ (x : Qatlib.Foundations.PureStateMath.Reg (m + 2)),\n                    x s = false →\n                      ∀ (φ : Qatlib.Foundations.PureStateMath.QState Bool),\n                        Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                            (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs)\n                            (Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x φ) =\n                          Qatlib.Concepts.MatrixAccess.KnownFrameSynth.multiWireState t x\n                            (Qatlib.Foundations.PureStateMath.ApplyGate\n                              (if\n                                  Qatlib.Concepts.CircuitImpl.MultiControl.noWorkPrefixAnd (fun i => x (c i)) m =\n                                    true then\n                                U\n                              else 1)\n                              φ)",
+    "statement_sha256": "616f5bdd57937d00fbc1c72ba19eed081e5ff26bd1d7c584f1ea2bd03737c6db"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section6_1_two_bit_identity": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Section 6.1 two-bit Boolean identity (`c032`, p. 15): for ordinary arithmetic on\n`x₁, x₂ ∈ {0, 1}`, `x₁ + x₂ - (x₁ ⊕ x₂) = 2 * (x₁ ∧ x₂)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c032"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem section6_1_two_bit_identity : ∀ (x₁ x₂ : Bool),\n  (((if x₁ = true then 1 else 0) + if x₂ = true then 1 else 0) - if (x₁ ^^ x₂) = true then 1 else 0) =\n    2 * if (x₁ && x₂) = true then 1 else 0",
+    "statement_sha256": "90af4a9314c3434d1db245f5c17c9b6b3a13a9fcc76cecc1ef3af6e3a76562f9"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section6_2_diagram1_literal": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Section 6.2 Diagram 1 evaluated literally with `A = paperRy (π / 4)` under the paper's p. 8\nleft-to-right convention and p. 9 `Ry` definition: legal 7-gate circuit (4 single-qubit + 3\nCNOTs) congruent to `∧₂(σx)` modulo `±1` phases, flipping the phase of `|100⟩` (not `|101⟩`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c026"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem section6_2_diagram1_literal : ∀ {N : ℕ} (a b t : Fin N),\n  a ≠ t →\n    b ≠ t →\n      Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal\n          (QatlibQuantumCircuits.ElemGates95.section62Diagram1Literal a b t) ∧\n        (QatlibQuantumCircuits.ElemGates95.section62Diagram1Literal a b t).length = 7 ∧\n          (List.filter Sum.isLeft (QatlibQuantumCircuits.ElemGates95.section62Diagram1Literal a b t)).length = 4 ∧\n            (List.filter Sum.isRight (QatlibQuantumCircuits.ElemGates95.section62Diagram1Literal a b t)).length = 3 ∧\n              Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                    (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile\n                      (QatlibQuantumCircuits.ElemGates95.section62Diagram1Literal a b t)) =\n                  0 ∧\n                Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                      (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile\n                        (QatlibQuantumCircuits.ElemGates95.section62Diagram1Literal a b t)) =\n                    7 ∧\n                  ∀ (x : Qatlib.Foundations.PureStateMath.Reg N),\n                    Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                        (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile\n                          (QatlibQuantumCircuits.ElemGates95.section62Diagram1Literal a b t))\n                        (Qatlib.Foundations.PureStateMath.Ket x) =\n                      (if (x a && !x b && !x t) = true then -1 else 1) •\n                        Qatlib.Foundations.PureStateMath.Ket (Function.update x t (x t ^^ x a && x b))",
+    "statement_sha256": "b69adde766633e89d16e15bed96dfbe2270f63e07029295f8580fd328783dfd1"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section6_2_diagram2_literal": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Section 6.2 Diagram 2 evaluated literally with `B = paperRy (3π / 4)` and 3 `CZ = ∧₁(σz)`\ngates (7 gates, 0 queries): congruent to `∧₂(σx)` modulo `±1` phases, flipping the phases of\n`|101⟩`, `|110⟩`, and `|111⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c026"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem section6_2_diagram2_literal : ∀ {N : ℕ} (a b t : Fin N),\n  a ≠ t →\n    b ≠ t →\n      Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n            (QatlibQuantumCircuits.ElemGates95.section62Diagram2Circuit a b t (3 * Real.pi / 4)) =\n          7 ∧\n        Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n              (QatlibQuantumCircuits.ElemGates95.section62Diagram2Circuit a b t (3 * Real.pi / 4)) =\n            0 ∧\n          ∀ (x : Qatlib.Foundations.PureStateMath.Reg N),\n            Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                (QatlibQuantumCircuits.ElemGates95.section62Diagram2Circuit a b t (3 * Real.pi / 4))\n                (Qatlib.Foundations.PureStateMath.Ket x) =\n              (if (x a && !x b && x t || x a && x b) = true then -1 else 1) •\n                Qatlib.Foundations.PureStateMath.Ket (Function.update x t (x t ^^ x a && x b))",
+    "statement_sha256": "4993b363c2b494f4657f56755402ad63586040330d9309f2b0974340d1113b2f"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section6_2_diagram2_neg_angle": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Section 6.2 Diagram 2 with the negated angle `B = paperRy (-3π / 4)` and 3 `CZ = ∧₁(σz)`\ngates (7 gates, 0 queries): matches `section6_2_relative_toffoli` (`A = paperRy (-π / 4)`)\nwith identical phase shifts (sign `-1` solely on `|101⟩`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c026"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem section6_2_diagram2_neg_angle : ∀ {N : ℕ} (a b t : Fin N),\n  a ≠ t →\n    b ≠ t →\n      Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n            (QatlibQuantumCircuits.ElemGates95.section62Diagram2Circuit a b t (-(3 * Real.pi / 4))) =\n          7 ∧\n        Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n              (QatlibQuantumCircuits.ElemGates95.section62Diagram2Circuit a b t (-(3 * Real.pi / 4))) =\n            0 ∧\n          ∀ (x : Qatlib.Foundations.PureStateMath.Reg N),\n            Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                (QatlibQuantumCircuits.ElemGates95.section62Diagram2Circuit a b t (-(3 * Real.pi / 4)))\n                (Qatlib.Foundations.PureStateMath.Ket x) =\n              (if (x a && !x b && x t) = true then -1 else 1) •\n                Qatlib.Foundations.PureStateMath.Ket (Function.update x t (x t ^^ x a && x b))",
+    "statement_sha256": "0d78fe8d025c5487948427a91d676a61ec8f23e580fb9ec6554c94f64e4f3bab"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section6_2_literal_phase_discrepancy": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Lean erratum witness for confirmed typo `e001` (§6.2, p. 16): under Barenco et al.'s own\np. 8 left-to-right gate order and p. 9 `paperRy` definition, literal Diagram 1\n(`A = paperRy (π / 4)`) reverses the phase of `|100⟩` while leaving `|101⟩` with `+1`, whereas\nliteral Diagram 2 (`B = paperRy (3π / 4)` with `CZ`) reverses the phases of `|101⟩`, `|110⟩`,\nand `|111⟩`, so the two printed diagrams do not share identical phase shifts.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ElemGates95",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem section6_2_literal_phase_discrepancy : have x100 := ![true, false, false];\nhave x101 := ![true, false, true];\nhave x110 := ![true, true, false];\nhave d1 :=\n  Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile\n    (QatlibQuantumCircuits.ElemGates95.section62Diagram1Literal 0 1 2);\nhave d2 := QatlibQuantumCircuits.ElemGates95.section62Diagram2Circuit 0 1 2 (3 * Real.pi / 4);\nQatlib.Foundations.QueryWordCore.Circuit.Run 1 d1 (Qatlib.Foundations.PureStateMath.Ket x100) =\n    -1 • Qatlib.Foundations.PureStateMath.Ket x100 ∧\n  Qatlib.Foundations.QueryWordCore.Circuit.Run 1 d1 (Qatlib.Foundations.PureStateMath.Ket x101) =\n      Qatlib.Foundations.PureStateMath.Ket x101 ∧\n    Qatlib.Foundations.QueryWordCore.Circuit.Run 1 d2 (Qatlib.Foundations.PureStateMath.Ket x100) =\n        Qatlib.Foundations.PureStateMath.Ket x100 ∧\n      Qatlib.Foundations.QueryWordCore.Circuit.Run 1 d2 (Qatlib.Foundations.PureStateMath.Ket x101) =\n          -1 • Qatlib.Foundations.PureStateMath.Ket x101 ∧\n        Qatlib.Foundations.QueryWordCore.Circuit.Run 1 d2 (Qatlib.Foundations.PureStateMath.Ket x110) =\n            -1 • Qatlib.Foundations.PureStateMath.Ket (Function.update x110 2 true) ∧\n          Qatlib.Foundations.QueryWordCore.Circuit.Run 1 d1 (Qatlib.Foundations.PureStateMath.Ket x101) ≠\n              Qatlib.Foundations.QueryWordCore.Circuit.Run 1 d2 (Qatlib.Foundations.PureStateMath.Ket x101) ∧\n            Qatlib.Foundations.QueryWordCore.Circuit.Run 1 d1 (Qatlib.Foundations.PureStateMath.Ket x110) ≠\n              Qatlib.Foundations.QueryWordCore.Circuit.Run 1 d2 (Qatlib.Foundations.PureStateMath.Ket x110)",
+    "statement_sha256": "2330a497a78822d2553c339cdc0ae72ae615ace943f724f72a35417f3147d1d5"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section7_3_approx_probability_bound": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Section 7.3 of [BarencoEtAl1995] (`c031`, pp. 22–23): if two unitary network operators\n`U, V ∈ U(2^n)` satisfy `‖U - V‖ ≤ ε` in the operator norm induced by the Euclidean vector\nnorm, then on any normalized input state `ψ` and any measurement event `S`, the outcome\nprobabilities differ by at most `2 * ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c031"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem section7_3_approx_probability_bound : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (U V : Matrix I I ℂ),\n  U ∈ 𝐔[I] →\n    V ∈ 𝐔[I] →\n      ∀ (ε : ℝ),\n        ‖U - V‖ ≤ ε →\n          ∀ (ψ : Qatlib.Foundations.PureStateMath.QState I),\n            Qatlib.Foundations.PureStateMath.Normalized ψ →\n              ∀ (S : Finset I),\n                |Qatlib.Foundations.PureStateMath.MeasureProb (Qatlib.Foundations.PureStateMath.ApplyGate U ψ) S -\n                      Qatlib.Foundations.PureStateMath.MeasureProb (Qatlib.Foundations.PureStateMath.ApplyGate V ψ) S| ≤\n                  2 * ε",
+    "statement_sha256": "6154c837d2e7044189397bd0073fb36906627fe0e81207e94e0acc79b01d9a9d"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section8_dimension_conjecture_lower_bound": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section8Dimension.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section8Dimension",
+    "note": "Section 8 dimension-counting lower bound of [BarencoEtAl1995] (`c030`, p. 25):\nfor every `n ≥ 2` and every gate budget `r`:\n1. The real-parameter inequality `9*r + 3*n + 1 ≥ 4^n` is equivalent to both\n   `(r : ℝ) ≥ (4 : ℝ)^n / 9 - (n : ℝ) / 3 - 1 / 9` and `(4^n - 3*n - 1 + 8) / 9 ≤ r`.\n2. The union `kakReachable n r` of all `≤ r`-gate 9-parameter KAK architectures (over all\n   choices of wire pairs) has Hausdorff dimension at most `9 * r + 3 * n + 1`.\n3. Whenever `r < (4^n - 3*n - 1 + 8) / 9` (equivalently\n   `(r : ℝ) < (4 : ℝ)^n / 9 - (n : ℝ) / 3 - 1 / 9`), `dimH (kakReachable n r) < dimH (unitaryEntrySet n)`,\n   the unreachable complement `unitaryEntrySet n \\ kakReachable n r` retains full Hausdorff\n   dimension `≥ 4^n`, and in particular there exists an `n`-qubit unitary unreachable by every\n   `≤ r`-gate architecture.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c030"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem section8_dimension_conjecture_lower_bound : ∀ (n r : ℕ),\n  2 ≤ n →\n    (4 ^ n ≤ 9 * r + 3 * n + 1 ↔ 4 ^ n / 9 - ↑n / 3 - 1 / 9 ≤ ↑r) ∧\n      (4 ^ n ≤ 9 * r + 3 * n + 1 ↔ (4 ^ n - 3 * n - 1 + 8) / 9 ≤ r) ∧\n        dimH (QatlibQuantumCircuits.ElemGates95.kakReachable n r) ≤ ↑(9 * r + 3 * n + 1) ∧\n          (r < (4 ^ n - 3 * n - 1 + 8) / 9 →\n            dimH (QatlibQuantumCircuits.ElemGates95.kakReachable n r) <\n                dimH (QatlibQuantumCircuits.ElemGates95.unitaryEntrySet n) ∧\n              ↑(4 ^ n) ≤\n                  dimH\n                    (QatlibQuantumCircuits.ElemGates95.unitaryEntrySet n \\\n                      QatlibQuantumCircuits.ElemGates95.kakReachable n r) ∧\n                ∃ U ∈ QatlibQuantumCircuits.ElemGates95.unitaryEntrySet n,\n                  U ∉ QatlibQuantumCircuits.ElemGates95.kakReachable n r)",
+    "statement_sha256": "ff665f9b75e8bb17c54c5280d8d890f714a7251445d8887ef112e347e1e3f58d"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section8_three_qubit_dim_progression": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section8Dimension.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section8Dimension",
+    "note": "Section 8 three-qubit parameter-count progression (`c029`, p. 26): for `n = 3` qubits,\n`dim U(8) = 4^3 = 64`, one `U(4)` gate contributes `16` real parameters, and adding subsequent\ntwo-qubit gates yields the exact progression `16, 28, 37, 46, 55, 64` (matching\n`9 * r + 3 * 3 + 1` for `r = 2, 3, 4, 5, 6`), with `r = 6` the minimal gate count reaching `64`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c029"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem section8_three_qubit_dim_progression : 4 ^ 3 = 64 ∧\n  15 + 1 = 16 ∧\n    9 * 2 + 3 * 3 + 1 = 28 ∧\n      9 * 3 + 3 * 3 + 1 = 37 ∧\n        9 * 4 + 3 * 3 + 1 = 46 ∧ 9 * 5 + 3 * 3 + 1 = 55 ∧ 9 * 6 + 3 * 3 + 1 = 64 ∧ (4 ^ 3 - 3 * 3 - 1 + 8) / 9 = 6",
+    "statement_sha256": "1ee6fa3c1e30016ae3384088cc48b383de10c481a320050310041fc09e93ce2d"
+  },
+  "QatlibQuantumCircuits.ElemGates95.section8_universality_sharp": {
+    "file": "QatlibQuantumCircuits/Papers/ElemGates95/Section6And7Exact.lean",
+    "module": "QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact",
+    "note": "Sharp Section 8 universality bound (`c025`): exact synthesis of any `n`-qubit unitary\n(`n ≥ 1`) on `n` wires without workspace using at most\n`2^(n-1) * (2^n + 1) * ((2*n - 1) * (48*n^2 + 2*n + 3699))` elementary gates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c025"
+        ],
+        "paper_id": "ElemGates95"
+      }
+    ],
+    "statement": "theorem section8_universality_sharp : ∀ (n : ℕ),\n  1 ≤ n →\n    ∀ U ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n],\n      ∃ gs,\n        Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal gs ∧\n          gs.length ≤ 2 ^ (n - 1) * (2 ^ n + 1) * ((2 * n - 1) * (48 * n * n + 2 * n + 3699)) ∧\n            Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n                  (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                0 ∧\n              Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                    (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) =\n                  gs.length ∧\n                ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Qatlib.Foundations.PureStateMath.Reg n)),\n                  Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n                      (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionCompile gs) ψ =\n                    U.mulVec ψ",
+    "statement_sha256": "4295fbf108521bde85274bc66b8ddce9fb3d84fb379d762dc0a77afb8cc429ec"
+  },
   "QatlibQuantumCircuits.ElementaryZx22.inverse_row_add": {
     "file": "QatlibQuantumCircuits/Papers/ElementaryZx22/ElementaryRows.lean",
     "module": "QatlibQuantumCircuits.Papers.ElementaryZx22.ElementaryRows",
