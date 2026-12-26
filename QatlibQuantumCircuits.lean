@@ -451,6 +451,7 @@ public import QatlibQuantumCircuits.Papers.GreedyCnot22.RowCosts
 public import QatlibQuantumCircuits.Papers.GreedyCnot22.RowElimination
 public import QatlibQuantumCircuits.Papers.GreedyCnot22.Selector
 public import QatlibQuantumCircuits.Papers.GreedyCnot22.Termination
+public import QatlibQuantumCircuits.Papers.GreedyCnot22.TunedHeuristicsAndWork
 public import QatlibQuantumCircuits.Papers.GreedyCnot22.Work
 public import QatlibQuantumCircuits.Papers.GridAdder10.InterleavedLayout
 public import QatlibQuantumCircuits.Papers.GroverEquiv24.BooleanMiter
