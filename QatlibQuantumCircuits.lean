@@ -331,12 +331,15 @@ public import QatlibQuantumCircuits.Papers.ElemGates95.Cor74Slice
 public import QatlibQuantumCircuits.Papers.ElemGates95.MultiControl.GrayBase
 public import QatlibQuantumCircuits.Papers.ElemGates95.MultiControl.Section7.GrayOrdering
 public import QatlibQuantumCircuits.Papers.ElemGates95.MultiControl.Section7.GrayParity
+public import QatlibQuantumCircuits.Papers.ElemGates95.MultiControl.Section7.Lemma71General
 public import QatlibQuantumCircuits.Papers.ElemGates95.MultiControl.Section7.LowerBound
 public import QatlibQuantumCircuits.Papers.ElemGates95.MultiControl.Section7.LowerBoundBridge
 public import QatlibQuantumCircuits.Papers.ElemGates95.MultiControl.Section7.MultibitNetworks
 public import QatlibQuantumCircuits.Papers.ElemGates95.MultiControl.Section7.RecursiveConstruction
 public import QatlibQuantumCircuits.Papers.ElemGates95.QubitControl.Section4
 public import QatlibQuantumCircuits.Papers.ElemGates95.QubitControl.Section5
+public import QatlibQuantumCircuits.Papers.ElemGates95.Section6And7Exact
+public import QatlibQuantumCircuits.Papers.ElemGates95.Section8Dimension
 public import QatlibQuantumCircuits.Papers.ElemGates95.ThreeQubit
 public import QatlibQuantumCircuits.Papers.ElemGates95.Universality
 public import QatlibQuantumCircuits.Papers.ElementaryZx22.ElementaryRows
