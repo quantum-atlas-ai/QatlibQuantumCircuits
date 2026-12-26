@@ -4471,6 +4471,10 @@
     "claims": 8,
     "file": "metadata/papers/MeasureOnly00.json",
     "modules": [
+      "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+      "QatlibQuantumCircuits.Papers.MeasureOnly00.CircuitsAndIrregular",
+      "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+      "QatlibQuantumCircuits.Papers.MeasureOnly00.GatesAndByproducts",
       "QatlibQuantumCircuits.Papers.MeasureOnly00.TeleportBound.MeasurementComposition",
       "QatlibQuantumCircuits.Papers.MeasureOnly00.TeleportBound.MeasurementCompositionDefs",
       "QatlibQuantumCircuits.Papers.MeasureOnly00.TeleportBound.MeasurementEndpoint",
@@ -4478,8 +4482,8 @@
       "QatlibQuantumCircuits.Papers.MeasureOnly00.TeleportBound.MeasurementPatternsDefs",
       "QatlibQuantumCircuits.Papers.MeasureOnly00.TeleportBound.MessageBudget"
     ],
-    "supplemental_results": 9,
-    "theorems": 91,
+    "supplemental_results": 10,
+    "theorems": 132,
     "title": "Quantum computing via measurements only",
     "year": "2000"
   },

@@ -1,0 +1,489 @@
+{
+  "paper_id": "MeasureOnly00",
+  "source_sha256": "18acea83f7d8f6e02a57884bde9452ac46850d32ae4736fb62773ab81ec823a7",
+  "library_commit": "08ea7d7df01565cf15f4e2505f561d92612fa706",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Introduction, Eq. (1) & p. 1 (cluster-state stabilizer characterization, random sigma_z outcomes, sigma_z vertex removal)": [
+        "c001"
+      ],
+      "Section (a), p. 2 (information propagation in odd and even cluster wires with 2-bit Pauli feedback)": [
+        "c002"
+      ],
+      "Section (b), p. 2 (arbitrary SU(2) Euler rotation U_x(zeta) U_z(eta) U_x(xi) via 4 adaptive xy-plane measurements on 5 qubits)": [
+        "c003"
+      ],
+      "Section (c), p. 2, Fig. 2a–2b (minimal 4-qubit CNOT with exact Ising byproduct U_Sigma^(34) and 6-qubit transferred-control CNOT)": [
+        "c004"
+      ],
+      "Section (d), pp. 2–3 (universal circuit composition, Strategy (i)/(ii) equivalence, Pauli propagation, irregular cluster carving, and cluster recycling)": [
+        "c005"
+      ],
+      "Section (e), p. 3 (full scheme with all-|+> cluster states as a genuine universal measurement resource)": [
+        "c006"
+      ],
+      "Introduction & Footnote [7], pp. 1, 4 (Ising-type next-neighbour Hamiltonian H_int and one-step entangler S)": [
+        "c007"
+      ],
+      "Introduction, p. 1 following Eq. (1) (Bell-state projection between any two sites a, a' in a cluster by measuring other qubits)": [
+        "c008"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Eq. (1) (p. 1) asserts that the cluster state |Phi>_C is characterized by the stabilizer eigenvalue equations sigma_x^(a) prod_{a' in ngbh(a)} sigma_z^(a') |Phi>_C = +/- |Phi>_C, that single-qubit sigma_z measurements have random outcomes, and that measuring sigma_z on C \\ N removes those qubits leaving a cluster state |Phi_tilde>_N with signs determined by the outcomes mu."
+      },
+      "c002": {
+        "math": "Section (a) (p. 2) asserts that measuring sigma_x on qubits 1..n-1 of an odd or even n-qubit cluster chain transfers |psi_in> from site 1 to site n up to a Pauli byproduct U_Sigma in {1, sigma_x, sigma_z, sigma_x sigma_z} (and Hadamard on even chains) determined by 2 classical parity bits.",
+        "circuit": "Section (a) (p. 2) prescribes the chain measurement pattern (sequential sigma_x measurements on sites 1..n-1) realizing wire transport with Pauli byproduct U_Sigma.",
+        "resource": "Section (a) (p. 2) specifies an n-qubit chain with n - 1 single-qubit sigma_x measurements and exactly 2 classical feedback bits updated at each step to identify U_Sigma."
+      },
+      "c003": {
+        "math": "Section (b) (p. 2) asserts that measuring qubits 1..4 of a 5-qubit chain along x and adaptive xy-plane angles (+/- xi, +/- eta, +/- zeta) implements any Euler rotation U_R(xi, eta, zeta) = U_x(zeta) U_z(eta) U_x(xi) in SU(2) up to a Pauli byproduct U_Sigma in {1, sigma_x, sigma_z, sigma_x sigma_z}.",
+        "circuit": "Section (b) (p. 2) gives the 5-qubit adaptive xy-plane measurement sequence whose signs depend on preceding measurement outcomes to realize U_R(xi, eta, zeta).",
+        "resource": "Section (b) (p. 2) uses a 5-qubit chain and 4 sequential single-qubit measurements with 2-bit Pauli byproduct tracking."
+      },
+      "c004": {
+        "math": "Section (c) & Fig. 2a–2b (p. 2) assert that the 4-qubit Ising cluster with sigma_x measurements on qubits 1 and 2 applies CNOT(4, 1 -> 3) up to U_Sigma^(34) = (sigma_z^(3))^(s_1+1) (sigma_x^(3))^s_2 (sigma_z^(4))^s_1, and Fig. 2b transfers both control and target sites.",
+        "circuit": "Section (c) & Fig. 2a–2b (p. 2) specify the 4-qubit minimal CNOT measurement pattern (entangle by S, measure sigma_x on sites 1, 2) and the 6-qubit transferred-control CNOT pattern.",
+        "resource": "Section (c) (p. 2) states that minimal CNOT requires 4 qubits and 2 sigma_x measurements with 2-bit outcome feedback (s_1, s_2), while Fig. 2b uses 6 qubits and 4 sigma_x measurements."
+      },
+      "c005": {
+        "math": "Section (d) (pp. 2–3) asserts universality of CNOT + single-qubit rotations on clusters, mathematical equivalence of pre-entangled Strategy (i) and sequential Strategy (ii) via commutation on disjoint subsets N_1 \\ O and N_2, Pauli propagation through CNOT and Euler rotations, circuit carving/stretching on irregular clusters, and segmented cluster recycling.",
+        "circuit": "Section (d) (pp. 2–3) describes overlapping gate networks on a pre-entangled cluster, pulling Pauli byproducts through CNOT and adaptive rotations to final readout, carving subnetworks with sigma_z measurements and wire stretching on irregular clusters, and sequentially re-entangling bounded clusters to execute long circuits."
+      },
+      "c006": {
+        "math": "Section (e) (p. 3) asserts that writing input information before entanglement S is unnecessary: starting from S |+>_1 ... |+>_n, measuring a prefix prepares any desired quantum state (modulo U_Sigma), making the all-|+> cluster state a genuine universal resource.",
+        "circuit": "Section (e) (p. 3) replaces pre-written inputs by a measurement-driven state-preparation prefix (e.g., 4 measurements on a 5-qubit all-|+> chain) preceding the computation circuit.",
+        "resource": "Section (e) (p. 3) prepares an arbitrary single-qubit input from a 5-qubit all-|+> chain using 4 single-qubit measurements, and arbitrary multi-qubit circuits from all-|+> cluster graphs with bounded leaf measurement counts."
+      },
+      "c007": {
+        "math": "Introduction & Footnote [7] (pp. 1, 4) assert that the Ising-type Hamiltonian H_int = g(t) sum_{<a,a'>} ((1+sigma_z^(a))/2)((1-sigma_z^(a'))/2) generates the one-step entangler S producing |Phi>_C from |+>^n, equivalent up to local z-rotations and global phase to the standard Ising interaction -(1/4) sum sigma_z^(a) sigma_z^(a').",
+        "circuit": "Introduction (p. 1) asserts that the single-step Ising pulse unitary S = exp(-i pi H_int) compiles to the product of CZ gates up to local single-qubit z-rotations, entangling the entire cluster in one step."
+      },
+      "c008": {
+        "math": "Introduction (p. 1) asserts that Eq. (1) implies any two qubits at sites a != a' of a connected cluster can be projected into a maximally entangled Bell state by single-qubit measurements on the remaining qubits.",
+        "circuit": "Introduction (p. 1) specifies projecting any two cluster sites a, a' into a Bell state by measuring qubits outside a connecting path in sigma_z (removing them) and interior path qubits in sigma_x."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified in Lean (ClusterStabilizers.lean): Eq. (1) uniquely determines the cluster state up to global phase (cluster_stabilizer_characterization), single-qubit sigma_z measurements have exact probability 1/2 (cluster_single_qubit_z_random), and measuring sigma_z on C \\ N leaves |mu>_{C\\N} tensor |Phi_tilde>_N with probability (1/2)^(n - |N|) and exact induced stabilizer signs (cluster_z_measurement_removal).",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified in Lean (GatesAndByproducts.lean + Qatlib ChainFeedback/WireComposition): both odd-length chains (logical identity) and even-length chains (logical Hadamard, cluster_chain_even_wire_transport) yield exact Pauli byproducts in {1, X, Z, XZ} (cluster_wire_pauli_byproduct_set) tracked by 2 classical parity bits across n - 1 measurements.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Verified in Lean (GatesAndByproducts.lean + Qatlib AdaptiveEuler): cluster_euler_exact_ux_uz_ux proves the 5-qubit 4-measurement adaptive xy-plane word equals exp(i(xi+eta+zeta)/2) * (U_x(zeta) U_z(eta) U_x(xi)) with det = 1 and Pauli byproduct in {1, X, Z, XZ}, matching the printed Euler representation.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Verified in Lean (GatesAndByproducts.lean + Qatlib WireComposition): cluster_cnot_ising_exact_byproduct proves directly from the Ising pulse S on the Fig. 2a graph that measuring sigma_x on qubits 1, 2 yields the exact printed byproduct U_Sigma^(34) = (sigma_z^(3))^(s_1+1) (sigma_x^(3))^s_2 (sigma_z^(4))^s_1 with probability 1/4 per branch, and cluster_cnot_fig2b_transferred_control verifies the 6-qubit Fig. 2b transferred-control CNOT with 4 sigma_x measurements.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Verified in Lean (GatesAndByproducts.lean + CircuitsAndIrregular.lean + Qatlib ClusterCompile/Preentangled): Strategy (i)/(ii) commutation (cluster_strategy_equivalence), CNOT and Euler Pauli propagation (cnot_pauli_propagation, euler_pauli_propagation), irregular cluster carving (irregular_cluster_carving), wire stretching (cluster_wire_stretch_invariance), and segmented recycling (cluster_recycling_segmented_execution). Found confirmed prose typo e001 on p. 3: the sentence 'As stated above, changing the order of a spin flip sigma_x and an arbitrary rotation reverses the sign of two Euler angles' wrote sigma_x instead of sigma_z (sigma_x flips only eta, witnessed at (pi/2, 0, 0) in euler_sigma_x_two_angle_flip_counterexample).",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c006": {
+        "test": "Verified in Lean (Qatlib PlusResource/Preentangled/CnotPatterns): all-|+> cluster states prepare any single-qubit target state on a 5-qubit chain (cluster_plus_full_scheme, cluster_plus_any_state, cluster_plus_word_surjectivity) and any universal circuit without pre-written inputs (universalAllPlusInputResource_answer, preentangled_graph_actual_cp_instrument_and_forget).",
+        "errata": []
+      },
+      "c007": {
+        "test": "Verified in Lean (ClusterStabilizers.lean + Qatlib ClusterCompile): ising_hamiltonian_standard_equivalence proves pulseHamiltonian equals the printed projector sum sum ((1+sigma_z)/2)((1-sigma_z)/2) and equals standard Ising -(1/4) sum sigma_z sigma_z up to global phase and local R_z rotations (Footnote [7]), matching isingClusterPulseCompilation.",
+        "errata": []
+      },
+      "c008": {
+        "test": "Verified in Lean (BellProjection.lean): exists_induced_path_of_walk extracts an induced simple path between any distinct vertices a, a' in any connected graph, and cluster_any_pair_bell_projection proves sigma_z off-path and sigma_x interior-path measurements project qubits a, a' with probability (1/2)^(n-2) onto a normalized maximally entangled Bell state (rho_a = I/2) with exact standard or cluster Bell stabilizers.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Verify cluster-state stabilizer characterization and sigma_z removal (Eq. (1)), one-step Ising Hamiltonian S and Footnote [7] equivalence, general-graph any-pair Bell projection, odd/even wire transport with 2-bit Pauli feedback, arbitrary SU(2) Euler rotation U_x(zeta)U_z(eta)U_x(xi), Fig. 2a Ising CNOT and Fig. 2b transferred-control CNOT, Strategy (i)/(ii) equivalence, Pauli propagation, irregular carving, segmented recycling, and all-|+> universality.",
+      "boundary": "All eight paper claims (c001–c008) are completely proved in Lean without extra assumptions (Grade A), combining the upstream Qatlib cluster-pattern formalization with four new domain modules (ClusterStabilizers, BellProjection, GatesAndByproducts, CircuitsAndIrregular). Confirmed typo erratum e001 documents the p. 3 prose slip writing sigma_x instead of sigma_z for the two-angle sign reversal. Optical-lattice filling factors (p. 3) are experimental background, not a mathematical theorem.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.ClusterCompile.cluster_eigenvalue_equations": {
+              "coverage": "partial_support",
+              "note": "Eq. (1) stabilizer eigenvalue equations for arbitrary cluster graphs."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_stabilizer_characterization": {
+              "coverage": "full",
+              "note": "Eq. (1) stabilizer equations uniquely characterize both CZ and Ising cluster states up to global phase."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_single_qubit_z_random": {
+              "coverage": "full",
+              "note": "Every single-qubit sigma_z measurement on a cluster state yields outcomes 0 and 1 with exact probability 1/2."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_z_measurement_removal": {
+              "coverage": "full",
+              "note": "Measuring sigma_z on C \\ N removes those vertices with probability (1/2)^(n - |N|), leaving the subnetwork cluster state with exact outcome-dependent Eq. (1) stabilizer signs."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.ChainFeedback.cluster_chain_odd_wire_identity_transport": {
+              "coverage": "full",
+              "note": "Odd-length cluster wire transport implementing logical identity modulo 2-bit Pauli feedback."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_chain_even_wire_transport": {
+              "coverage": "full",
+              "note": "Even-length cluster wire transport implementing logical Hadamard modulo 2-bit Pauli feedback."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_wire_pauli_byproduct_set": {
+              "coverage": "full",
+              "note": "Every wire byproduct U_Sigma belongs to the exact 4-element Pauli set {1, sigma_x, sigma_z, sigma_x sigma_z}."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.AdaptiveEuler.cluster_adaptive_euler_pattern": {
+              "coverage": "full",
+              "note": "5-qubit adaptive xy-plane measurement pattern realizing arbitrary single-qubit unitaries."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_euler_exact_ux_uz_ux": {
+              "coverage": "full",
+              "note": "Exact equality to the printed SU(2) Euler product U_R(xi, eta, zeta) = U_x(zeta) U_z(eta) U_x(xi) (up to global phase) with Pauli frame in {1, X, Z, XZ}."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.WireComposition.cluster_cnot_actual_branch_and_reference_channel": {
+              "coverage": "full",
+              "note": "4-qubit CNOT measurement instrument branch and reference-channel semantics."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_cnot_ising_exact_byproduct": {
+              "coverage": "full",
+              "note": "Direct Ising-pulse Fig. 2a CNOT derivation yielding the exact printed byproduct U_Sigma^(34) = (sigma_z^(3))^(s_1+1) (sigma_x^(3))^s_2 (sigma_z^(4))^s_1."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_cnot_fig2b_transferred_control": {
+              "coverage": "full",
+              "note": "6-qubit Fig. 2b transferred-control CNOT realization with 4 sigma_x measurements."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.ClusterCompile.universality_per_circuit": {
+              "coverage": "full",
+              "note": "Per-circuit universality of cluster measurement patterns."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_strategy_equivalence": {
+              "coverage": "full",
+              "note": "Mathematical equivalence of Strategy (i) (pre-entangle N) and Strategy (ii) (sequential N_1, N_2) via commutation on N_1 \\ O and N_2."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cnot_pauli_propagation": {
+              "coverage": "full",
+              "note": "Exact Pauli byproduct propagation identities through CNOT."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.euler_pauli_propagation": {
+              "coverage": "full",
+              "note": "Exact sigma_z and sigma_x Pauli propagation identities through U_x(zeta) U_z(eta) U_x(xi)."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_z_measurement_removal": {
+              "coverage": "full",
+              "note": "Measuring sigma_z on C \\ N removes those vertices with probability (1/2)^(n - |N|), leaving the subnetwork cluster state with exact outcome-dependent Eq. (1) stabilizer signs."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.irregular_cluster_carving": {
+              "coverage": "full",
+              "note": "Carving any circuit graph from an irregular cluster via M - n sigma_z measurements with exact probability (1/2)^(M - n)."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_wire_stretch_invariance": {
+              "coverage": "full",
+              "note": "Inserting 2k wire steps preserves logical unitary and legality for routing around missing sites."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_recycling_segmented_execution": {
+              "coverage": "full",
+              "note": "Segmented execution across recycled bounded clusters realizes the exact full reference-extended channel."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.PlusResource.cluster_plus_word_surjectivity": {
+              "coverage": "full",
+              "note": "All-|+> 5-qubit cluster chain prepares any single-qubit target state modulo Pauli byproduct."
+            },
+            "Qatlib.Concepts.ClusterPatterns.Preentangled.cluster_plus_full_scheme": {
+              "coverage": "full",
+              "note": "Full measurement-only scheme from an all-|+> cluster state without pre-written inputs."
+            },
+            "Qatlib.Concepts.ClusterPatterns.CnotPatterns.universalAllPlusInputResource_answer": {
+              "coverage": "full",
+              "note": "Universal circuit execution on pre-entangled all-|+> cluster states."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.ClusterCompile.isingClusterPulseCompilation": {
+              "coverage": "full",
+              "note": "One-step Ising pulse unitary S compiles to CZ graph entanglement up to local frame rotations."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.ising_hamiltonian_standard_equivalence": {
+              "coverage": "full",
+              "note": "Exact projector-sum Hamiltonian H_int and Footnote [7] equivalence with standard Ising -(1/4) sum sigma_z sigma_z up to global phase and local R_z rotations."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.Preentangled.preentangled_graph_five_vertex_bell_consumer": {
+              "coverage": "partial_support",
+              "note": "Concrete five-vertex Bell-projection consumer."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.exists_induced_path_of_walk": {
+              "coverage": "partial_support",
+              "note": "Extracts an induced simple path between any two connected vertices in an arbitrary finite cluster graph."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_bell_projection_from_path": {
+              "coverage": "full",
+              "note": "Induced-path measurement schedule projects endpoints into a normalized maximally entangled Bell state."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_any_pair_bell_projection": {
+              "coverage": "full",
+              "note": "General-graph theorem: any two vertices a != a' in any connected cluster project onto a maximally entangled Bell state with probability (1/2)^(n - 2) and exact Bell stabilizers."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "原文提出 scalable/efficient 的物理愿景，但没有以输入规模或精度为变量的时间、查询、空间渐近上界、下界或紧界；固定测量次数与四位 CNOT 资源属精确资源主张，归入 resource，故不设渐近目标。",
+      "claims": {}
+    },
+    "circuit": {
+      "target": "Verify measurement-pattern realizations for odd/even wires, 5-qubit adaptive Euler rotations, Fig. 2a 4-qubit and Fig. 2b 6-qubit CNOTs, one-step Ising pulse S compilation, general-graph Bell-projection measurement schedules, pre-entangled Strategy (i)/(ii) circuit composition, irregular cluster carving/wire stretching, finite-cluster recycling, and all-|+> state preparation.",
+      "boundary": "All seven circuit-dimension claims (c002–c008) are completely verified on exact measurement words, Pauli frames, and cluster graphs (Grade A), closing the previous irregular-cluster, Fig. 2b CNOT, and general-graph Bell-projection gaps.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.ChainFeedback.cluster_chain_odd_wire_identity_transport": {
+              "coverage": "full",
+              "note": "Odd-chain sigma_x measurement wire pattern realizing logical identity."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_chain_even_wire_transport": {
+              "coverage": "full",
+              "note": "Even-chain sigma_x measurement wire pattern realizing logical Hadamard."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_wire_pauli_byproduct_set": {
+              "coverage": "full",
+              "note": "Pauli frame byproduct closure in {1, X, Z, XZ}."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.AdaptiveEuler.cluster_adaptive_euler_pattern": {
+              "coverage": "full",
+              "note": "5-qubit adaptive xy-plane measurement circuit."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_euler_exact_ux_uz_ux": {
+              "coverage": "full",
+              "note": "Adaptive 4-measurement Euler circuit realizing U_x(zeta) U_z(eta) U_x(xi)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.WireComposition.cluster_cnot_actual_branch_and_reference_channel": {
+              "coverage": "full",
+              "note": "4-qubit CNOT actual measurement instrument circuit."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_cnot_ising_exact_byproduct": {
+              "coverage": "full",
+              "note": "Fig. 2a 4-qubit Ising-pulse CNOT circuit with exact printed Pauli frame U_Sigma^(34)."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_cnot_fig2b_transferred_control": {
+              "coverage": "full",
+              "note": "Fig. 2b 6-qubit transferred-control CNOT measurement circuit."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.ClusterCompile.universality_per_circuit": {
+              "coverage": "full",
+              "note": "Universal gate-to-cluster measurement circuit compilation."
+            },
+            "Qatlib.Concepts.ClusterPatterns.Preentangled.preentangled_graph_actual_leaf_retiming": {
+              "coverage": "full",
+              "note": "Pre-entangled graph execution and leaf retiming."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_strategy_equivalence": {
+              "coverage": "full",
+              "note": "Strategy (i) pre-entangled vs Strategy (ii) sequential circuit equivalence."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cnot_pauli_propagation": {
+              "coverage": "full",
+              "note": "Pauli propagation through CNOT in circuit networks."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.euler_pauli_propagation": {
+              "coverage": "full",
+              "note": "Adaptive angle-sign adjustment for Pauli propagation through Euler rotations."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.irregular_cluster_carving": {
+              "coverage": "full",
+              "note": "Carving circuit graphs from arbitrary irregular clusters via sigma_z measurements."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_wire_stretch_invariance": {
+              "coverage": "full",
+              "note": "Routing around defects by stretching wires by 2k steps."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_recycling_segmented_execution": {
+              "coverage": "full",
+              "note": "Chunked circuit execution via repeated cluster recycling."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.Preentangled.cluster_plus_full_scheme": {
+              "coverage": "full",
+              "note": "Measurement-only state preparation and computation starting from all-|+> clusters."
+            },
+            "Qatlib.Concepts.ClusterPatterns.Preentangled.preentangled_graph_actual_cp_instrument_and_forget": {
+              "coverage": "full",
+              "note": "Complete pre-entangled graph CP instrument for universal circuits."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.ClusterCompile.isingClusterPulseCompilation": {
+              "coverage": "full",
+              "note": "Ising pulse S compiled to CZ graph circuit plus local z-frame."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.ising_hamiltonian_standard_equivalence": {
+              "coverage": "full",
+              "note": "Local R_z circuit equivalence between projector Ising H_int and standard Ising interaction."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_any_pair_bell_projection": {
+              "coverage": "full",
+              "note": "Constructive sigma_z/sigma_x single-qubit measurement schedule projecting any two connected cluster sites onto a Bell state."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Verify exact qubit, single-qubit measurement, and classical feedback-bit counts across odd/even wires (n qubits, n - 1 measurements, 2 feedback bits), Euler rotations (5 qubits, 4 measurements), Fig. 2a/2b CNOTs (4 qubits / 2 measurements and 6 qubits / 4 measurements), and all-|+> input preparation.",
+      "boundary": "All four resource-dimension claims (c002, c003, c004, c006) are completely proved with exact qubit, measurement, and 2-bit feedback accounting (Grade A); additionally, c005's irregular carving (M - n sigma_z measurements), wire stretching (+2k measurements), and segmented recycling (additive chunk measurement counts) are also verified with exact counts in CircuitsAndIrregular.lean.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.ChainFeedback.cluster_chain_odd_wire_identity_transport": {
+              "coverage": "full",
+              "note": "Exact 2-bit parity feedback and n - 1 measurements on odd chains."
+            },
+            "Qatlib.Concepts.ClusterPatterns.ChainFeedback.cluster_chain_word_resource": {
+              "coverage": "partial_support",
+              "note": "L-step chain layout with L wire steps."
+            },
+            "Qatlib.Concepts.ClusterPatterns.WireComposition.cluster_two_actual_program_cost": {
+              "coverage": "full",
+              "note": "Exact leaf measurement and gate count accounting for wire steps."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_chain_even_wire_transport": {
+              "coverage": "full",
+              "note": "Exact 2-bit parity feedback and 2k + 1 measurements on even-qubit chains."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.AdaptiveEuler.cluster_adaptive_euler_pattern": {
+              "coverage": "full",
+              "note": "5-qubit, 4-measurement adaptive Euler rotation resource accounting."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_euler_exact_ux_uz_ux": {
+              "coverage": "full",
+              "note": "Exact 4-step adaptive Euler word length and 2-bit Pauli byproduct frame."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.WireComposition.cluster_cnot_actual_program_and_feedback_cost": {
+              "coverage": "full",
+              "note": "Minimal 4-qubit CNOT uses 2 single-qubit measurements and 2 classical feedback bits."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_cnot_ising_exact_byproduct": {
+              "coverage": "full",
+              "note": "Exact 4-qubit, 2-measurement Fig. 2a Ising CNOT with 2-bit outcome feedback (s_1, s_2)."
+            },
+            "QatlibQuantumCircuits.MeasureOnly00.cluster_cnot_fig2b_transferred_control": {
+              "coverage": "full",
+              "note": "Exact 6-qubit, 4-measurement Fig. 2b transferred-control CNOT."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Concepts.ClusterPatterns.PlusResource.cluster_plus_resource_preparation": {
+              "coverage": "full",
+              "note": "5-qubit all-|+> state preparation using 4 single-qubit measurements."
+            },
+            "Qatlib.Concepts.ClusterPatterns.Preentangled.cluster_plus_full_scheme": {
+              "coverage": "full",
+              "note": "Exact measurement count and leaf resource accounting for all-|+> full scheme."
+            }
+          }
+        }
+      }
+    }
+  }
+}

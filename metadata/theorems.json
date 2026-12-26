@@ -51850,6 +51850,662 @@
     "statement": "theorem measurement_depth_le : ∀ (bits : ℕ), QatlibQuantumCircuits.MbqcResources09.measurementDepth bits ≤ 4 * Nat.log 2 bits + 14",
     "statement_sha256": "3bed2e9de74748b77d3968aac60ef651ae16389cea2d8b73ee0d5204cac02356"
   },
+  "QatlibQuantumCircuits.MeasureOnly00.boundaryZMatrix_unitary": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "The boundary `σ_z` operator is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem boundaryZMatrix_unitary : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)) (N : Finset (Fin n)) (μ : Qatlib.Foundations.PureStateMath.Reg n),\n  QatlibQuantumCircuits.MeasureOnly00.boundaryZMatrix edges N μ ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n]",
+    "statement_sha256": "ffd3dc7cdc229d672e534b2f038ece1552551c877a645a467b43fd28bc47f223"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.boundaryZPhase_eq_prod_N": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "The `boundaryZPhase` factors as a product of single-qubit `σ_z` phases over `N`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem boundaryZPhase_eq_prod_N : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)),\n  (∀ e ∈ edges, e.1 < e.2) →\n    ∀ (N : Finset (Fin n)) (μ x : Qatlib.Foundations.PureStateMath.Reg n),\n      QatlibQuantumCircuits.MeasureOnly00.boundaryZPhase edges N μ x =\n        ∏ v ∈ N,\n          Qatlib.Concepts.MbqcFlow.FlowDecision.bitPhase\n            (QatlibQuantumCircuits.MeasureOnly00.boundaryBit edges N μ v && x v)",
+    "statement_sha256": "bf939e7de61dc4fe1eb05d9386cd4959112bf1226036352ce16e126e1b6de209"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.card_agree_outside": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "The number of registers matching `μ` outside `N` is `2 ^ N.card`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem card_agree_outside : ∀ {n : ℕ} (N : Finset (Fin n)) (μ : Qatlib.Foundations.PureStateMath.Reg n), {x | ∀ v ∉ N, x v = μ v}.card = 2 ^ N.card",
+    "statement_sha256": "5a023d997d290980879299ab5ab18e4aa01c9d06df942ba162b3397a423e7ef9"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.chainSum_eq_sum_reg": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "Explicit sum-over-internal-bitstrings form of `chainSum`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem chainSum_eq_sum_reg : ∀ (m : ℕ) (t : Fin m → Bool) (b0 bk : Bool),\n  QatlibQuantumCircuits.MeasureOnly00.chainSum m t b0 bk =\n    ∑ y,\n      (∏ j, Qatlib.Concepts.MbqcFlow.FlowDecision.bitPhase (t j && y j)) *\n        ∏ j,\n          Qatlib.Concepts.MbqcFlow.FlowDecision.bitPhase\n            ((if h0 : ↑j = 0 then b0 else y ⟨↑j - 1, ⋯⟩) && if hk : ↑j = m then bk else y ⟨↑j, ⋯⟩)",
+    "statement_sha256": "5f6a876df1dc63cbd131b5dbfac405fd900498f9259fc599a2f372d292c82d8c"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.chainTransfer_apply_eq_chainSum": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "Entrywise formula relating `chainTransfer` to `chainSum`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem chainTransfer_apply_eq_chainSum : ∀ (m : ℕ) (t : Fin m → Bool) (b0 bk : Bool),\n  QatlibQuantumCircuits.MeasureOnly00.chainTransfer m t b0 bk =\n    (↑√2)⁻¹ ^ (m + 1) * QatlibQuantumCircuits.MeasureOnly00.chainSum m t b0 bk",
+    "statement_sha256": "83c0f7ff749d16477043a7ed00524fad0c84aa8dfeabb1bbffa767e9683e33ba"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.chainTransfer_pauli_form": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "Every `chainTransfer m t` is a signed Pauli matrix (when `m` is odd, i.e., even path edge\nlength) or a signed Pauli times Hadamard matrix (when `m` is even, i.e., odd path edge length).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem chainTransfer_pauli_form : ∀ (m : ℕ) (t : Fin m → Bool),\n  (Even m →\n      ∃ γ α β,\n        (γ = 1 ∨ γ = -1) ∧\n          QatlibQuantumCircuits.MeasureOnly00.chainTransfer m t =\n            γ •\n              (QatlibQuantumCircuits.MeasureOnly00.pauliXBool α * QatlibQuantumCircuits.MeasureOnly00.pauliZBool β *\n                QatlibQuantumCircuits.MeasureOnly00.hadamardBool)) ∧\n    (Odd m →\n      ∃ γ α β,\n        (γ = 1 ∨ γ = -1) ∧\n          QatlibQuantumCircuits.MeasureOnly00.chainTransfer m t =\n            γ • (QatlibQuantumCircuits.MeasureOnly00.pauliXBool α * QatlibQuantumCircuits.MeasureOnly00.pauliZBool β))",
+    "statement_sha256": "ec7a03859e339183211f310b3b327eb01bca4aaf3ed5a54b13ccef1c0991174b"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.chainTransfer_unitary": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "Every `chainTransfer m t` is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem chainTransfer_unitary : ∀ (m : ℕ) (t : Fin m → Bool), QatlibQuantumCircuits.MeasureOnly00.chainTransfer m t ∈ 𝐔[Bool]",
+    "statement_sha256": "b3cb23ea9816f4373eee5378e1920c8fd7f98890c17b686e9aad4788e8c3ff54"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_any_pair_bell_projection": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "Any two distinct qubits `a, a'` connected by a walk in a cluster state `czResource edges` can\nbe projected into a maximally entangled Bell state by measuring all remaining qubits (those\noutside an induced path in `σ_z` and the internal path vertices in `σ_x`), with uniform outcome\nprobability `(1 / 2) ^ (n - 2)` and exact reduced density matrix `(1 / 2) I_2`; see\n[RaussendorfBriegel2000], p. 1 following Eq. (1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_any_pair_bell_projection : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)),\n  (∀ e ∈ edges, e.1 < e.2) →\n    ∀ {a a' : Fin n},\n      a ≠ a' →\n        (∃ w, QatlibQuantumCircuits.MeasureOnly00.IsGraphWalk edges a a' w) →\n          ∃ p,\n            QatlibQuantumCircuits.MeasureOnly00.IsInducedPath edges a a' p ∧\n              ∀ (μ s : Qatlib.Foundations.PureStateMath.Reg n),\n                have ψ_raw := QatlibQuantumCircuits.MeasureOnly00.pathPostMeasurementState edges p μ s;\n                have ψ_bell := fun q => ↑√2 ^ (n - 2) * ψ_raw q;\n                ∑ q, ‖ψ_raw q‖ ^ 2 = (1 / 2) ^ (n - 2) ∧\n                  Qatlib.Foundations.PureStateMath.Normalized ψ_bell ∧\n                    (∀ (b0 b0' : Bool),\n                        ∑ bk, ψ_bell (b0, bk) * star (ψ_bell (b0', bk)) = if b0 = b0' then 1 / 2 else 0) ∧\n                      (Even (p.length - 1) →\n                          ∃ sX sZ,\n                            (sX = 1 ∨ sX = -1) ∧\n                              (sZ = 1 ∨ sZ = -1) ∧\n                                Qatlib.Foundations.PureStateMath.ApplyGate\n                                      (Qatlib.Foundations.PureStateMath.TensorGate\n                                        Qatlib.Foundations.PureStateMath.PauliX Qatlib.Foundations.PureStateMath.PauliX)\n                                      ψ_bell =\n                                    sX • ψ_bell ∧\n                                  Qatlib.Foundations.PureStateMath.ApplyGate\n                                      (Qatlib.Foundations.PureStateMath.TensorGate\n                                        Qatlib.Foundations.PureStateMath.PauliZ Qatlib.Foundations.PureStateMath.PauliZ)\n                                      ψ_bell =\n                                    sZ • ψ_bell) ∧\n                        (Odd (p.length - 1) →\n                          ∃ sX sZ,\n                            (sX = 1 ∨ sX = -1) ∧\n                              (sZ = 1 ∨ sZ = -1) ∧\n                                Qatlib.Foundations.PureStateMath.ApplyGate\n                                      (Qatlib.Foundations.PureStateMath.TensorGate\n                                        Qatlib.Foundations.PureStateMath.PauliX Qatlib.Foundations.PureStateMath.PauliZ)\n                                      ψ_bell =\n                                    sX • ψ_bell ∧\n                                  Qatlib.Foundations.PureStateMath.ApplyGate\n                                      (Qatlib.Foundations.PureStateMath.TensorGate\n                                        Qatlib.Foundations.PureStateMath.PauliZ Qatlib.Foundations.PureStateMath.PauliX)\n                                      ψ_bell =\n                                    sZ • ψ_bell)",
+    "statement_sha256": "5ae9710515281919fa9c4d58a73108f59d6ac9910ae92740fe7d2791c8f5c30c"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_bell_projection_from_path": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "Given an induced path `p` between distinct sites `a` and `a'` of a cluster state\n`czResource edges`, measuring all qubits outside `p` in `σ_z` (arbitrary outcomes `μ`) and all\ninternal path qubits in `σ_x` (arbitrary outcomes `s`) occurs with exact probability\n`(1 / 2) ^ (n - 2)` and projects `(a, a')` into a normalized maximally entangled Bell state\nwhose reduced density matrix is `(1 / 2) I_2` and which satisfies the exact Bell stabilizer\nequations (standard Bell `X_a X_{a'} = ±1, Z_a Z_{a'} = ±1` for even path length; cluster Bell\n`X_a Z_{a'} = ±1, Z_a X_{a'} = ±1` for odd path length); see [RaussendorfBriegel2000], p. 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_bell_projection_from_path : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)),\n  (∀ e ∈ edges, e.1 < e.2) →\n    ∀ {a a' : Fin n} {p : List (Fin n)},\n      QatlibQuantumCircuits.MeasureOnly00.IsInducedPath edges a a' p →\n        ∀ (μ s : Qatlib.Foundations.PureStateMath.Reg n),\n          have ψ_raw := QatlibQuantumCircuits.MeasureOnly00.pathPostMeasurementState edges p μ s;\n          have ψ_bell := fun q => ↑√2 ^ (n - 2) * ψ_raw q;\n          ∑ q, ‖ψ_raw q‖ ^ 2 = (1 / 2) ^ (n - 2) ∧\n            Qatlib.Foundations.PureStateMath.Normalized ψ_bell ∧\n              (∀ (b0 b0' : Bool), ∑ bk, ψ_bell (b0, bk) * star (ψ_bell (b0', bk)) = if b0 = b0' then 1 / 2 else 0) ∧\n                (Even (p.length - 1) →\n                    ∃ sX sZ,\n                      (sX = 1 ∨ sX = -1) ∧\n                        (sZ = 1 ∨ sZ = -1) ∧\n                          Qatlib.Foundations.PureStateMath.ApplyGate\n                                (Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Foundations.PureStateMath.PauliX\n                                  Qatlib.Foundations.PureStateMath.PauliX)\n                                ψ_bell =\n                              sX • ψ_bell ∧\n                            Qatlib.Foundations.PureStateMath.ApplyGate\n                                (Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Foundations.PureStateMath.PauliZ\n                                  Qatlib.Foundations.PureStateMath.PauliZ)\n                                ψ_bell =\n                              sZ • ψ_bell) ∧\n                  (Odd (p.length - 1) →\n                    ∃ sX sZ,\n                      (sX = 1 ∨ sX = -1) ∧\n                        (sZ = 1 ∨ sZ = -1) ∧\n                          Qatlib.Foundations.PureStateMath.ApplyGate\n                                (Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Foundations.PureStateMath.PauliX\n                                  Qatlib.Foundations.PureStateMath.PauliZ)\n                                ψ_bell =\n                              sX • ψ_bell ∧\n                            Qatlib.Foundations.PureStateMath.ApplyGate\n                                (Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Foundations.PureStateMath.PauliZ\n                                  Qatlib.Foundations.PureStateMath.PauliX)\n                                ψ_bell =\n                              sZ • ψ_bell)",
+    "statement_sha256": "4e1f9cd76f5173d71a70e819cd7c233524506413478176abd43b1f9ac48d79ff"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_chain_even_wire_transport": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/GatesAndByproducts.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.GatesAndByproducts",
+    "note": "An even-length cluster chain (`n = 2k + 2` qubits, `L = 2k + 1` `σ_x` measurements)\ntransports an arbitrary input operator via the logical Hadamard gate `networkWireGate 0 1`,\nwith uniform branch weight `(1 / 2) ^ (2 * k + 1)` and exact leaf measurement, gate, query,\nand message counts; see [RaussendorfBriegel2000], section (a).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_chain_even_wire_transport : ∀ (k : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator 2)\n  (h :\n    Qatlib.Concepts.ClusterPatterns.Preentangled.GraphHistory\n      (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord (2 * k + 1))),\n  Qatlib.Concepts.MbqcFlow.FlowDecision.networkLogicalMatrix\n        (List.ofFn (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord (2 * k + 1))) =\n      Qatlib.Concepts.MbqcFlow.FlowDecision.networkWireGate 0 1 ∧\n    ∑ h',\n          Qatlib.Concepts.ClusterPatterns.Preentangled.graphActualBranch true\n            (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord (2 * k + 1)) h' ρ =\n        Qatlib.Concepts.MbqcFlow.FlowDecision.networkWireGate 0 1 * ρ *\n          Matrix.conjTranspose (Qatlib.Concepts.MbqcFlow.FlowDecision.networkWireGate 0 1) ∧\n      Qatlib.Concepts.ClusterPatterns.Preentangled.graphActualBranch true\n            (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord (2 * k + 1)) h ρ =\n          (1 / 2) ^ (2 * k + 1) •\n            (Qatlib.Concepts.MbqcFlow.FlowDecision.networkWireGate 0 1 * ρ *\n              Matrix.conjTranspose (Qatlib.Concepts.MbqcFlow.FlowDecision.networkWireGate 0 1)) ∧\n        (Qatlib.Concepts.ClusterPatterns.Preentangled.graphProgramLeaf true\n                (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord (2 * k + 1)) h).accepted =\n            true ∧\n          (Qatlib.Concepts.ClusterPatterns.Preentangled.graphProgramLeaf true\n                  (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord (2 * k + 1)) h).queries =\n              0 ∧\n            (Qatlib.Concepts.ClusterPatterns.Preentangled.graphProgramLeaf true\n                    (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord (2 * k + 1)) h).measurements =\n                2 * k + 1 ∧\n              (Qatlib.Concepts.ClusterPatterns.Preentangled.graphProgramLeaf true\n                      (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord (2 * k + 1)) h).gates =\n                  4 * (2 * k + 1) +\n                    Qatlib.Concepts.ClusterPatterns.PauliNetwork.frameCorrectionCost\n                      (Qatlib.Concepts.ClusterPatterns.Preentangled.graphFinalFrame\n                        (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord (2 * k + 1)) h) ∧\n                (Qatlib.Concepts.ClusterPatterns.Preentangled.graphMessage\n                      (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord (2 * k + 1)) h).length =\n                  2 * k + 1",
+    "statement_sha256": "38d87f5cc62b8b683cc1adb50c629ed8a98c1c831221de53a0adae8aee8b82dc"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_cnot_fig2b_transferred_control": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/GatesAndByproducts.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.GatesAndByproducts",
+    "note": "The Fig. 2b 6-qubit cluster CNOT transfers BOTH the target (`0 → 2`) and control (`3 → 5`)\nqubits to fresh sites via 4 single-qubit `σ_x` measurements, implementing exact CNOT modulo the\ntracked Pauli byproduct `((σ_z^(t_out))^s₀ (σ_x^(t_out))^s₁) ⊗ ((σ_z^(c_out))^(s₀⊕s₃) (σ_x^(c_out))^s₄)`\nwith uniform outcome probability `1 / 16 = (1 / 2) ^ 4`; see [RaussendorfBriegel2000], Fig. 2b.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_cnot_fig2b_transferred_control : ∀ (it ic s0 s1 s3 s4 : Bool),\n  have U_sig :=\n    Qatlib.Foundations.PureStateMath.TensorGate\n      (QatlibQuantumCircuits.MeasureOnly00.pauliZBool s0 * QatlibQuantumCircuits.MeasureOnly00.pauliXBool s1)\n      (QatlibQuantumCircuits.MeasureOnly00.pauliZBool (s0 ^^ s3) * QatlibQuantumCircuits.MeasureOnly00.pauliXBool s4);\n  have γ :=\n    Qatlib.Concepts.MbqcFlow.FlowDecision.bitPhase (s0 && (s1 ^^ s4)) *\n      Qatlib.Concepts.MbqcFlow.FlowDecision.bitPhase (s3 && s4);\n  QatlibQuantumCircuits.MeasureOnly00.cnotFig2bOutput it ic s0 s1 s3 s4 =\n      (1 / 4 * γ) •\n        Qatlib.Foundations.PureStateMath.ApplyGate U_sig (Qatlib.Foundations.PureStateMath.Ket (it ^^ ic, ic)) ∧\n    ∑ q, ‖QatlibQuantumCircuits.MeasureOnly00.cnotFig2bOutput it ic s0 s1 s3 s4 q‖ ^ 2 = 1 / 16",
+    "statement_sha256": "f91dd750a18d949fcc13ec61776fa245b409fa8137fdd8cb92581c49cc9cf59c"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_cnot_ising_exact_byproduct": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/GatesAndByproducts.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.GatesAndByproducts",
+    "note": "Under the paper's exact Ising entanglement operation `S = sourcePulse cnotFig2aEdges` on the\n4-qubit Fig. 2a cluster (`1 → 2`, `2 → 3`, `4 → 2`), measuring `σ_x` on qubits `1` and `2` with\noutcomes `s₁, s₂` yields the exact CNOT output `U_Σ^(34) |i₁ ⊕ i₄⟩_3 |i₄⟩_4` (up to global sign\n`(-1)^(s₁ s₂)` and normalization `1/2`), with the exact printed byproduct\n`U_Σ^(34) = (σ_z^(3))^(s₁+1) (σ_x^(3))^s₂ (σ_z^(4))^s₁`; see [RaussendorfBriegel2000], section (c).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_cnot_ising_exact_byproduct : ∀ (i1 i4 s1 s2 : Bool),\n  QatlibQuantumCircuits.MeasureOnly00.cnotFig2aIsingOutput i1 i4 s1 s2 =\n      (1 / 2 * Qatlib.Concepts.MbqcFlow.FlowDecision.bitPhase (s1 && s2)) •\n        Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumCircuits.MeasureOnly00.paperCnotByproduct s1 s2)\n          (Qatlib.Foundations.PureStateMath.Ket (i1 ^^ i4, i4)) ∧\n    ∑ q, ‖QatlibQuantumCircuits.MeasureOnly00.cnotFig2aIsingOutput i1 i4 s1 s2 q‖ ^ 2 = 1 / 4",
+    "statement_sha256": "6efa38915c1bdfede208109c16b5fd05a7dec3c6842a00f0800ec3ad563a3de4"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_euler_exact_ux_uz_ux": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/GatesAndByproducts.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.GatesAndByproducts",
+    "note": "The 5-qubit adaptive Euler cluster word `clusterAdaptiveEulerWord ξ η ζ` implements the\nexact `SU(2)` Euler rotation `U_x(ζ) U_z(η) U_x(ξ)` up to the unit-modulus global phase\n`exp(i (ξ + η + ζ) / 2)`, with both `U_x` and `U_z` in `SU(2)` and every adaptive Pauli frame\nin `{1, σ_x, σ_z, σ_x σ_z}`; see [RaussendorfBriegel2000], section (b).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_euler_exact_ux_uz_ux : ∀ (ξ η ζ : ℝ),\n  Qatlib.Concepts.ClusterPatterns.AdaptiveEuler.clusterSequenceUnitary\n        (Qatlib.Concepts.ClusterPatterns.AdaptiveEuler.clusterAdaptiveEulerWord ξ η ζ) =\n      Complex.exp (Complex.I * ↑(ξ + η + ζ) / 2) •\n        (QatlibQuantumCircuits.MeasureOnly00.eulerUx ζ * QatlibQuantumCircuits.MeasureOnly00.eulerUz η *\n          QatlibQuantumCircuits.MeasureOnly00.eulerUx ξ) ∧\n    Matrix.det (QatlibQuantumCircuits.MeasureOnly00.eulerUx ζ) = 1 ∧\n      Matrix.det (QatlibQuantumCircuits.MeasureOnly00.eulerUz η) = 1 ∧\n        Matrix.det (QatlibQuantumCircuits.MeasureOnly00.eulerUx ξ) = 1 ∧\n          ∀ (F : Bool × Bool × ℂ),\n            Qatlib.Concepts.ClusterPatterns.AdaptiveEuler.adaptiveFrameGate F = 1 ∨\n              Qatlib.Concepts.ClusterPatterns.AdaptiveEuler.adaptiveFrameGate F =\n                  Qatlib.Concepts.ClusterPatterns.WireComposition.pauliXChoice true ∨\n                Qatlib.Concepts.ClusterPatterns.AdaptiveEuler.adaptiveFrameGate F =\n                    Qatlib.Concepts.ClusterPatterns.WireComposition.pauliZChoice true ∨\n                  Qatlib.Concepts.ClusterPatterns.AdaptiveEuler.adaptiveFrameGate F =\n                    Qatlib.Concepts.ClusterPatterns.WireComposition.pauliXChoice true *\n                      Qatlib.Concepts.ClusterPatterns.WireComposition.pauliZChoice true",
+    "statement_sha256": "45ded7b37bb38c42bcefd14b689d6fc8410896596a89da24704caa071e20850a"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_recycling_segmented_execution": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/CircuitsAndIrregular.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.CircuitsAndIrregular",
+    "note": "Sequential cluster recycling: splitting any legal circuit into consecutive chunks `chunks`\nand executing each chunk on a freshly entangled cluster of `n + (mbqcCompiledWord c).length`\nqubits (carrying the `n`-qubit intermediate state across stages) implements the exact full\ncircuit unitary channel `mbqcLogicalMatrix chunks.flatten` on arbitrary inputs and reference\nsystems `R`, with total measurement count equal to the sum of stage measurement counts and\neach stage using only its local cluster size; see [RaussendorfBriegel2000], p. 3 (recycling).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_recycling_segmented_execution : ∀ {n R : ℕ} (chunks : List (List (Qatlib.Concepts.GateVocabulary.LocalReflectionGates.ReflectionGate n))),\n  (∀ c ∈ chunks, Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal c) →\n    ∀ (B : ℕ),\n      (∀ c ∈ chunks, n + (Qatlib.Concepts.InstrumentCore.PatternCompile.mbqcCompiledWord c).length ≤ B) →\n        ∀ (X : Matrix (Fin (2 ^ n) × Fin R) (Fin (2 ^ n) × Fin R) ℂ),\n          Qatlib.Concepts.GateVocabulary.LocalReflectionGates.reflectionLegal chunks.flatten ∧\n            List.foldl (fun Y c => QatlibQuantumCircuits.MeasureOnly00.mbqcStageChannel c Y) X chunks =\n                Qatlib.Foundations.PureStateMath.TensorGate\n                      (Qatlib.Concepts.InstrumentCore.PatternCompile.mbqcLogicalMatrix chunks.flatten) 1 *\n                    X *\n                  (Qatlib.Foundations.PureStateMath.TensorGate\n                      (Qatlib.Concepts.InstrumentCore.PatternCompile.mbqcLogicalMatrix chunks.flatten)\n                      1).conjTranspose ∧\n              (List.map\n                      (fun c =>\n                        Qatlib.Concepts.ClusterPatterns.Preentangled.graphWireCount\n                          (Qatlib.Concepts.InstrumentCore.PatternCompile.mbqcGraphWord c))\n                      chunks).sum =\n                  Qatlib.Concepts.ClusterPatterns.Preentangled.graphWireCount\n                    (Qatlib.Concepts.InstrumentCore.PatternCompile.mbqcGraphWord chunks.flatten) ∧\n                ∀ c ∈ chunks, n + (Qatlib.Concepts.InstrumentCore.PatternCompile.mbqcCompiledWord c).length ≤ B",
+    "statement_sha256": "b80a895929cdf4c5c6a292585c1a3bde93b5d25156323388c926b8ed5f335c2e"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_single_qubit_z_random": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "Measuring any individual qubit of a cluster state in the computational (`σ_z`) basis yields\neach outcome `0` or `1` with probability `1 / 2`; see [RaussendorfBriegel2000], p. 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_single_qubit_z_random : ∀ (n : ℕ) (edges : Finset (Fin n × Fin n)) (a : Fin n) (b : Bool),\n  ∑ x with x a = b, ‖Qatlib.Concepts.MbqcFlow.FlowDecision.czResource edges x‖ ^ 2 = 1 / 2 ∧\n    ∑ x with x a = b, ‖Qatlib.Concepts.MbqcFlow.FlowDecision.sourceResource edges x‖ ^ 2 = 1 / 2",
+    "statement_sha256": "e51df3bf032543860fc5663de4db0606c078c17fb6460faa155fc4d57d68c92a"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_stabilizer_characterization": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "Eq. (1) uniquely characterizes the cluster state up to a global scalar (unit-modulus global\nphase for normalized states), both for the CZ cluster state `czResource` and for the Ising\nsource cluster state `sourceResource`; see [RaussendorfBriegel2000], Eq. (1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_stabilizer_characterization : ∀ (n : ℕ) (edges : Finset (Fin n × Fin n)),\n  (∀ e ∈ edges, e.1 < e.2) →\n    ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Qatlib.Foundations.PureStateMath.Reg n)),\n      ((∀ (v : Fin n),\n            Qatlib.Foundations.PureStateMath.ApplyGate (Qatlib.Concepts.MbqcFlow.FlowDecision.stabilizer edges v) ψ =\n              ψ) ↔\n          ∃ c, ψ = c • Qatlib.Concepts.MbqcFlow.FlowDecision.czResource edges) ∧\n        (Qatlib.Foundations.PureStateMath.Normalized ψ →\n            (∀ (v : Fin n),\n                Qatlib.Foundations.PureStateMath.ApplyGate (Qatlib.Concepts.MbqcFlow.FlowDecision.stabilizer edges v)\n                    ψ =\n                  ψ) →\n              ∃ c, ‖c‖ = 1 ∧ ψ = c • Qatlib.Concepts.MbqcFlow.FlowDecision.czResource edges) ∧\n          ((∀ (v : Fin n),\n                Qatlib.Foundations.PureStateMath.ApplyGate (Qatlib.Concepts.MbqcFlow.FlowDecision.stabilizer edges v)\n                    ψ =\n                  Qatlib.Concepts.MbqcFlow.FlowDecision.bitPhase\n                      (Qatlib.Concepts.MbqcFlow.FlowDecision.incomingOdd edges v) •\n                    ψ) ↔\n              ∃ c, ψ = c • Qatlib.Concepts.MbqcFlow.FlowDecision.sourceResource edges) ∧\n            (Qatlib.Foundations.PureStateMath.Normalized ψ →\n              (∀ (v : Fin n),\n                  Qatlib.Foundations.PureStateMath.ApplyGate (Qatlib.Concepts.MbqcFlow.FlowDecision.stabilizer edges v)\n                      ψ =\n                    Qatlib.Concepts.MbqcFlow.FlowDecision.bitPhase\n                        (Qatlib.Concepts.MbqcFlow.FlowDecision.incomingOdd edges v) •\n                      ψ) →\n                ∃ c, ‖c‖ = 1 ∧ ψ = c • Qatlib.Concepts.MbqcFlow.FlowDecision.sourceResource edges)",
+    "statement_sha256": "318e4a6e96a3015f4ac7b4bc5130ea7b97f34798daed36e0d4cdf98dd3b61df5"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_strategy_equivalence": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/CircuitsAndIrregular.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.CircuitsAndIrregular",
+    "note": "Equivalence of Strategy (i) and Strategy (ii) from section (d): for any network\n`N = N₁ ∪ N₂` with overlap `O = N₁ ∩ N₂`, disjoint edge sets `E₁` (on `N₁`) and `E₂` (on `N₂`),\nand any sequence of single-qubit measurement operators `ops` acting only on `N₁ \\ O`, entangling\nthe entire network `E₁ ∪ E₂` first and then measuring `N₁ \\ O` produces the exact same operator\nas entangling `E₁`, measuring `N₁ \\ O`, and then entangling `E₂`, both for `czMatrix` and for\n`sourcePulse`; see [RaussendorfBriegel2000], section (d).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_strategy_equivalence : ∀ {n : ℕ} (N₁ N₂ : Finset (Fin n)) (E₁ E₂ : Finset (Fin n × Fin n)),\n  Disjoint E₁ E₂ →\n    (∀ e ∈ E₂, e.1 ∈ N₂ ∧ e.2 ∈ N₂) →\n      ∀ (ops : List (Fin n × Matrix Bool Bool ℂ)),\n        (∀ p ∈ ops, p.1 ∈ N₁ \\ (N₁ ∩ N₂)) →\n          have M := (List.map (fun p => QatlibQuantumCircuits.MeasureOnly00.singleQubitOp p.1 p.2) ops).prod;\n          M * Qatlib.Concepts.MbqcFlow.FlowDecision.czMatrix (E₁ ∪ E₂) =\n              Qatlib.Concepts.MbqcFlow.FlowDecision.czMatrix E₂ * M *\n                Qatlib.Concepts.MbqcFlow.FlowDecision.czMatrix E₁ ∧\n            M * Qatlib.Concepts.MbqcFlow.FlowDecision.sourcePulse (E₁ ∪ E₂) =\n              Qatlib.Concepts.MbqcFlow.FlowDecision.sourcePulse E₂ * M *\n                Qatlib.Concepts.MbqcFlow.FlowDecision.sourcePulse E₁",
+    "statement_sha256": "541363d3573a27bb675a6a8560bd19066d18e1fd6156aab2ac476197c70c6d7a"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_wire_pauli_byproduct_set": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/GatesAndByproducts.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.GatesAndByproducts",
+    "note": "The final Pauli frame gate of any cluster chain wire (of odd or even length) lies in the\nfour-element Pauli byproduct set `{1, σ_x, σ_z, σ_x σ_z}` and is determined by the two online\nclassical bits `wireFeedbackBits`; see [RaussendorfBriegel2000], section (a).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_wire_pauli_byproduct_set : ∀ (L : ℕ)\n  (h :\n    Qatlib.Concepts.ClusterPatterns.Preentangled.GraphHistory\n      (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord L)),\n  have bits := Qatlib.Concepts.ClusterPatterns.ChainFeedback.wireFeedbackBits (List.ofFn ↑h);\n  have U_sig :=\n    Qatlib.Concepts.ClusterPatterns.PauliNetwork.pauliFrameGate 1\n      (Qatlib.Concepts.ClusterPatterns.Preentangled.graphFinalFrame\n        (Qatlib.Concepts.ClusterPatterns.ChainFeedback.clusterChainWord L) h);\n  U_sig =\n      Qatlib.Concepts.ClusterPatterns.WireComposition.pauliXChoice bits.1 *\n        Qatlib.Concepts.ClusterPatterns.WireComposition.pauliZChoice bits.2 ∧\n    (U_sig = 1 ∨\n      U_sig = Qatlib.Concepts.ClusterPatterns.WireComposition.pauliXChoice true ∨\n        U_sig = Qatlib.Concepts.ClusterPatterns.WireComposition.pauliZChoice true ∨\n          U_sig =\n            Qatlib.Concepts.ClusterPatterns.WireComposition.pauliXChoice true *\n              Qatlib.Concepts.ClusterPatterns.WireComposition.pauliZChoice true)",
+    "statement_sha256": "bf6c800d118128213c22b111268d98a9f7dc5e5201c6a65d381d9c26f91b7b2a"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_wire_stretch_invariance": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/CircuitsAndIrregular.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.CircuitsAndIrregular",
+    "note": "Inserting `2 * k` `σ_x`-measured wire steps on any logical wire `w` between two circuit\nsegments `gs₁` and `gs₂` preserves network legality and the exact logical unitary while adding\nexactly `2 * k` wire measurements (`0` CZ gates); see [RaussendorfBriegel2000], section (d).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_wire_stretch_invariance : ∀ {n : ℕ} (w : Fin n) (k : ℕ) (gs₁ gs₂ : List (Qatlib.Concepts.MbqcFlow.FlowDecision.ClusterNetworkGate n)),\n  Qatlib.Concepts.MbqcFlow.FlowDecision.networkLegal gs₁ →\n    Qatlib.Concepts.MbqcFlow.FlowDecision.networkLegal gs₂ →\n      Qatlib.Concepts.MbqcFlow.FlowDecision.networkLegal\n          (gs₁ ++ QatlibQuantumCircuits.MeasureOnly00.wireStretchSteps w k ++ gs₂) ∧\n        Qatlib.Concepts.MbqcFlow.FlowDecision.networkLogicalMatrix\n              (gs₁ ++ QatlibQuantumCircuits.MeasureOnly00.wireStretchSteps w k ++ gs₂) =\n            Qatlib.Concepts.MbqcFlow.FlowDecision.networkLogicalMatrix (gs₁ ++ gs₂) ∧\n          (Qatlib.Concepts.MbqcFlow.FlowDecision.networkCounts\n                  (gs₁ ++ QatlibQuantumCircuits.MeasureOnly00.wireStretchSteps w k ++ gs₂)).1 =\n              (Qatlib.Concepts.MbqcFlow.FlowDecision.networkCounts (gs₁ ++ gs₂)).1 + 2 * k ∧\n            (Qatlib.Concepts.MbqcFlow.FlowDecision.networkCounts\n                  (gs₁ ++ QatlibQuantumCircuits.MeasureOnly00.wireStretchSteps w k ++ gs₂)).2 =\n              (Qatlib.Concepts.MbqcFlow.FlowDecision.networkCounts (gs₁ ++ gs₂)).2",
+    "statement_sha256": "51266a27a2d0c3cb98e76bfe49c9aac87f70680246524e42e3e79afa73e469b2"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cluster_z_measurement_removal": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "Measuring all qubits outside `N` in `σ_z` with outcomes `μ` occurs with exact probability\n`(1 / 2) ^ (n - N.card)`, factors the post-measurement state through the local `σ_z` unitary\n`boundaryZMatrix` acting on the induced cluster state `czResource (inducedEdges edges N)`, and\npreserves the cluster stabilizer eigenvalue equations Eq. (1) on `N` with signs `zRemovalSign`;\nsee [RaussendorfBriegel2000], p. 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c005"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cluster_z_measurement_removal : ∀ (n : ℕ) (edges : Finset (Fin n × Fin n)),\n  (∀ e ∈ edges, e.1 < e.2) →\n    ∀ (N : Finset (Fin n)) (μ : Qatlib.Foundations.PureStateMath.Reg n),\n      ∑ x,\n            ‖QatlibQuantumCircuits.MeasureOnly00.zProjState N μ (Qatlib.Concepts.MbqcFlow.FlowDecision.czResource edges)\n                  x‖ ^\n              2 =\n          (1 / 2) ^ (n - N.card) ∧\n        ∑ x,\n              ‖QatlibQuantumCircuits.MeasureOnly00.zProjState N μ\n                    (Qatlib.Concepts.MbqcFlow.FlowDecision.sourceResource edges) x‖ ^\n                2 =\n            (1 / 2) ^ (n - N.card) ∧\n          QatlibQuantumCircuits.MeasureOnly00.boundaryZMatrix edges N μ ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n] ∧\n            ‖QatlibQuantumCircuits.MeasureOnly00.exteriorPhase edges N μ‖ = 1 ∧\n              QatlibQuantumCircuits.MeasureOnly00.zProjState N μ\n                    (Qatlib.Concepts.MbqcFlow.FlowDecision.czResource edges) =\n                  QatlibQuantumCircuits.MeasureOnly00.exteriorPhase edges N μ •\n                    QatlibQuantumCircuits.MeasureOnly00.zProjState N μ\n                      (Qatlib.Foundations.PureStateMath.ApplyGate\n                        (QatlibQuantumCircuits.MeasureOnly00.boundaryZMatrix edges N μ)\n                        (Qatlib.Concepts.MbqcFlow.FlowDecision.czResource\n                          (QatlibQuantumCircuits.MeasureOnly00.inducedEdges edges N))) ∧\n                ∀ a ∈ N,\n                  Qatlib.Foundations.PureStateMath.ApplyGate\n                      (Qatlib.Concepts.MbqcFlow.FlowDecision.stabilizer\n                        (QatlibQuantumCircuits.MeasureOnly00.inducedEdges edges N) a)\n                      (QatlibQuantumCircuits.MeasureOnly00.zProjState N μ\n                        (Qatlib.Concepts.MbqcFlow.FlowDecision.czResource edges)) =\n                    QatlibQuantumCircuits.MeasureOnly00.zRemovalSign edges N μ a •\n                      QatlibQuantumCircuits.MeasureOnly00.zProjState N μ\n                        (Qatlib.Concepts.MbqcFlow.FlowDecision.czResource edges)",
+    "statement_sha256": "504193d876d4b22133c98ac546456a99bd3ee47aff7dab7179fc3ff90fa21444"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.cnot_pauli_propagation": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/GatesAndByproducts.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.GatesAndByproducts",
+    "note": "Exact Pauli propagation rules through `CNOT(c, t)` (with first qubit target, second qubit\ncontrol, matching `clusterCNOTb`), including the paper's displayed relation\n`CNOT(c, t) σ_z^(t) = σ_z^(c) σ_z^(t) CNOT(c, t)`; see [RaussendorfBriegel2000], section (d).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem cnot_pauli_propagation : Qatlib.Concepts.ClusterPatterns.WireComposition.clusterCNOTb *\n      Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Foundations.PureStateMath.PauliZ 1 =\n    Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Foundations.PureStateMath.PauliZ\n        Qatlib.Foundations.PureStateMath.PauliZ *\n      Qatlib.Concepts.ClusterPatterns.WireComposition.clusterCNOTb ∧\n  Qatlib.Concepts.ClusterPatterns.WireComposition.clusterCNOTb *\n        Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Foundations.PureStateMath.PauliX 1 =\n      Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Foundations.PureStateMath.PauliX 1 *\n        Qatlib.Concepts.ClusterPatterns.WireComposition.clusterCNOTb ∧\n    Qatlib.Concepts.ClusterPatterns.WireComposition.clusterCNOTb *\n          Qatlib.Foundations.PureStateMath.TensorGate 1 Qatlib.Foundations.PureStateMath.PauliZ =\n        Qatlib.Foundations.PureStateMath.TensorGate 1 Qatlib.Foundations.PureStateMath.PauliZ *\n          Qatlib.Concepts.ClusterPatterns.WireComposition.clusterCNOTb ∧\n      Qatlib.Concepts.ClusterPatterns.WireComposition.clusterCNOTb *\n          Qatlib.Foundations.PureStateMath.TensorGate 1 Qatlib.Foundations.PureStateMath.PauliX =\n        Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Foundations.PureStateMath.PauliX\n            Qatlib.Foundations.PureStateMath.PauliX *\n          Qatlib.Concepts.ClusterPatterns.WireComposition.clusterCNOTb",
+    "statement_sha256": "039eb76b5283295335750eecff57b56b1d040cd57292929d7a64b4198a056f72"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.czPhase_induced_path": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "For an induced path `p`, the induced edges correspond bijectively to consecutive pairs\nalong `p`, so `czPhase (inducedEdges edges p.toFinset) x` is the 1D chain product.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem czPhase_induced_path : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)),\n  (∀ e ∈ edges, e.1 < e.2) →\n    ∀ {a a' : Fin n} {p : List (Fin n)},\n      QatlibQuantumCircuits.MeasureOnly00.IsInducedPath edges a a' p →\n        ∀ (x : Qatlib.Foundations.PureStateMath.Reg n),\n          Qatlib.Concepts.MbqcFlow.FlowDecision.czPhase\n              (QatlibQuantumCircuits.MeasureOnly00.inducedEdges edges p.toFinset) x =\n            ∏ j, Qatlib.Concepts.MbqcFlow.FlowDecision.bitPhase (x p[↑j] && x p[↑j + 1])",
+    "statement_sha256": "aa7feab713f7aebf5716a8a9cd7f6bef953516c17ba63de49edae97aa6ddefe9"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.czPhase_split": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "Partition `edges` into induced, boundary, and exterior edges with respect to `N`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem czPhase_split : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)) (N : Finset (Fin n)) (μ x : Qatlib.Foundations.PureStateMath.Reg n),\n  (∀ v ∉ N, x v = μ v) →\n    Qatlib.Concepts.MbqcFlow.FlowDecision.czPhase edges x =\n      QatlibQuantumCircuits.MeasureOnly00.exteriorPhase edges N μ *\n          QatlibQuantumCircuits.MeasureOnly00.boundaryZPhase edges N μ x *\n        Qatlib.Concepts.MbqcFlow.FlowDecision.czPhase (QatlibQuantumCircuits.MeasureOnly00.inducedEdges edges N) x",
+    "statement_sha256": "f9e9450c4ef44fad0f37272cf13126ad16cf76fcbc9db0d8ba1d5559ba02978c"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.czPhase_zero": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "The `czPhase` of the all-false register is `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem czPhase_zero : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)),\n  Qatlib.Concepts.MbqcFlow.FlowDecision.czPhase edges (Qatlib.Foundations.PureStateMath.ZeroStr n) = 1",
+    "statement_sha256": "19a09e521039bb40ed0c80657099ebe48f42947d013f1ed1e0bd47dd74748b07"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.czResource_apply_eq": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "Pointwise evaluation of `czResource`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem czResource_apply_eq : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)) (x : Qatlib.Foundations.PureStateMath.Reg n),\n  Qatlib.Concepts.MbqcFlow.FlowDecision.czResource edges x =\n    Qatlib.Concepts.MbqcFlow.FlowDecision.czPhase edges x *\n      Qatlib.Foundations.PureStateMath.Uniform (Qatlib.Foundations.PureStateMath.Reg n) x",
+    "statement_sha256": "c68d128c89a8faea8bd4508f9181d8b75382be38f816fff5ecd0df1917d0bd2c"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.euler_pauli_propagation": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/GatesAndByproducts.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.GatesAndByproducts",
+    "note": "Exact Pauli propagation rules through an arbitrary `SU(2)` Euler rotation\n`U_R(ξ, η, ζ) = U_x(ζ) U_z(η) U_x(ξ)`:\n* `σ_z` reverses the two `x`-rotation angles `ξ, ζ` (paper's displayed formula on p. 3);\n* `σ_x` reverses only the middle `z`-rotation angle `η`;\nsee [RaussendorfBriegel2000], section (d).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem euler_pauli_propagation : ∀ (ξ η ζ : ℝ),\n  QatlibQuantumCircuits.MeasureOnly00.eulerUx ζ * QatlibQuantumCircuits.MeasureOnly00.eulerUz η *\n          QatlibQuantumCircuits.MeasureOnly00.eulerUx ξ *\n        Qatlib.Concepts.ClusterPatterns.WireComposition.pauliZChoice true =\n      Qatlib.Concepts.ClusterPatterns.WireComposition.pauliZChoice true *\n        (QatlibQuantumCircuits.MeasureOnly00.eulerUx (-ζ) * QatlibQuantumCircuits.MeasureOnly00.eulerUz η *\n          QatlibQuantumCircuits.MeasureOnly00.eulerUx (-ξ)) ∧\n    QatlibQuantumCircuits.MeasureOnly00.eulerUx ζ * QatlibQuantumCircuits.MeasureOnly00.eulerUz η *\n          QatlibQuantumCircuits.MeasureOnly00.eulerUx ξ *\n        Qatlib.Concepts.ClusterPatterns.WireComposition.pauliXChoice true =\n      Qatlib.Concepts.ClusterPatterns.WireComposition.pauliXChoice true *\n        (QatlibQuantumCircuits.MeasureOnly00.eulerUx ζ * QatlibQuantumCircuits.MeasureOnly00.eulerUz (-η) *\n          QatlibQuantumCircuits.MeasureOnly00.eulerUx ξ)",
+    "statement_sha256": "8cb070cf42c8d01f22f3256b148886c2aabfc43f6ce626e53c2e4828adf0b15a"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.euler_sigma_x_two_angle_flip_counterexample": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/GatesAndByproducts.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.GatesAndByproducts",
+    "note": "Witness for the p. 3 prose typo (`e001`): the displayed equation on p. 3 correctly shows that\ncommuting `σ_z` past `U_x(ζ) U_z(η) U_x(ξ)` reverses two Euler angles (`ξ, ζ`), whereas the\nsubsequent prose inadvertently refers to \"a spin flip `σ_x`\" reversing two Euler angles. At\n`(ξ, η, ζ) = (π/2, 0, 0)`, commuting `σ_x` leaves `ξ` unchanged rather than reversing its sign;\nsee [RaussendorfBriegel2000], p. 3, left column.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MeasureOnly00",
+        "supplemental": "s012"
+      }
+    ],
+    "statement": "theorem euler_sigma_x_two_angle_flip_counterexample : QatlibQuantumCircuits.MeasureOnly00.eulerUx 0 * QatlibQuantumCircuits.MeasureOnly00.eulerUz 0 *\n      QatlibQuantumCircuits.MeasureOnly00.eulerUx (Real.pi / 2) *\n    Qatlib.Concepts.ClusterPatterns.WireComposition.pauliXChoice true ≠\n  Qatlib.Concepts.ClusterPatterns.WireComposition.pauliXChoice true *\n    (QatlibQuantumCircuits.MeasureOnly00.eulerUx (-0) * QatlibQuantumCircuits.MeasureOnly00.eulerUz 0 *\n      QatlibQuantumCircuits.MeasureOnly00.eulerUx (-(Real.pi / 2)))",
+    "statement_sha256": "104b2536feb37b143833c514a47e9ea06de5dc96111362c7331560815629cc32"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.exists_induced_path_of_walk": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "Any walk between two distinct vertices `a ≠ a'` in a finite ordered graph yields a chordless\n(induced) simple path between `a` and `a'`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem exists_induced_path_of_walk : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)),\n  (∀ e ∈ edges, e.1 < e.2) →\n    ∀ {a a' : Fin n},\n      a ≠ a' →\n        (∃ w, QatlibQuantumCircuits.MeasureOnly00.IsGraphWalk edges a a' w) →\n          ∃ p, QatlibQuantumCircuits.MeasureOnly00.IsInducedPath edges a a' p",
+    "statement_sha256": "0a3c14fc5446f73a48f668b6ad07503e43e3203ada6082c5b842a337ee85b5a2"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.framePhase_zero": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "The `framePhase` of the all-false register is `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem framePhase_zero : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)),\n  Qatlib.Concepts.MbqcFlow.FlowDecision.framePhase edges (Qatlib.Foundations.PureStateMath.ZeroStr n) = 1",
+    "statement_sha256": "56f278106712f38ab9083f1f999799a2a187e5e40e076665a420408cb10bfec6"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.graphAdj_irrefl": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "theorem graphAdj_irrefl : ∀ {n : ℕ} {edges : Finset (Fin n × Fin n)},\n  (∀ e ∈ edges, e.1 < e.2) → ∀ (u : Fin n), ¬QatlibQuantumCircuits.MeasureOnly00.graphAdj edges u u",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem graphAdj_irrefl : ∀ {n : ℕ} {edges : Finset (Fin n × Fin n)},\n  (∀ e ∈ edges, e.1 < e.2) → ∀ (u : Fin n), ¬QatlibQuantumCircuits.MeasureOnly00.graphAdj edges u u",
+    "statement_sha256": "c12901fdf617d1c8e4a2798203eaa225630d79e294b183389b481f965ee636c4"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.graphAdj_symm": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "theorem graphAdj_symm : ∀ {n : ℕ} {edges : Finset (Fin n × Fin n)} {u v : Fin n},\n  QatlibQuantumCircuits.MeasureOnly00.graphAdj edges u v → QatlibQuantumCircuits.MeasureOnly00.graphAdj edges v u",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem graphAdj_symm : ∀ {n : ℕ} {edges : Finset (Fin n × Fin n)} {u v : Fin n},\n  QatlibQuantumCircuits.MeasureOnly00.graphAdj edges u v → QatlibQuantumCircuits.MeasureOnly00.graphAdj edges v u",
+    "statement_sha256": "89185ddc86fbeb20296f40ae4672ea237cfccda112d7d8b179902693a335bcdd"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.hadamardBool_unitary": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "`hadamardBool` is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem hadamardBool_unitary : QatlibQuantumCircuits.MeasureOnly00.hadamardBool ∈ 𝐔[Bool]",
+    "statement_sha256": "4cb7c3c4fa9bf2d9863b2f4eed3a7eaca464a1daf466a797bdeb95e96e4cb763"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.irregular_cluster_carving": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/CircuitsAndIrregular.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.CircuitsAndIrregular",
+    "note": "Irregular-cluster carving: given any ambient irregular cluster `(Fin M, E)` and any\ninjective graph embedding `ι : Fin n → Fin M` whose image `N = range ι` induces a target circuit\ngraph `(Fin n, E₀)`, measuring the `M - n` unused qubits in `σ_z` with arbitrary outcomes `μ`:\n1. requires `M - n` single-qubit `σ_z` measurements and occurs with exact probability\n   `(1 / 2) ^ (M - n)`;\n2. factors the post-measurement amplitudes on the `μ`-fiber into the global sign `exteriorPhase`,\n   the local `σ_z` boundary unitary `boundaryZPhase`, and `((√2)⁻¹)^(M - n) * czResource E₀ (x ∘ ι)`;\n3. preserves the Eq. (1) stabilizer equations on every embedded site `ι u` with signs\n   `zRemovalSign`;\nsee [RaussendorfBriegel2000], section (d) (irregular clusters).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem irregular_cluster_carving : ∀ {M n : ℕ} (E : Finset (Fin M × Fin M)),\n  (∀ e ∈ E, e.1 < e.2) →\n    ∀ (E₀ : Finset (Fin n × Fin n)),\n      (∀ e ∈ E₀, e.1 < e.2) →\n        ∀ (ι : Fin n → Fin M),\n          Function.Injective ι →\n            (∀ (u v : Fin n),\n                QatlibQuantumCircuits.MeasureOnly00.graphAdj E (ι u) (ι v) ↔\n                  QatlibQuantumCircuits.MeasureOnly00.graphAdj E₀ u v) →\n              ∀ (μ : Qatlib.Foundations.PureStateMath.Reg M),\n                have N := Finset.image ι Finset.univ;\n                (Finset.univ \\ N).card = M - n ∧\n                  ∑ x,\n                        ‖QatlibQuantumCircuits.MeasureOnly00.zProjState N μ\n                              (Qatlib.Concepts.MbqcFlow.FlowDecision.czResource E) x‖ ^\n                          2 =\n                      (1 / 2) ^ (M - n) ∧\n                    (∀ (x : Qatlib.Foundations.PureStateMath.Reg M),\n                        (∀ v ∉ N, x v = μ v) →\n                          QatlibQuantumCircuits.MeasureOnly00.zProjState N μ\n                              (Qatlib.Concepts.MbqcFlow.FlowDecision.czResource E) x =\n                            QatlibQuantumCircuits.MeasureOnly00.exteriorPhase E N μ *\n                                  QatlibQuantumCircuits.MeasureOnly00.boundaryZPhase E N μ x *\n                                (↑√2)⁻¹ ^ (M - n) *\n                              Qatlib.Concepts.MbqcFlow.FlowDecision.czResource E₀ fun u => x (ι u)) ∧\n                      ∀ (u : Fin n),\n                        Qatlib.Foundations.PureStateMath.ApplyGate\n                            (Qatlib.Concepts.MbqcFlow.FlowDecision.stabilizer\n                              (QatlibQuantumCircuits.MeasureOnly00.inducedEdges E N) (ι u))\n                            (QatlibQuantumCircuits.MeasureOnly00.zProjState N μ\n                              (Qatlib.Concepts.MbqcFlow.FlowDecision.czResource E)) =\n                          QatlibQuantumCircuits.MeasureOnly00.zRemovalSign E N μ (ι u) •\n                            QatlibQuantumCircuits.MeasureOnly00.zProjState N μ\n                              (Qatlib.Concepts.MbqcFlow.FlowDecision.czResource E)",
+    "statement_sha256": "ca77b4e73263fd487032a3b670f68daccf50f03e37e579f06a52e1fedd322733"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.ising_hamiltonian_standard_equivalence": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "Exact Ising projector-sum identity and Footnote [7] equivalence between the cluster pulse\nHamiltonian `H_int = ∑ ((1 + σ_z^(a))/2)((1 - σ_z^(b))/2)` and the standard Ising Hamiltonian\n`-(1/4) ∑ σ_z^(a) σ_z^(b)`: their time-`π` evolutions agree up to a global phase and explicit\nlocal `R_z` rotations on every vertex; see [RaussendorfBriegel2000], p. 1 and Footnote [7].",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem ising_hamiltonian_standard_equivalence : ∀ (n : ℕ) (edges : Finset (Fin n × Fin n)),\n  Qatlib.Concepts.MbqcFlow.FlowDecision.pulseHamiltonian edges =\n      ∑ e ∈ edges, QatlibQuantumCircuits.MeasureOnly00.isingProjectorTerm e.1 e.2 ∧\n    (∀ (v : Fin n),\n        QatlibQuantumCircuits.MeasureOnly00.localRzGate v\n            (QatlibQuantumCircuits.MeasureOnly00.isingVertexAngle edges v) ∈\n          𝐔[Qatlib.Foundations.PureStateMath.Reg n]) ∧\n      ‖Complex.exp (-(Complex.I * ↑Real.pi * ↑edges.card / 4))‖ = 1 ∧\n        Qatlib.Concepts.MbqcFlow.FlowDecision.sourcePulse edges =\n          Complex.exp (-(Complex.I * ↑Real.pi * ↑edges.card / 4)) •\n            ((List.map\n                  (fun v =>\n                    QatlibQuantumCircuits.MeasureOnly00.localRzGate v\n                      (QatlibQuantumCircuits.MeasureOnly00.isingVertexAngle edges v))\n                  (List.finRange n)).prod *\n              Qatlib.Concepts.QspSimulation.Achievability.hamiltonianEvolution\n                (QatlibQuantumCircuits.MeasureOnly00.standardIsingHamiltonian edges) Real.pi)",
+    "statement_sha256": "2f50729f662bbfeff86d8c2fa117f8cd14a78ba2ee6cb8c8405ff7df3ea3637b"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.localRzGate_unitary": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "Every `localRzGate` is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem localRzGate_unitary : ∀ {n : ℕ} (v : Fin n) (θ : ℝ),\n  QatlibQuantumCircuits.MeasureOnly00.localRzGate v θ ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n]",
+    "statement_sha256": "b1b2381665fb60eaa0971a86e99c827223767ee2073e3fded7115b3bf59bc72a"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.norm_sq_czResource": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "The squared norm of each entry of `czResource` is `(2 ^ n)⁻¹`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem norm_sq_czResource : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)) (x : Qatlib.Foundations.PureStateMath.Reg n),\n  ‖Qatlib.Concepts.MbqcFlow.FlowDecision.czResource edges x‖ ^ 2 = (2 ^ n)⁻¹",
+    "statement_sha256": "7cac0820e95991c60b5808d8e9b13ef083d5dabc0f7ae071d74b997ebe37c8cb"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.norm_sq_sourceResource": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "The squared norm of each entry of `sourceResource` is `(2 ^ n)⁻¹`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem norm_sq_sourceResource : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)) (x : Qatlib.Foundations.PureStateMath.Reg n),\n  ‖Qatlib.Concepts.MbqcFlow.FlowDecision.sourceResource edges x‖ ^ 2 = (2 ^ n)⁻¹",
+    "statement_sha256": "d83294ac08508e74d796e47197c34c7fef57003dd2b104d24371e4a20eb8affd"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.pathPostMeasurementState_eq_transfer": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "Exact transfer-matrix factorization of `pathPostMeasurementState` for any induced path `p`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem pathPostMeasurementState_eq_transfer : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)),\n  (∀ e ∈ edges, e.1 < e.2) →\n    ∀ {a a' : Fin n} {p : List (Fin n)},\n      QatlibQuantumCircuits.MeasureOnly00.IsInducedPath edges a a' p →\n        ∀ (μ s : Qatlib.Foundations.PureStateMath.Reg n),\n          let m := p.length - 2;\n          have c0 := QatlibQuantumCircuits.MeasureOnly00.boundaryBit edges p.toFinset μ a;\n          have ck := QatlibQuantumCircuits.MeasureOnly00.boundaryBit edges p.toFinset μ a';\n          have t := fun j =>\n            s p[↑j + 1] ^^ QatlibQuantumCircuits.MeasureOnly00.boundaryBit edges p.toFinset μ p[↑j + 1];\n          have U :=\n            QatlibQuantumCircuits.MeasureOnly00.exteriorPhase edges p.toFinset μ •\n              (QatlibQuantumCircuits.MeasureOnly00.pauliZBool c0 *\n                  QatlibQuantumCircuits.MeasureOnly00.chainTransfer m t *\n                QatlibQuantumCircuits.MeasureOnly00.pauliZBool ck);\n          ∀ (q : Bool × Bool),\n            QatlibQuantumCircuits.MeasureOnly00.pathPostMeasurementState edges p μ s q = (↑√2)⁻¹ ^ (n - 1) * U q.1 q.2",
+    "statement_sha256": "54a57d43c88d2fee8975dc700fa15aa197c091b7fd9948a2219135069e77c8f3"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.pauliXBool_unitary": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "`pauliXBool b` is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem pauliXBool_unitary : ∀ (b : Bool), QatlibQuantumCircuits.MeasureOnly00.pauliXBool b ∈ 𝐔[Bool]",
+    "statement_sha256": "f0ae7aaea7fc9219248bfefd0c45cfee215dd7612e2fab640fc1c3f7634ef14f"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.pauliZBool_unitary": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/BellProjection.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.BellProjection",
+    "note": "`pauliZBool b` is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem pauliZBool_unitary : ∀ (b : Bool), QatlibQuantumCircuits.MeasureOnly00.pauliZBool b ∈ 𝐔[Bool]",
+    "statement_sha256": "a4131f8bf6fc6765650739908a4586753f7b2e5977bd1dcff2e4778b905b5ebd"
+  },
+  "QatlibQuantumCircuits.MeasureOnly00.sourceResource_apply_eq": {
+    "file": "QatlibQuantumCircuits/Papers/MeasureOnly00/ClusterStabilizers.lean",
+    "module": "QatlibQuantumCircuits.Papers.MeasureOnly00.ClusterStabilizers",
+    "note": "Pointwise evaluation of `sourceResource`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeasureOnly00"
+      }
+    ],
+    "statement": "theorem sourceResource_apply_eq : ∀ {n : ℕ} (edges : Finset (Fin n × Fin n)) (x : Qatlib.Foundations.PureStateMath.Reg n),\n  Qatlib.Concepts.MbqcFlow.FlowDecision.sourceResource edges x =\n    Qatlib.Concepts.MbqcFlow.FlowDecision.framePhase edges x * Qatlib.Concepts.MbqcFlow.FlowDecision.czPhase edges x *\n      Qatlib.Foundations.PureStateMath.Uniform (Qatlib.Foundations.PureStateMath.Reg n) x",
+    "statement_sha256": "a00c4761df24fb0b02f107328779bdb2bc64f0363e73daf44b003ed2af52535b"
+  },
   "QatlibQuantumCircuits.MeierRb18.after_error_same_frame_iff": {
     "file": "QatlibQuantumCircuits/Papers/MeierRb18/ClosedWords.lean",
     "module": "QatlibQuantumCircuits.Papers.MeierRb18.ClosedWords",

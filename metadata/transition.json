@@ -1,6 +1,6 @@
 {
-  "base_metadata_commit": "be7ad51ffa115a47dfa886e29e9bf5019354087d",
-  "candidate_library_commit": "8869e965fdeb2de77f30c93b2bafe4df6e8b8c02",
+  "base_metadata_commit": "78d6bce26c6b17c886065379078e39b1ca0c3d1b",
+  "candidate_library_commit": "08ea7d7df01565cf15f4e2505f561d92612fa706",
   "retained_papers": {
     "AbInitio22": "c8ecb3cce97f8f8cb8e15dd8c8aa9780d4782f2302bbfdf90d467c8115f78003",
     "AcceleratedRb14": "86d857cb4c269e56133508066df5e423b6be7c7f81b2bfac4805ed7983ce72c6",
@@ -398,6 +398,7 @@
     "TreePrepare25": "e785b7f3b28027f458b4db9f9982710be7a634a58f007560549d7e57946fe8db",
     "TriangleSpeed23": "057c0c1b26cbd26450ca0ad7b276d55739f7904624ea4d3f21e9bf5dab641ec5",
     "TriangleZx19": "667b1a1363415b7f4e3046449bb65838cfe10018ad46feb24773b23fc1d92ead",
+    "TwirlMemory26": "d419111ad0f7949bf5b135ef7a54379c228359ba04dee9a306554d0befdceb5e",
     "TwoQExact26": "cf36e90f175de985b0f0a33fe1354fa54cae1468893a153c8379eb7885c909ff",
     "UnitarityRb19": "4745ea95f9254823abe968bb4814811a94a7e075cc073d866a4fdf549c29e10d",
     "UnitaryCorr22": "2d74e415fe0cdab9145fa90b1795b924df7b9b493eda288a425f45c57f69ab03",
