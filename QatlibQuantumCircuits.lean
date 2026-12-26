@@ -834,6 +834,7 @@ public import QatlibQuantumCircuits.Papers.TreePrepare25.AddressPartitions
 public import QatlibQuantumCircuits.Papers.TriangleSpeed23.StarExpansion
 public import QatlibQuantumCircuits.Papers.TriangleZx19.TriangleComposition
 public import QatlibQuantumCircuits.Papers.TwirlMemory26.HadamardRate
+public import QatlibQuantumCircuits.Papers.TwirlMemory26.PauliLindbladTwirling
 public import QatlibQuantumCircuits.Papers.TwoQExact26.CountParity
 public import QatlibQuantumCircuits.Papers.UnitarityRb19.TraceSquareBound
 public import QatlibQuantumCircuits.Papers.UnitaryCorr22.BasisInvariance
