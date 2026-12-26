@@ -1,0 +1,31 @@
+{
+  "paper_id": "TwirlMemory26",
+  "source_sha256": "b65af29fa819e206ae8a929e0681b38d2ab0c891a3b6e280ca4c00d76fff6c34",
+  "library_commit": "8869e965fdeb2de77f30c93b2bafe4df6e8b8c02",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}

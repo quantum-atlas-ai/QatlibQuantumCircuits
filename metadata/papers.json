@@ -8411,10 +8411,11 @@
     "claims": 2,
     "file": "metadata/papers/TwirlMemory26.json",
     "modules": [
-      "QatlibQuantumCircuits.Papers.TwirlMemory26.HadamardRate"
+      "QatlibQuantumCircuits.Papers.TwirlMemory26.HadamardRate",
+      "QatlibQuantumCircuits.Papers.TwirlMemory26.PauliLindbladTwirling"
     ],
     "supplemental_results": 0,
-    "theorems": 2,
+    "theorems": 33,
     "title": "Non-Markovianity induced by Pauli-twirling",
     "year": "2026"
   },

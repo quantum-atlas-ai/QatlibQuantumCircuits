@@ -2,6 +2,7 @@
   "coverage_review_bases": [
     "0956f1569695c9adadc474e2ac1b5bcc41b780bd",
     "0ae9afdef24c4066f776192bf2fecfd6312feefd",
+    "10e240d17d00c2089acb57813d041633ac227a73",
     "11fab534e2d00e444200a805a6838722ef28c2c3",
     "132e8f5d49a7a7245258bfa8feb68a06b3633bc2",
     "13bd1dcbc7c294f6010e84a447beebf1f62960ab",
@@ -69,7 +70,7 @@
   ],
   "libraries": [
     {
-      "commit": "10e240d17d00c2089acb57813d041633ac227a73",
+      "commit": "8869e965fdeb2de77f30c93b2bafe4df6e8b8c02",
       "lean_toolchain": "leanprover/lean4:v4.35.0",
       "namespace": "QatlibQuantumCircuits",
       "repository": "quantum-atlas-ai/QatlibQuantumCircuits"
@@ -82,5 +83,5 @@
     }
   ],
   "schema_version": 4,
-  "transition_sha256": "60aca8950d1f93d4b588e8ee069371ba0bba35e9d4486578bd88e6998c9cbc48"
+  "transition_sha256": "3e7403a481d93df67eb5377af0b9a83cb2bb47c4baa77f1daf546ee0bf1914d0"
 }

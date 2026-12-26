@@ -3141,7 +3141,7 @@
         {
           "library": "QatlibQuantumCircuits",
           "paper_path": "metadata/papers/TwirlMemory26.json",
-          "lean_commit": "c4779171d31e0162ab7983197b99f98a126f5761",
+          "lean_commit": "8869e965fdeb2de77f30c93b2bafe4df6e8b8c02",
           "rating_source": "paper_record"
         }
       ]

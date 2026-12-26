@@ -1,6 +1,6 @@
 {
-  "base_metadata_commit": "8edac076e256eebb3f95b7c7d3ca51f4d7deb9a8",
-  "candidate_library_commit": "10e240d17d00c2089acb57813d041633ac227a73",
+  "base_metadata_commit": "be7ad51ffa115a47dfa886e29e9bf5019354087d",
+  "candidate_library_commit": "8869e965fdeb2de77f30c93b2bafe4df6e8b8c02",
   "retained_papers": {
     "AbInitio22": "c8ecb3cce97f8f8cb8e15dd8c8aa9780d4782f2302bbfdf90d467c8115f78003",
     "AcceleratedRb14": "86d857cb4c269e56133508066df5e423b6be7c7f81b2bfac4805ed7983ce72c6",
@@ -218,6 +218,7 @@
     "MixedZx25": "1837ad17509206c9d21ba91304973e29325ccf66fdd5968efadc2ee7e63d4045",
     "Mlqm24": "71d57112cf062823cc9ec3791ede8a6454e4e99d9f188e653cb295a0e43d5bec",
     "ModelCount24": "53aa1b59da34e5c1875b5751604831a8f99cb24c169584f361cb82144e688142",
+    "ModelCount25": "012df59caddb87f68151b7b800cf08b74092f0dbbc5a9bd74a05ef47ab083c12",
     "ModularMul18": "85efb25ccf32bdf8f3d2f9cc29a4098a5d4d13f70b580ce3452613d1c67a5020",
     "MpoEquiv25": "bbb55f20a7102ec0dd5ea8d2a0a28a3e31b3c2fbc8c3591cc30631946ff9d5a6",
     "MultiCtrl24": "d0878e3c20742d9f68639f20db55c379fcada6b64af8a608ab92f1d97172f4bb",
@@ -397,7 +398,6 @@
     "TreePrepare25": "e785b7f3b28027f458b4db9f9982710be7a634a58f007560549d7e57946fe8db",
     "TriangleSpeed23": "057c0c1b26cbd26450ca0ad7b276d55739f7904624ea4d3f21e9bf5dab641ec5",
     "TriangleZx19": "667b1a1363415b7f4e3046449bb65838cfe10018ad46feb24773b23fc1d92ead",
-    "TwirlMemory26": "98fd90c93a7947086dee29dcfb2a6c93ee37c460540063d13c7a540eb2f6f190",
     "TwoQExact26": "cf36e90f175de985b0f0a33fe1354fa54cae1468893a153c8379eb7885c909ff",
     "UnitarityRb19": "4745ea95f9254823abe968bb4814811a94a7e075cc073d866a4fdf549c29e10d",
     "UnitaryCorr22": "2d74e415fe0cdab9145fa90b1795b924df7b9b493eda288a425f45c57f69ab03",

@@ -38,6 +38,78 @@
   ],
   "theorem_bindings": [
     {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.card_pauliStr",
+      "claims": [
+        "c002"
+      ],
+      "note": "Cardinality 4^n of n-qubit Pauli strings."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq11_gate_frame_twirling",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Eqs. (10)-(11) & Fig. 1b: Clifford gate-frame Pauli-twirling circuit identity (1/4) sum_a P_a^U Phi(P_a rho P_a) (P_a^U)† = U E^P(rho) U†."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq15_hadamard_dephasing_from_channel",
+      "claims": [
+        "c001"
+      ],
+      "note": "First-principles derivation of Hadamard-dephasing twirled Pauli eigenvalues f_x = f_z = e^{-a} cosh(a), f_y = e^{-2a} and Eq. (15) PL rates lambda_x = lambda_z = a/2, lambda_y = -(1/2) ln(cosh a) directly from the CPTP channel."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq16_eq17_tilted_dephasing_relaxation",
+      "claims": [
+        "c002"
+      ],
+      "note": "First-principles derivation of tilted Hadamard dephasing + relaxation via R_y(pi/4) and Pauli twirling, yielding Eqs. (16)-(17) verbatim."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq21_eq22_sqrtX_pl_params",
+      "claims": [
+        "c002"
+      ],
+      "note": "Second-order cumulant PL formulas for noisy R_x(theta) (Eq. (20)) specializing at theta = pi/2 to the sqrt(X) formulas Eqs. (21)-(22) with strictly negative lambda_x < 0 in the dephasing-dominated regime."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq25_qem_weight_and_pec_inversion",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (25) QEM quasi-probability weights w_a = (1 + e^{-2 beta lambda_a})/2 (> 1 iff beta * lambda_a < 0) and exact PEC cancellation (beta = -1) for arbitrary signed PL parameters."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq6_walsh_inversion",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (6) exact Walsh-Hadamard transform inversion p <-> f for arbitrary n-qubit Pauli channels."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq7_pauli_twirl_diagonalizes_ptm",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Eqs. (4)-(7): Pauli twirling diagonalizes the Pauli transfer matrix of ANY linear superoperator and preserves diagonal eigenvalues f_a."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq8_eq9_pl_bijection",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eqs. (8)-(9) exact bijection lambda <-> f between Pauli-Lindblad parameters and positive Pauli eigenvalues for arbitrary n."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.hadamardJump_hermitian_and_involution",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hadamard jump operator L_phi = (X + Z)/sqrt(2) is Hermitian and involutive (Eq. (14))."
+    },
+    {
       "fqn": "QatlibQuantumCircuits.TwirlMemory26.inferred_y_rate_formula",
       "claims": [
         "c001"
@@ -50,6 +122,158 @@
         "c001"
       ],
       "note": "Every nonzero integrated dephasing gives a strictly negative rate. Deriving the channel eigenvalues and the general Markovianity criterion remain open."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.p5_pl_lower_bound_and_saturation",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "p. 5 tightness bound: any qubit PL channel with lambda_x = lambda_z = l satisfies lambda_y >= -(1/2) ln(cosh(2l)), saturated by Hadamard dephasing."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.pauli1_conj",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Single-qubit Pauli conjugation P_a P_b P_a = (-1)^{<a,b>} P_b."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.pauli1_hermitian",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Single-qubit Pauli matrices are Hermitian."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.pauli1_sq_one",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Single-qubit Pauli matrices square to identity."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.pauli1_trace_orthog",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Trace orthogonality Tr(P_a P_b) = 2 delta_{ab} of single-qubit Paulis."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.prop1_pauli_channels_closure",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proposition 1 (p. 4): every n-qubit Pauli channel is arbitrarily well approximated by a generalized PL channel with all nonzero eigenvalues."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.prop2_csm_iff_nonneg_pl_params",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proposition 2 (p. 4): an n-qubit Pauli channel with positive eigenvalues is CSM iff all canonical PL parameters lambda_a (a != 0) are nonnegative."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.single_qubit_csm_criterion",
+      "claims": [
+        "c002"
+      ],
+      "note": "Single-qubit CSM criterion (p. 4): lambda_x, lambda_y, lambda_z >= 0 iff f_j >= f_k f_l for all permutations (j,k,l) of (x,y,z)."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sqrtXGate_is_clifford",
+      "claims": [
+        "c002"
+      ],
+      "note": "Explicit verification that sqrt(X) = R_x(pi/2) is unitary and Clifford ({I,X,Y,Z} -> {I,X,Z,-Y}), certifying the Fig. 1b twirling circuit."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sum_sympSign_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Character orthogonality sum_k (-1)^{<a,k>} = 4^n delta_{a,0} on n-qubit Pauli strings."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sympInner_add_left",
+      "claims": [
+        "c002"
+      ],
+      "note": "Left-additivity of the n-qubit symplectic inner product."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sympInner_add_right",
+      "claims": [
+        "c002"
+      ],
+      "note": "Right-additivity of the n-qubit symplectic inner product."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sympInner_comm",
+      "claims": [
+        "c002"
+      ],
+      "note": "Symmetry of the n-qubit symplectic inner product."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sympInner_zero_left",
+      "claims": [
+        "c002"
+      ],
+      "note": "Left-zero identity for the n-qubit symplectic inner product."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sympInner_zero_right",
+      "claims": [
+        "c002"
+      ],
+      "note": "Right-zero identity for the n-qubit symplectic inner product."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sympSign_add_left",
+      "claims": [
+        "c002"
+      ],
+      "note": "Left-multiplicativity of the symplectic sign character."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sympSign_add_right",
+      "claims": [
+        "c002"
+      ],
+      "note": "Right-multiplicativity of the symplectic sign character."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sympSign_comm",
+      "claims": [
+        "c002"
+      ],
+      "note": "Symmetry of the symplectic sign character (-1)^{<a,b>}."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sympSign_zero_left",
+      "claims": [
+        "c002"
+      ],
+      "note": "Left-zero identity for the symplectic sign character."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.sympSign_zero_right",
+      "claims": [
+        "c002"
+      ],
+      "note": "Right-zero identity for the symplectic sign character."
+    },
+    {
+      "fqn": "QatlibQuantumCircuits.TwirlMemory26.tilted_exhibits_both_csmc_and_csmb",
+      "claims": [
+        "c002"
+      ],
+      "note": "Demonstrates both CSMC (lambda_y >= 0) and CSMB (lambda_y < 0) regimes within the tilted dephasing+relaxation family (p. 5)."
     }
   ],
   "supplemental_results": [],
@@ -57,19 +281,79 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "The Pauli–Lindblad Y rate derived from the twirled eigenvalues is minus one half times the logarithm of a hyperbolic cosine. The paper characterizes Pauli channels and relates twirling and Markovian properties of several noise families.",
-      "boundary": "Eqs. (9) and (15), the Y rate in the Hadamard-dephasing example. The logarithmic rule applied to the supplied eigenvalue formulas gives the exact claimed Y rate. Every nonzero integrated dephasing gives a strictly negative rate. Deriving the channel eigenvalues and the general Markovianity criterion remain open. General semigroup criterion, frame changes and other examples. The stated source obligation remains open.",
+      "rank": "A",
+      "target": "Verify the complete n-qubit Pauli/PL characterization (Eqs. (6), (8)-(9), Propositions 1-2), first-principles Hadamard-dephasing derivation and saturation bound (Eqs. (14)-(15)), tilted dephasing+relaxation Eqs. (16)-(17), noisy R_x/sqrt(X) Eqs. (20)-(22), and QEM/PEC Eq. (25).",
+      "boundary": "Both claims (c001, c002) are completely formalized for arbitrary n-qubit Pauli channels and exact 2x2 single-qubit channels, retaining the original HadamardRate theorems for compatibility.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq15_hadamard_dephasing_from_channel",
+          "coverage": "full",
+          "note": "First-principles derivation of Hadamard-dephasing twirled eigenvalues and Eq. (15) PL rates directly from the CPTP channel."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq16_eq17_tilted_dephasing_relaxation",
+          "coverage": "full",
+          "note": "First-principles tilted Hadamard dephasing + relaxation Eqs. (16)-(17)."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq21_eq22_sqrtX_pl_params",
+          "coverage": "full",
+          "note": "Noisy R_x(theta) / sqrt(X) cumulant PL formulas Eqs. (20)-(22) and negative lambda_x."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq25_qem_weight_and_pec_inversion",
+          "coverage": "full",
+          "note": "Eq. (25) QEM weights and exact PEC inversion for arbitrary n-qubit PL channels."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq6_walsh_inversion",
+          "coverage": "full",
+          "note": "Arbitrary n-qubit Walsh-Hadamard inversion Eq. (6)."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq8_eq9_pl_bijection",
+          "coverage": "full",
+          "note": "Arbitrary n-qubit Pauli-Lindblad parameter bijection Eqs. (8)-(9)."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.hadamardJump_hermitian_and_involution",
+          "coverage": "partial_support",
+          "note": "Hermiticity and involution of L_phi = (X+Z)/sqrt(2)."
+        },
+        {
           "fqn": "QatlibQuantumCircuits.TwirlMemory26.inferred_y_rate_formula",
-          "coverage": "restricted",
-          "note": "The logarithmic rule applied to the supplied eigenvalue formulas gives the exact claimed Y rate."
+          "coverage": "partial_support",
+          "note": "Logarithmic rule applied to supplied Hadamard eigenvalues."
         },
         {
           "fqn": "QatlibQuantumCircuits.TwirlMemory26.inferred_y_rate_negative",
-          "coverage": "restricted",
-          "note": "Every nonzero integrated dephasing gives a strictly negative rate. Deriving the channel eigenvalues and the general Markovianity criterion remain open."
+          "coverage": "partial_support",
+          "note": "Strict negativity for all nonzero integrated dephasing."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.p5_pl_lower_bound_and_saturation",
+          "coverage": "full",
+          "note": "Exact lower bound lambda_y >= -(1/2) ln(cosh(2l)) and saturation by Hadamard dephasing."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.prop1_pauli_channels_closure",
+          "coverage": "full",
+          "note": "Proposition 1: closure of generalized PL channels equals all n-qubit Pauli channels."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.prop2_csm_iff_nonneg_pl_params",
+          "coverage": "full",
+          "note": "Proposition 2: arbitrary n-qubit CSM criterion lambda >= 0."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.single_qubit_csm_criterion",
+          "coverage": "full",
+          "note": "Single-qubit CSM equivalence f_j >= f_k f_l."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.tilted_exhibits_both_csmc_and_csmb",
+          "coverage": "full",
+          "note": "Both CSMC and CSMB regimes demonstrated in the tilted model."
         }
       ]
     },
@@ -78,19 +362,44 @@
       "reason": "The source's Markovianity criterion and examples do not give an asymptotic algorithmic bound."
     },
     "circuit": {
-      "rank": "C",
-      "target": "The Pauli–Lindblad Y rate derived from the twirled eigenvalues is minus one half times the logarithm of a hyperbolic cosine. The paper characterizes Pauli channels and relates twirling and Markovian properties of several noise families.",
-      "boundary": "Eqs. (9) and (15), the Y rate in the Hadamard-dephasing example. The logarithmic rule applied to the supplied eigenvalue formulas gives the exact claimed Y rate. Every nonzero integrated dephasing gives a strictly negative rate. Deriving the channel eigenvalues and the general Markovianity criterion remain open. General semigroup criterion, frame changes and other examples. The stated source obligation remains open.",
+      "rank": "A",
+      "target": "Verify Pauli-twirling transfer-matrix diagonalization (Eq. (7)), Clifford gate-frame twirling circuit (Eq. (11) / Fig. 1b), explicit sqrt(X) Clifford circuit, conjugated R_y(pi/4) channel twirling, and QEM/PEC Pauli injection cancellation (Eq. (25)).",
+      "boundary": "All circuit-level twirling, Clifford conjugation, and PEC injection identities in c001 and c002 are formally verified on exact 2x2 unitaries and superoperators.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumCircuits.TwirlMemory26.inferred_y_rate_formula",
-          "coverage": "restricted",
-          "note": "The logarithmic rule applied to the supplied eigenvalue formulas gives the exact claimed Y rate."
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq11_gate_frame_twirling",
+          "coverage": "full",
+          "note": "Clifford gate-frame Pauli twirling circuit identity Eq. (11) / Fig. 1b."
         },
         {
-          "fqn": "QatlibQuantumCircuits.TwirlMemory26.inferred_y_rate_negative",
-          "coverage": "restricted",
-          "note": "Every nonzero integrated dephasing gives a strictly negative rate. Deriving the channel eigenvalues and the general Markovianity criterion remain open."
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq15_hadamard_dephasing_from_channel",
+          "coverage": "full",
+          "note": "Twirled Hadamard-dephasing channel yields exact Eq. (15) rates."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq16_eq17_tilted_dephasing_relaxation",
+          "coverage": "full",
+          "note": "R_y(pi/4) conjugated channel Pauli twirling Eqs. (16)-(17)."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq21_eq22_sqrtX_pl_params",
+          "coverage": "full",
+          "note": "Noisy sqrt(X) gate twirled PL rates Eqs. (21)-(22)."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq25_qem_weight_and_pec_inversion",
+          "coverage": "full",
+          "note": "Exact PEC Pauli-injection cancellation Eq. (25)."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.eq7_pauli_twirl_diagonalizes_ptm",
+          "coverage": "full",
+          "note": "Pauli twirling circuit Eq. (7) diagonalizes the Pauli transfer matrix."
+        },
+        {
+          "fqn": "QatlibQuantumCircuits.TwirlMemory26.sqrtXGate_is_clifford",
+          "coverage": "full",
+          "note": "sqrt(X) gate is unitary and Clifford, realizing the Fig. 1b twirling circuit."
         }
       ]
     },
@@ -101,6 +410,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "c4779171d31e0162ab7983197b99f98a126f5761"
+    "library_commit": "8869e965fdeb2de77f30c93b2bafe4df6e8b8c02"
   }
 }
